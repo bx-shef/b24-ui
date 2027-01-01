@@ -241,10 +241,10 @@ export default () => {
           trailingIcon: 'size-[12px]',
           tagsInput: 'text-(length:--ui-font-size-4xs)/[normal]',
           tagsItem: [
-            'text-(length:--ui-font-size-5xs)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-xss,calc(var(--ui-font-size-5xs)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-0.5'
           ].join(' '),
-          tagsItemDeleteIcon: 'size-[10px]'
+          tagsItemDeleteIcon: 'size-[var(--ui-control-text-xss,10px)]'
         },
         xs: {
           base: '[--main-ui-square-item-height:16px] h-[24px] gap-1 text-(length:--ui-font-size-4xs)/[normal]',
@@ -257,10 +257,10 @@ export default () => {
           trailingIcon: 'size-[14px]',
           tagsInput: 'text-(length:--ui-font-size-xs)/[normal]',
           tagsItem: [
-            'text-(length:--ui-font-size-5xs)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-xs,calc(var(--ui-font-size-5xs)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-0.5'
           ].join(' '),
-          tagsItemDeleteIcon: 'size-[10px]'
+          tagsItemDeleteIcon: 'size-[var(--ui-control-text-xs,10px)]'
         },
         sm: {
           base: '[--main-ui-square-item-height:20px] h-[28px] gap-1.5 text-(length:--ui-font-size-xs)/[normal]',
@@ -272,10 +272,10 @@ export default () => {
           trailingIcon: 'size-[16px]',
           tagsInput: 'text-(length:--ui-font-size-sm)/[normal]',
           tagsItem: [
-            'text-(length:--ui-font-size-5xs)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-sm,calc(var(--ui-font-size-5xs)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-0.5'
           ].join(' '),
-          tagsItemDeleteIcon: 'size-[12px]'
+          tagsItemDeleteIcon: 'size-[var(--ui-control-text-sm,12px)]'
         },
         md: {
           base: '[--main-ui-square-item-height:24px] h-[34px] gap-1.5 text-(length:--ui-font-size-lg)/[normal]',
@@ -286,10 +286,10 @@ export default () => {
           trailingIcon: 'size-4.5',
           tagsInput: 'text-(length:--ui-font-size-lg)/[normal]',
           tagsItem: [
-            'text-(length:--ui-font-size-sm)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-md,calc(var(--ui-font-size-sm)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-[4px]'
           ].join(' '),
-          tagsItemDeleteIcon: 'size-4.5'
+          tagsItemDeleteIcon: 'size-[var(--ui-control-text-md,--spacing(4.5))]'
         },
         lg: {
           base: '[--main-ui-square-item-height:28px] h-[38px] gap-2 text-(length:--ui-font-size-lg)/[normal]',
@@ -300,10 +300,10 @@ export default () => {
           trailingIcon: 'size-[22px]',
           tagsInput: 'text-(length:--ui-font-size-lg)/[normal]',
           tagsItem: [
-            'text-(length:--ui-font-size-md)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-lg,calc(var(--ui-font-size-md)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-1'
           ].join(' '),
-          tagsItemDeleteIcon: 'size-[22px]'
+          tagsItemDeleteIcon: 'size-[var(--ui-control-text-lg,22px)]'
         },
         xl: {
           base: '[--main-ui-square-item-height:32px] h-[46px] gap-2 text-(length:--ui-font-size-2xl)/[normal]',
@@ -314,10 +314,10 @@ export default () => {
           trailingIcon: 'size-[22px]',
           tagsInput: 'text-(length:--ui-font-size-2xl)/[normal]',
           tagsItem: [
-            'text-(length:--ui-font-size-xl)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-xl)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-1'
           ].join(' '),
-          tagsItemDeleteIcon: 'size-[22px]'
+          tagsItemDeleteIcon: 'size-[var(--ui-control-text-xl,22px)]'
         }
       },
       colorItem: {

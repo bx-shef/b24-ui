@@ -93,10 +93,10 @@ export default () => {
           trailingIcon: 'size-[12px]',
           input: 'text-(length:--ui-font-size-4xs)/[normal]',
           item: [
-            'text-(length:--ui-font-size-5xs)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-xss,calc(var(--ui-font-size-5xs)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-0.5'
           ].join(' '),
-          itemDeleteIcon: 'size-[10px]'
+          itemDeleteIcon: 'size-[var(--ui-control-text-xss,10px)]'
         },
         xs: {
           base: [
@@ -109,10 +109,10 @@ export default () => {
           trailingIcon: 'size-[14px]',
           input: 'text-(length:--ui-font-size-xs)/[normal]',
           item: [
-            'text-(length:--ui-font-size-5xs)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-xs,calc(var(--ui-font-size-5xs)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-0.5'
           ].join(' '),
-          itemDeleteIcon: 'size-[10px]'
+          itemDeleteIcon: 'size-[var(--ui-control-text-xs,10px)]'
         },
         sm: {
           base: [
@@ -125,10 +125,10 @@ export default () => {
           trailingIcon: 'size-[16px]',
           input: 'text-(length:--ui-font-size-sm)/[normal]',
           item: [
-            'text-(length:--ui-font-size-5xs)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-sm,calc(var(--ui-font-size-5xs)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-0.5'
           ].join(' '),
-          itemDeleteIcon: 'size-[12px]'
+          itemDeleteIcon: 'size-[var(--ui-control-text-sm,12px)]'
         },
         md: {
           base: [
@@ -141,10 +141,10 @@ export default () => {
           trailingIcon: 'size-4.5',
           input: 'text-(length:--ui-font-size-lg)/[normal]',
           item: [
-            'text-(length:--ui-font-size-sm)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-md,calc(var(--ui-font-size-sm)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-[4px]'
           ].join(' '),
-          itemDeleteIcon: 'size-4.5'
+          itemDeleteIcon: 'size-[var(--ui-control-text-md,--spacing(4.5))]'
         },
         lg: {
           base: [
@@ -157,10 +157,10 @@ export default () => {
           trailingIcon: 'size-[22px]',
           input: 'text-(length:--ui-font-size-lg)/[normal]',
           item: [
-            'text-(length:--ui-font-size-md)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-lg,calc(var(--ui-font-size-md)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-1'
           ].join(' '),
-          itemDeleteIcon: 'size-[22px]'
+          itemDeleteIcon: 'size-[var(--ui-control-text-lg,22px)]'
         },
         xl: {
           base: [
@@ -173,10 +173,10 @@ export default () => {
           trailingIcon: 'size-[22px]',
           input: 'text-(length:--ui-font-size-2xl)/[normal]',
           item: [
-            'text-(length:--ui-font-size-xl)/(--main-ui-square-item-height)',
+            'text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-xl)+0.125rem))-0.125rem)]/(--main-ui-square-item-height)',
             'gap-1'
           ].join(' '),
-          itemDeleteIcon: 'size-[22px]'
+          itemDeleteIcon: 'size-[var(--ui-control-text-xl,22px)]'
         }
       },
       variant: (prev: Record<string, string>) => Object.fromEntries(

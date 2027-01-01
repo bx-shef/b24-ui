@@ -65,7 +65,7 @@ export default defineTheme({
   variants: {
     size: {
       xss: {
-        label: 'p-1 text-[10px]/3 gap-1',
+        label: 'p-1 text-[length:calc(var(--ui-control-text-xss,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
         empty: 'py-3 text-[10px]',
         loading: 'py-3',
         loadingIcon: 'size-2',
@@ -78,7 +78,7 @@ export default defineTheme({
         itemTrailingIcon: 'size-3 mt-0.5'
       },
       xs: {
-        label: 'p-1 text-[10px]/3 gap-1',
+        label: 'p-1 text-[length:calc(var(--ui-control-text-xs,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
         empty: 'py-3 text-[12px]',
         loading: 'py-3',
         loadingIcon: 'size-[12px]',
@@ -91,7 +91,7 @@ export default defineTheme({
         itemTrailingIcon: 'size-4 mt-0.5'
       },
       sm: {
-        label: 'p-1.5 text-[10px]/3 gap-1.5',
+        label: 'p-1.5 text-[length:calc(var(--ui-control-text-sm,calc(10px+0.125rem))-0.125rem)]/3 gap-1.5',
         empty: 'py-4 text-[14px]',
         loading: 'py-4',
         loadingIcon: 'size-4',
@@ -104,7 +104,7 @@ export default defineTheme({
         itemTrailingIcon: 'size-5'
       },
       md: {
-        label: 'px-4.5 py-1.5 text-xs gap-1.5',
+        label: 'px-4.5 py-1.5 text-[length:calc(var(--ui-control-text-md,calc(--theme(--text-xs)+0.125rem))-0.125rem)]/[var(--tw-leading,--theme(--text-xs--line-height))] gap-1.5',
         empty: 'py-6 text-(length:--ui-font-size-xl)',
         loading: 'py-6',
         loadingIcon: 'size-6',
@@ -117,7 +117,7 @@ export default defineTheme({
         itemTrailingIcon: 'size-6'
       },
       lg: {
-        label: 'p-2 text-xs gap-2',
+        label: 'p-2 text-[length:calc(var(--ui-control-text-lg,calc(--theme(--text-xs)+0.125rem))-0.125rem)]/[var(--tw-leading,--theme(--text-xs--line-height))] gap-2',
         empty: 'py-7 text-(length:--ui-font-size-xl)',
         loading: 'py-7',
         loadingIcon: 'size-8',
@@ -130,7 +130,7 @@ export default defineTheme({
         itemTrailingIcon: 'size-6'
       },
       xl: {
-        label: 'p-2 text-(length:--ui-font-size-xl) gap-2',
+        label: 'p-2 text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-xl)+0.125rem))-0.125rem)] gap-2',
         empty: 'py-8 text-(length:--ui-font-size-4xl)',
         loading: 'py-8',
         loadingIcon: 'size-10',
