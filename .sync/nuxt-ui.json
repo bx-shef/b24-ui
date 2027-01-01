@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "449d5f210b628f5c37829b6f27f7b30b6c755411",
+  "cursor": "3800964759035aa444c373e34ed351f889cf8322",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5094,16 +5094,28 @@
       "summary": "docs(mcp): чтение темы Air компонента"
     },
     "7dca8fb25f1d37e621f85ad4de6ec36ed576fbbd": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 897,
+      "b24ui_sha": "3554e4f86d348e6b8102258b475d2a74796f7e6b",
       "decision": "port",
       "summary": "feat(theme): useComponentTheme для своих компонентов"
     },
     "449d5f210b628f5c37829b6f27f7b30b6c755411": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 897,
+      "b24ui_sha": "3554e4f86d348e6b8102258b475d2a74796f7e6b",
       "decision": "n/a",
       "summary": "feat(Tabs): заливка pill не применяется в Air"
+    },
+    "91f0e19e3cf0ca15ff1c486f195b1d1f3d2e56e7": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "feat(Toaster): плавная стопка с тремя видимыми уведомлениями"
+    },
+    "3800964759035aa444c373e34ed351f889cf8322": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "fix: согласование шаблонов после v4"
     }
   }
 }

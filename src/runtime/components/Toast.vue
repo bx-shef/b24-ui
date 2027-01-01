@@ -89,7 +89,8 @@ export interface ToastSlots {
 </script>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, useTemplateRef } from 'vue'
+import { ref, computed, watch, onMounted, useTemplateRef } from 'vue'
+import { useResizeObserver } from '@vueuse/core'
 import { ToastRoot, ToastTitle, ToastDescription, ToastAction, ToastClose } from 'reka-ui'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -127,15 +128,44 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.toast)({
 }))
 
 const rootRef = useTemplateRef('rootRef')
+const wrapperRef = useTemplateRef('wrapperRef')
 const height = ref(0)
 
-onMounted(() => {
-  if (!rootRef.value?.$el?.getBoundingClientRect) {
+// The Toaster clamps the height with `min-height` and `max-height` so the stack can animate it, measure without them to keep the natural one.
+function measure() {
+  const el = rootRef.value?.$el as HTMLElement | undefined
+  if (!el?.style) {
     return
   }
 
-  height.value = rootRef.value.$el.getBoundingClientRect().height
-})
+  // Their transitions would hold the previous values while measuring, the first measure starts from zero and has none to pause.
+  const paused = height.value > 0
+  const { minHeight, maxHeight, transitionProperty } = el.style
+  if (paused) {
+    const properties = getComputedStyle(el).transitionProperty.split(', ')
+    el.style.transitionProperty = properties.includes('all') ? 'none' : properties.filter(property => property !== 'min-height' && property !== 'max-height').join(', ') || 'none'
+  }
+
+  el.style.minHeight = '0'
+  el.style.maxHeight = 'none'
+  height.value = el.offsetHeight
+  el.style.minHeight = minHeight
+  el.style.maxHeight = maxHeight
+
+  if (paused) {
+    // Apply the restored values before the transitions come back so the update animates from the current height.
+    el.getBoundingClientRect()
+    el.style.transitionProperty = transitionProperty
+  }
+}
+
+onMounted(measure)
+
+// The content reflows when the toast is updated or the viewport resizes.
+useResizeObserver(wrapperRef, measure)
+
+// The leading content and the horizontal actions sit outside the wrapper, an update can change them without resizing it.
+watch([() => props.avatar, () => props.icon, () => props.actions, () => props.orientation, () => props.close], measure, { flush: 'post' })
 
 defineExpose({
   height
@@ -162,7 +192,7 @@ defineExpose({
       <B24Avatar v-else-if="props.avatar" :size="((props.b24ui?.avatarSize || b24ui.avatarSize()) as AvatarProps['size'])" v-bind="props.avatar" data-slot="avatar" :class="b24ui.avatar({ class: props.b24ui?.avatar })" />
     </slot>
 
-    <div data-slot="wrapper" :class="b24ui.wrapper({ class: props.b24ui?.wrapper })">
+    <div ref="wrapperRef" data-slot="wrapper" :class="b24ui.wrapper({ class: props.b24ui?.wrapper })">
       <ToastTitle v-if="props.title || !!slots.title" data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
         <slot name="title">
           <component :is="props.title()" v-if="typeof props.title === 'function'" />
