@@ -20,7 +20,7 @@ const inheritedModels = new Map([
 
 // nuxt-component-meta doesn't publish pages for all primitives (e.g. ProseH1).
 // Keep their explicitly declared members as a fallback, never infer arbitrary attrs.
-export function playInventory(root: string) {
+export function playInventory(root: string, dataSlots?: Record<string, string[]>) {
   const catalog: Record<string, Surface> = {}
   for (const file of readdirSync(root, { recursive: true, encoding: 'utf8' })) {
     const name = file.split(/[/\\]/).at(-1)!.replace(/\.vue$/, '')
@@ -28,6 +28,10 @@ export function playInventory(root: string) {
     const prose = file.startsWith('prose')
     const tag = (prose ? 'Prose' : 'B24') + name
     const source = readFileSync(join(root, file), 'utf8')
+    if (dataSlots) {
+      const template = source.slice(source.indexOf('<template>'))
+      dataSlots[tag] = [...new Set(Array.from(template.matchAll(/\sdata-slot="([\w-]+)"/g), match => match[1]!))]
+    }
     const script = source.match(/<script lang="ts">([\s\S]*?)<\/script>/)?.[1] ?? ''
     const ast = ts.createSourceFile(name + '.ts', script, ts.ScriptTarget.Latest, true)
     const surface: Surface = { props: [], slots: [], emits: [] }

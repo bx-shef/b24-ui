@@ -7,6 +7,7 @@ export const fields = {
   kind: z.enum(['problem', 'suggestion']),
   tool: z.enum([
     'b24-ui-get-component-metadata',
+    'b24-ui-get-component-theme',
     'b24-ui-get-component',
     'b24-ui-get-composition-example',
     'b24-ui-get-design-pattern',

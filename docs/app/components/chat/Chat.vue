@@ -203,6 +203,7 @@ function getToolMessage(state: ToolState, toolName: string, input: Record<string
     'b24-ui-get-icon': `${read}: иконка ${input.name || ''}`,
     'b24-ui-get-component': `${read}: компонент ${upperName(input.componentName || '')}`,
     'b24-ui-get-component-metadata': `${read}: метаданные компонента ${upperName(input.componentName || '')}`,
+    'b24-ui-get-component-theme': `${read}: тема компонента ${upperName(input.componentName || '')}`,
     'b24-ui-list-templates': `${search}: шаблоны${input.category ? ` (${input.category})` : ''}`,
     'b24-ui-get-template': `${read}: шаблон ${upperName(input.templateName || '')}`,
     'b24-ui-get-documentation-page': `${read}: страница ${input.path || ''}`,
@@ -227,6 +228,7 @@ function getToolIcon(part: ToolPart): IconProp {
   const iconMap: Record<string, IconProp> = {
     'b24-ui-get-component': 'i-bx24-outline-file',
     'b24-ui-get-component-metadata': 'i-bx24-outline-file',
+    'b24-ui-get-component-theme': 'i-bx24-outline-file',
     'b24-ui-get-template': 'i-bx24-outline-file',
     'b24-ui-get-documentation-page': 'i-bx24-outline-file',
     'b24-ui-get-migration-guide': 'i-bx24-outline-file',
