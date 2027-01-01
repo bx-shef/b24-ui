@@ -8,6 +8,18 @@ import { searchAir, validateUsage } from '../../docs/utils/air'
 const { patterns } = buildAir('skills/b24-ui-air/references')
 
 describe('Air in MCP and Play', () => {
+  it('keeps business hints external and checks recoverable actions', () => {
+    const query = 'управление сделками отдела продаж'
+    expect(searchAir(patterns, query, [], false)).toEqual([])
+    expect(searchAir(patterns, 'списание по сделке')).toEqual([])
+    const plans = searchAir(patterns, query)[0]!.tasks.map(item => item.plan).join(' ')
+    expect(plans).toContain('B24FilterPanel')
+    expect(plans).toContain('B24FilterField')
+    expect(searchAir(patterns, query)[0]!.tasks.some(item => item.verify.includes('охват выбора'))).toBe(true)
+    expect(searchAir(patterns, 'Настройки интеграции')[0]!.tasks.some(item => item.verify.includes('восстановление'))).toBe(true)
+    expect(searchAir(patterns, 'Настройки интеграции')[0]!.tasks.some(item => item.plan.includes('без записи'))).toBe(true)
+  })
+
   it.each([
     ['редактирование на месте', 'record'], ['пошаговая форма', 'wizard'],
     ['мастер запуска', 'wizard'], ['панель документа', 'viewer'],
@@ -23,6 +35,22 @@ describe('Air in MCP and Play', () => {
   })
 
   it.each([
+    ['Управление сделками отдела продаж', 'directory'],
+    ['Поиск сделок, групповые действия, создание и изменение сделки', 'directory'],
+    ['Реестр компаний', 'directory'],
+    ['Реестр компаний с групповым изменением статуса', 'directory'],
+    ['Управление компаниями, создавать новые и изменять существующие', 'directory'],
+    ['Реестр заказов', 'directory'],
+    ['Редактировать карточку сделки со списком контактов', 'record'],
+    ['Изменить список позиций заказа на месте', 'record'],
+    ['Управление правами доступа к сделкам', 'roles'],
+    ['Настроить подключение интеграции с проверкой прав', 'roles'],
+    ['Параметры синхронизации заказов', 'sidepanel'],
+    ['Список сделок', 'directory'], ['Реестр заявок', 'directory'],
+    ['Подключение интеграции с CRM', 'roles'],
+    ['Изменить карточку клиента и добавить несколько строк', 'record'],
+    ['Редактировать карточку сделки с несколькими контактами', 'record'],
+    ['Настройки интеграции приложения', 'sidepanel'],
     ['Показать PDF и ввести замечание', 'viewer'],
     ['Создать проект по шагам', 'wizard'],
     ['Изменить вложенные строки', 'record'],
