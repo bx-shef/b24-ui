@@ -99,7 +99,7 @@ export default () => {
         itemLeadingAvatarSize: '2xs', // @memo this wrong
         itemLeadingChip: 'shrink-0 size-[16px]',
         itemLeadingChipSize: 'sm',
-        itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex gap-1.5 items-center',
+        itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex items-center',
         itemTrailingIcon: 'shrink-0 size-[25px] text-(--ui-color-accent-main-primary)',
         itemWrapper: 'flex-1 flex flex-col min-w-0',
         itemLabel: 'truncate',
@@ -110,6 +110,7 @@ export default () => {
         ...fieldGroupVariantWithRoot,
         size: {
           xss: {
+            itemTrailing: 'gap-[var(--ui-control-gap-xss,--spacing(1.5))]',
             base: 'h-[20px] gap-1 text-(length:--ui-font-size-4xs)/[normal]',
             leading: 'px-1',
             trailing: 'px-1',
@@ -118,6 +119,7 @@ export default () => {
             trailingIcon: 'size-[12px]'
           },
           xs: {
+            itemTrailing: 'gap-[var(--ui-control-gap-xs,--spacing(1.5))]',
             base: 'h-[24px] gap-1 text-(length:--ui-font-size-xs)/[normal]',
             leading: 'px-1',
             trailing: 'px-1',
@@ -126,6 +128,7 @@ export default () => {
             trailingIcon: 'size-[14px]'
           },
           sm: {
+            itemTrailing: 'gap-[var(--ui-control-gap-sm,--spacing(1.5))]',
             base: 'h-[28px] gap-1.5 text-(length:--ui-font-size-xs)/[normal]',
             leading: 'px-1.5',
             trailing: 'px-1.5',
@@ -135,6 +138,7 @@ export default () => {
             trailingIcon: 'size-[16px]'
           },
           md: {
+            itemTrailing: 'gap-[var(--ui-control-gap-md,--spacing(1.5))]',
             base: 'h-[34px] gap-1.5 text-(length:--ui-font-size-lg)/[normal]',
             leading: 'px-2',
             trailing: 'px-2',
@@ -143,6 +147,7 @@ export default () => {
             trailingIcon: 'size-4.5'
           },
           lg: {
+            itemTrailing: 'gap-[var(--ui-control-gap-lg,--spacing(1.5))]',
             base: 'h-[38px] gap-2 text-(length:--ui-font-size-lg)/[normal]',
             leading: 'px-2',
             trailing: 'px-2',
@@ -151,6 +156,7 @@ export default () => {
             trailingIcon: 'size-[22px]'
           },
           xl: {
+            itemTrailing: 'gap-[var(--ui-control-gap-xl,--spacing(1.5))]',
             base: 'h-[46px] gap-2 text-(length:--ui-font-size-2xl)/[normal]',
             leading: 'px-2',
             trailing: 'px-2',

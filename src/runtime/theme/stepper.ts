@@ -25,7 +25,7 @@ export default defineTheme({
       'focus-visible:outline-offset-2'
     ].join(' '),
     indicator: 'flex items-center justify-center size-full',
-    icon: 'shrink-0',
+    icon: 'shrink-0 max-w-full max-h-full',
     separator: [
       'absolute',
       'rounded-(--ui-border-radius-circle)',
@@ -54,35 +54,35 @@ export default defineTheme({
     },
     size: {
       xs: {
-        trigger: 'size-[28px] text-(length:--ui-font-size-sm)',
+        trigger: 'size-[var(--ui-control-size-xs,28px)] text-(length:--ui-font-size-sm)',
         icon: 'size-[26px]',
         title: 'text-(length:--ui-font-size-xs)',
         description: 'text-(length:--ui-font-size-xs)',
         wrapper: 'mt-[6px]'
       },
       sm: {
-        trigger: 'size-[32px] text-(length:--ui-font-size-md)',
+        trigger: 'size-[var(--ui-control-size-sm,32px)] text-(length:--ui-font-size-md)',
         icon: 'size-[28px]',
         title: 'text-(length:--ui-font-size-sm)',
         description: 'text-(length:--ui-font-size-sm)',
         wrapper: 'mt-2'
       },
       md: {
-        trigger: 'size-[42px] text-(length:--ui-font-size-xl)',
+        trigger: 'size-[var(--ui-control-size-md,42px)] text-(length:--ui-font-size-xl)',
         icon: 'size-[38px]',
         title: 'text-(length:--ui-font-size-md)',
         description: 'text-(length:--ui-font-size-md)',
         wrapper: 'mt-[10px]'
       },
       lg: {
-        trigger: 'size-[48px] text-(length:--ui-font-size-2xl)',
+        trigger: 'size-[var(--ui-control-size-lg,48px)] text-(length:--ui-font-size-2xl)',
         icon: 'size-[44px]',
         title: 'text-(length:--ui-font-size-xl)',
         description: 'text-(length:--ui-font-size-xl)',
         wrapper: 'mt-[12px]'
       },
       xl: {
-        trigger: 'size-[60px] text-(length:--ui-font-size-3xl)',
+        trigger: 'size-[var(--ui-control-size-xl,60px)] text-(length:--ui-font-size-3xl)',
         icon: 'size-[56px]',
         title: 'text-(length:--ui-font-size-2xl)',
         description: 'text-(length:--ui-font-size-2xl)',
@@ -101,52 +101,52 @@ export default defineTheme({
     {
       orientation: 'horizontal',
       size: 'xs',
-      class: { separator: 'start-[calc(50%+16px)] end-[calc(-50%+16px)]' }
+      class: { separator: 'start-[calc(50%+var(--ui-control-size-xs,28px)/2+2px)] end-[calc(-50%+var(--ui-control-size-xs,28px)/2+2px)]' }
     },
     {
       orientation: 'horizontal',
       size: 'sm',
-      class: { separator: 'start-[calc(50%+20px)] end-[calc(-50%+20px)]' }
+      class: { separator: 'start-[calc(50%+var(--ui-control-size-sm,32px)/2+4px)] end-[calc(-50%+var(--ui-control-size-sm,32px)/2+4px)]' }
     },
     {
       orientation: 'horizontal',
       size: 'md',
-      class: { separator: 'start-[calc(50%+28px)] end-[calc(-50%+28px)]' }
+      class: { separator: 'start-[calc(50%+var(--ui-control-size-md,42px)/2+7px)] end-[calc(-50%+var(--ui-control-size-md,42px)/2+7px)]' }
     },
     {
       orientation: 'horizontal',
       size: 'lg',
-      class: { separator: 'start-[calc(50%+32px)] end-[calc(-50%+32px)]' }
+      class: { separator: 'start-[calc(50%+var(--ui-control-size-lg,48px)/2+8px)] end-[calc(-50%+var(--ui-control-size-lg,48px)/2+8px)]' }
     },
     {
       orientation: 'horizontal',
       size: 'xl',
-      class: { separator: 'start-[calc(50%+36px)] end-[calc(-50%+36px)]' }
+      class: { separator: 'start-[calc(50%+var(--ui-control-size-xl,60px)/2+6px)] end-[calc(-50%+var(--ui-control-size-xl,60px)/2+6px)]' }
     },
     {
       orientation: 'vertical',
       size: 'xs',
-      class: { separator: 'top-[30px]', item: 'gap-1.5' }
+      class: { separator: 'top-[calc(var(--ui-control-size-xs,28px)+2px)]', item: 'gap-1.5' }
     },
     {
       orientation: 'vertical',
       size: 'sm',
-      class: { separator: 'top-[38px]', item: 'gap-2' }
+      class: { separator: 'top-[calc(var(--ui-control-size-sm,32px)+6px)]', item: 'gap-2' }
     },
     {
       orientation: 'vertical',
       size: 'md',
-      class: { separator: 'top-[46px]', item: 'gap-2.5' }
+      class: { separator: 'top-[calc(var(--ui-control-size-md,42px)+4px)]', item: 'gap-2.5' }
     },
     {
       orientation: 'vertical',
       size: 'lg',
-      class: { separator: 'top-[54px]', item: 'gap-3' }
+      class: { separator: 'top-[calc(var(--ui-control-size-lg,48px)+6px)]', item: 'gap-3' }
     },
     {
       orientation: 'vertical',
       size: 'xl',
-      class: { separator: 'top-[62px]', item: 'gap-3.5' }
+      class: { separator: 'top-[calc(var(--ui-control-size-xl,60px)+2px)]', item: 'gap-3.5' }
     }
   ],
   defaultVariants: {

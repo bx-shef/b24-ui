@@ -80,7 +80,7 @@ export default defineTheme({
     itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-5)',
     itemLeadingAvatar: 'shrink-0 size-4 me-1',
     itemLeadingAvatarSize: '2xs', // @memo this wrong
-    itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex gap-1.5 items-center',
+    itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex gap-[var(--ui-control-gap-md,--spacing(1.5))] items-center',
     itemTrailingIcon: 'shrink-0 size-[25px] text-(--ui-color-base-5)',
     itemTrailingKbds: 'shrink-0 hidden lg:inline-flex items-center gap-0.5',
     itemWrapper: 'flex-1 flex flex-col text-start min-w-0',

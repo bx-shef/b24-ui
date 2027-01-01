@@ -61,7 +61,7 @@ export default () => {
       arrow: 'fill-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))]',
       group: 'grid',
       empty: [
-        'h-(--popup-window-delimiter-section-height)',
+        'min-h-(--popup-window-delimiter-section-height)',
         'py-2',
         'select-none outline-none whitespace-nowrap',
         'text-center',
@@ -114,7 +114,7 @@ export default () => {
       itemLeadingAvatarSize: '2xs', // @memo this wrong
       itemLeadingChip: 'shrink-0 size-[16px]',
       itemLeadingChipSize: 'sm',
-      itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex gap-1.5 items-center',
+      itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex items-center',
       itemTrailingIcon: 'shrink-0 size-[24px] text-(--ui-color-accent-main-primary)',
       itemWrapper: 'flex-1 flex flex-col min-w-0',
       itemLabel: 'truncate ms-[2px] -mt-px',
@@ -231,6 +231,8 @@ export default () => {
       },
       size: {
         xss: {
+          itemTrailing: 'gap-[var(--ui-control-gap-xss,--spacing(1.5))]',
+          empty: 'py-[var(--ui-control-py-xss,--spacing(2))] text-[length:var(--ui-control-text-xss,var(--ui-size-sm))]/(--ui-font-line-height-lg)',
           base: '[--main-ui-square-item-height:12px] h-[20px] gap-1 text-(length:--ui-font-size-4xs)/[normal]',
           leading: 'px-1',
           trailing: 'px-1',
@@ -247,6 +249,8 @@ export default () => {
           tagsItemDeleteIcon: 'size-[var(--ui-control-text-xss,10px)]'
         },
         xs: {
+          itemTrailing: 'gap-[var(--ui-control-gap-xs,--spacing(1.5))]',
+          empty: 'py-[var(--ui-control-py-xs,--spacing(2))] text-[length:var(--ui-control-text-xs,var(--ui-size-sm))]/(--ui-font-line-height-lg)',
           base: '[--main-ui-square-item-height:16px] h-[24px] gap-1 text-(length:--ui-font-size-4xs)/[normal]',
           leading: 'px-1',
           trailing: 'px-1',
@@ -263,6 +267,8 @@ export default () => {
           tagsItemDeleteIcon: 'size-[var(--ui-control-text-xs,10px)]'
         },
         sm: {
+          itemTrailing: 'gap-[var(--ui-control-gap-sm,--spacing(1.5))]',
+          empty: 'py-[var(--ui-control-py-sm,--spacing(2))] text-[length:var(--ui-control-text-sm,var(--ui-size-sm))]/(--ui-font-line-height-lg)',
           base: '[--main-ui-square-item-height:20px] h-[28px] gap-1.5 text-(length:--ui-font-size-xs)/[normal]',
           leading: 'px-1.5',
           trailing: 'px-1.5',
@@ -278,6 +284,8 @@ export default () => {
           tagsItemDeleteIcon: 'size-[var(--ui-control-text-sm,12px)]'
         },
         md: {
+          itemTrailing: 'gap-[var(--ui-control-gap-md,--spacing(1.5))]',
+          empty: 'py-[var(--ui-control-py-md,--spacing(2))] text-[length:var(--ui-control-text-md,var(--ui-size-sm))]/(--ui-font-line-height-lg)',
           base: '[--main-ui-square-item-height:24px] h-[34px] gap-1.5 text-(length:--ui-font-size-lg)/[normal]',
           leading: 'px-2',
           trailing: 'px-2',
@@ -292,6 +300,8 @@ export default () => {
           tagsItemDeleteIcon: 'size-[var(--ui-control-text-md,--spacing(4.5))]'
         },
         lg: {
+          itemTrailing: 'gap-[var(--ui-control-gap-lg,--spacing(1.5))]',
+          empty: 'py-[var(--ui-control-py-lg,--spacing(2))] text-[length:var(--ui-control-text-lg,var(--ui-size-sm))]/(--ui-font-line-height-lg)',
           base: '[--main-ui-square-item-height:28px] h-[38px] gap-2 text-(length:--ui-font-size-lg)/[normal]',
           leading: 'px-2',
           trailing: 'px-2',
@@ -306,6 +316,8 @@ export default () => {
           tagsItemDeleteIcon: 'size-[var(--ui-control-text-lg,22px)]'
         },
         xl: {
+          itemTrailing: 'gap-[var(--ui-control-gap-xl,--spacing(1.5))]',
+          empty: 'py-[var(--ui-control-py-xl,--spacing(2))] text-[length:var(--ui-control-text-xl,var(--ui-size-sm))]/(--ui-font-line-height-lg)',
           base: '[--main-ui-square-item-height:32px] h-[46px] gap-2 text-(length:--ui-font-size-2xl)/[normal]',
           leading: 'px-2',
           trailing: 'px-2',

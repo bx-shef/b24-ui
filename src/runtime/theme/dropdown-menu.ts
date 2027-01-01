@@ -30,10 +30,10 @@ export default defineTheme({
     filter: '',
     input: 'border-b border-default w-full',
     empty: [
-      'px-4.5 pt-4 pb-2',
+      'px-4.5 pt-[calc(var(--ui-control-py-md,--spacing(2))*2)] pb-[var(--ui-control-py-md,--spacing(2))]',
       'select-none outline-none whitespace-nowrap',
       'text-center',
-      'text-(length:--popup-window-delimiter-font-size)/(--ui-font-line-height-lg)',
+      'text-[length:var(--ui-control-text-md,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg)',
       'text-legend',
       'font-(--ui-font-weight-normal)'
     ].join(' '),
@@ -93,7 +93,7 @@ export default defineTheme({
     itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-2)',
     itemLeadingAvatar: 'shrink-0 size-4 me-1',
     itemLeadingAvatarSize: '2xs', // @memo this wrong
-    itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex gap-1.5 items-center',
+    itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex gap-[var(--ui-control-gap-md,--spacing(1.5))] items-center',
     itemTrailingIcon: 'shrink-0 size-[25px] text-(--ui-color-base-2)',
     itemTrailingKbds: 'shrink-0 hidden lg:inline-flex items-center gap-0.5',
     itemWrapper: 'flex-1 flex flex-col text-start min-w-0',

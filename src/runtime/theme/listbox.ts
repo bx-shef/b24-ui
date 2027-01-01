@@ -59,12 +59,13 @@ export default defineTheme({
     itemWrapper: 'flex-1 flex flex-col min-w-0',
     itemLabel: 'truncate',
     itemDescription: 'truncate -mt-[6px] text-description text-(length:--ui-font-size-sm)',
-    itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex gap-1.5 items-center',
+    itemTrailing: 'ml-auto rtl:ml-0 rtl:mr-auto inline-flex items-center',
     itemTrailingIcon: 'shrink-0 text-(--ui-color-accent-main-primary)'
   },
   variants: {
     size: {
       xss: {
+        itemTrailing: 'gap-[var(--ui-control-gap-xss,--spacing(1.5))]',
         label: 'p-1 text-[length:calc(var(--ui-control-text-xss,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
         empty: 'py-3 text-[10px]',
         loading: 'py-3',
@@ -75,9 +76,10 @@ export default defineTheme({
         itemLeadingAvatarSize: '3xs', // @memo this wrong
         itemLeadingChip: 'size-3 mt-0.5',
         itemLeadingChipSize: 'sm',
-        itemTrailingIcon: 'size-3 mt-0.5'
+        itemTrailingIcon: 'size-[var(--ui-control-icon-size-xss,--spacing(3))] mt-0.5'
       },
       xs: {
+        itemTrailing: 'gap-[var(--ui-control-gap-xs,--spacing(1.5))]',
         label: 'p-1 text-[length:calc(var(--ui-control-text-xs,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
         empty: 'py-3 text-[12px]',
         loading: 'py-3',
@@ -88,9 +90,10 @@ export default defineTheme({
         itemLeadingAvatarSize: '3xs', // @memo this wrong
         itemLeadingChip: 'size-3 mt-0.5',
         itemLeadingChipSize: 'sm',
-        itemTrailingIcon: 'size-4 mt-0.5'
+        itemTrailingIcon: 'size-[var(--ui-control-icon-size-xs,--spacing(4))] mt-0.5'
       },
       sm: {
+        itemTrailing: 'gap-[var(--ui-control-gap-sm,--spacing(1.5))]',
         label: 'p-1.5 text-[length:calc(var(--ui-control-text-sm,calc(10px+0.125rem))-0.125rem)]/3 gap-1.5',
         empty: 'py-4 text-[14px]',
         loading: 'py-4',
@@ -101,9 +104,10 @@ export default defineTheme({
         itemLeadingAvatarSize: '3xs', // @memo this wrong
         itemLeadingChip: 'size-4 mt-1',
         itemLeadingChipSize: 'sm',
-        itemTrailingIcon: 'size-5'
+        itemTrailingIcon: 'size-[var(--ui-control-icon-size-sm,--spacing(5))]'
       },
       md: {
+        itemTrailing: 'gap-[var(--ui-control-gap-md,--spacing(1.5))]',
         label: 'px-4.5 py-1.5 text-[length:calc(var(--ui-control-text-md,calc(--theme(--text-xs)+0.125rem))-0.125rem)]/[var(--tw-leading,--theme(--text-xs--line-height))] gap-1.5',
         empty: 'py-6 text-(length:--ui-font-size-xl)',
         loading: 'py-6',
@@ -114,9 +118,10 @@ export default defineTheme({
         itemLeadingAvatarSize: '2xs', // @memo this wrong
         itemLeadingChip: 'size-5 mt-1',
         itemLeadingChipSize: 'md',
-        itemTrailingIcon: 'size-6'
+        itemTrailingIcon: 'size-[var(--ui-control-icon-size-md,--spacing(6))]'
       },
       lg: {
+        itemTrailing: 'gap-[var(--ui-control-gap-lg,--spacing(1.5))]',
         label: 'p-2 text-[length:calc(var(--ui-control-text-lg,calc(--theme(--text-xs)+0.125rem))-0.125rem)]/[var(--tw-leading,--theme(--text-xs--line-height))] gap-2',
         empty: 'py-7 text-(length:--ui-font-size-xl)',
         loading: 'py-7',
@@ -127,9 +132,10 @@ export default defineTheme({
         itemLeadingAvatarSize: '2xs', // @memo this wrong
         itemLeadingChip: 'size-5 mt-1',
         itemLeadingChipSize: 'md',
-        itemTrailingIcon: 'size-6'
+        itemTrailingIcon: 'size-[var(--ui-control-icon-size-lg,--spacing(6))]'
       },
       xl: {
+        itemTrailing: 'gap-[var(--ui-control-gap-xl,--spacing(1.5))]',
         label: 'p-2 text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-xl)+0.125rem))-0.125rem)] gap-2',
         empty: 'py-8 text-(length:--ui-font-size-4xl)',
         loading: 'py-8',
@@ -140,7 +146,7 @@ export default defineTheme({
         itemLeadingAvatarSize: 'xs', // @memo this wrong
         itemLeadingChip: 'size-6',
         itemLeadingChipSize: 'lg',
-        itemTrailingIcon: 'size-6',
+        itemTrailingIcon: 'size-[var(--ui-control-icon-size-xl,--spacing(6))]',
         itemDescription: 'text-(length:--ui-font-size-xl)'
       }
     },

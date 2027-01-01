@@ -87,7 +87,9 @@ describe('Tree', () => {
         b24ui: { link: () => 'custom' }
       }
     })
-    expect(wrapper.findAll('[data-slot="link"]')[1]?.attributes('style')).toContain(`--ui-control-px-${size}, calc(var(--spacing) * ${base})`)
+    expect(wrapper.findAll('[data-slot="link"]')[1]?.attributes('style')).toContain(`--ui-control-px-${size}, calc(var(--b24ui-tree-spacing, var(--spacing, 0.25rem)) * ${base})`)
+    expect(wrapper.findAll('[data-slot="link"]')[1]?.attributes('style')).toContain(`--ui-control-icon-size-${size}`)
+    expect(wrapper.findAll('[data-slot="link"]')[1]?.attributes('style')).not.toContain('var(--ui-control-px,')
   })
 
   it('does not throw when flattened with a custom theme size', async () => {

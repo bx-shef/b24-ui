@@ -18,7 +18,7 @@ import { defineTheme } from '../utils/theme'
  */
 export default defineTheme({
   slots: {
-    root: 'relative isolate',
+    root: 'relative isolate [--b24ui-tree-spacing:--spacing(1)]',
     item: 'w-full',
     listWithChildren: 'border-s border-(--ui-color-divider-default)',
     itemWithChildren: 'ps-1.5 -ms-px',
@@ -49,31 +49,31 @@ export default defineTheme({
     },
     size: {
       xs: {
-        listWithChildren: 'ms-4',
+        listWithChildren: 'ms-[calc(var(--ui-control-px-xs,--spacing(2))+var(--ui-control-icon-size-xs,--spacing(4))/2)]',
         link: '[--ui-control-px:var(--ui-control-px-xs,--spacing(2))] px-(--ui-control-px) py-[var(--ui-control-py-xs,--spacing(1))] text-(length:--ui-font-size-xs) gap-[var(--ui-control-gap-xs,--spacing(1))]',
         linkLeadingIcon: 'size-[var(--ui-control-icon-size-xs,--spacing(4))]',
         linkTrailingIcon: 'size-[var(--ui-control-icon-size-xs,--spacing(4))]'
       },
       sm: {
-        listWithChildren: 'ms-4.5',
+        listWithChildren: 'ms-[calc(var(--ui-control-px-sm,--spacing(2.5))+var(--ui-control-icon-size-sm,--spacing(4))/2)]',
         link: '[--ui-control-px:var(--ui-control-px-sm,--spacing(2.5))] px-(--ui-control-px) py-[var(--ui-control-py-sm,--spacing(1.5))] text-(length:--ui-font-size-xs) gap-[var(--ui-control-gap-sm,--spacing(1.5))]',
         linkLeadingIcon: 'size-[var(--ui-control-icon-size-sm,--spacing(4))]',
         linkTrailingIcon: 'size-[var(--ui-control-icon-size-sm,--spacing(4))]'
       },
       md: {
-        listWithChildren: 'ms-5',
+        listWithChildren: 'ms-[calc(var(--ui-control-px-md,--spacing(2.5))+var(--ui-control-icon-size-md,--spacing(5))/2)]',
         link: '[--ui-control-px:var(--ui-control-px-md,--spacing(2.5))] px-(--ui-control-px) py-[var(--ui-control-py-md,--spacing(1.5))] text-(length:--ui-font-size-md) gap-[var(--ui-control-gap-md,--spacing(1.5))]',
         linkLeadingIcon: 'size-[var(--ui-control-icon-size-md,--spacing(5))]',
         linkTrailingIcon: 'size-[var(--ui-control-icon-size-md,--spacing(5))]'
       },
       lg: {
-        listWithChildren: 'ms-5.5',
+        listWithChildren: 'ms-[calc(var(--ui-control-px-lg,--spacing(3))+var(--ui-control-icon-size-lg,--spacing(5))/2)]',
         link: '[--ui-control-px:var(--ui-control-px-lg,--spacing(3))] px-(--ui-control-px) py-[var(--ui-control-py-lg,--spacing(2))] text-(length:--ui-font-size-md) gap-[var(--ui-control-gap-lg,--spacing(2))]',
         linkLeadingIcon: 'size-[var(--ui-control-icon-size-lg,--spacing(5))]',
         linkTrailingIcon: 'size-[var(--ui-control-icon-size-lg,--spacing(5))]'
       },
       xl: {
-        listWithChildren: 'ms-6',
+        listWithChildren: 'ms-[calc(var(--ui-control-px-xl,--spacing(3))+var(--ui-control-icon-size-xl,--spacing(6))/2)]',
         link: '[--ui-control-px:var(--ui-control-px-xl,--spacing(3))] px-(--ui-control-px) py-[var(--ui-control-py-xl,--spacing(2))] text-(length:--ui-font-size-xl) gap-[var(--ui-control-gap-xl,--spacing(2))]',
         linkLeadingIcon: 'size-[var(--ui-control-icon-size-xl,--spacing(6))]',
         linkTrailingIcon: 'size-[var(--ui-control-icon-size-xl,--spacing(6))]'

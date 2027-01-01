@@ -114,7 +114,7 @@ export default defineTheme({
     size: {
       xs: {
         fieldset: 'gap-x-[12px] gap-y-[4px]',
-        legend: 'text-(length:--ui-font-size-xs)',
+        legend: 'text-[length:var(--ui-control-text-xs,var(--ui-font-size-xs))]',
         base: 'size-[12px]',
         item: 'text-(length:--ui-font-size-xs)',
         label: 'leading-[11px]',
@@ -123,7 +123,7 @@ export default defineTheme({
       },
       sm: {
         fieldset: 'gap-x-[14px] gap-y-[6px]',
-        legend: 'text-(length:--ui-font-size-xs)',
+        legend: 'text-[length:var(--ui-control-text-sm,var(--ui-font-size-xs))]',
         base: 'size-[14px]',
         item: 'text-(length:--ui-font-size-sm)',
         label: 'leading-[14px]',
@@ -132,7 +132,7 @@ export default defineTheme({
       },
       md: {
         fieldset: 'gap-x-[16px] gap-y-2',
-        legend: 'text-(length:--ui-font-size-sm)',
+        legend: 'text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]',
         base: 'size-[16px]',
         item: 'text-(length:--ui-font-size-lg)',
         label: 'leading-[15px]',
@@ -141,7 +141,7 @@ export default defineTheme({
       },
       lg: {
         fieldset: 'gap-x-[16px] gap-y-2',
-        legend: 'text-(length:--ui-font-size-sm)',
+        legend: 'text-[length:var(--ui-control-text-lg,var(--ui-font-size-sm))]',
         base: 'size-[20px]',
         item: 'text-(length:--ui-font-size-xl)',
         label: 'leading-4.5',
