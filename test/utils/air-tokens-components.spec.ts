@@ -238,8 +238,12 @@ describe('Air Button foreground', () => {
 
   it('prefers icon-size and keeps the legacy icon override for every Air size', () => {
     expect(css).toContain('--ui-control-icon-size: initial;')
-    const icons = css.match(/--ui-btn-icon-size: var\(--ui-control-icon-size, var\(--ui-control-icon, \d+px\)\);/g)
-    expect(icons).toHaveLength(7)
+    const icons = css.match(/--ui-btn-icon-size: var\(--ui-control-icon-size, var\(--ui-control-icon, var\(--ui-control-icon-size-\w+, \d+px\)\)\);/g)
+    expect(icons).toHaveLength(6)
+    for (const size of ['xss', 'xs', 'sm', 'md', 'lg', 'xl']) {
+      const rule = css.split(`.ui-btn.--air.ui-btn-${size} {`)[1]?.split('}')[0]
+      for (const key of ['icon-size', 'px', 'gap']) expect(rule).toContain(`var(--ui-control-${key}-${size},`)
+    }
   })
 
   it.each(['alert', 'success'])('uses the semantic filled-%s content for text and icons', (variant) => {
