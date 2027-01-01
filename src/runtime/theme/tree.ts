@@ -50,33 +50,33 @@ export default defineTheme({
     size: {
       xs: {
         listWithChildren: 'ms-4',
-        link: 'px-2 py-1 text-(length:--ui-font-size-xs) gap-1',
-        linkLeadingIcon: 'size-4',
-        linkTrailingIcon: 'size-4'
+        link: '[--ui-control-px:var(--ui-control-px-xs,--spacing(2))] px-(--ui-control-px) py-[var(--ui-control-py-xs,--spacing(1))] text-(length:--ui-font-size-xs) gap-[var(--ui-control-gap-xs,--spacing(1))]',
+        linkLeadingIcon: 'size-[var(--ui-control-icon-size-xs,--spacing(4))]',
+        linkTrailingIcon: 'size-[var(--ui-control-icon-size-xs,--spacing(4))]'
       },
       sm: {
         listWithChildren: 'ms-4.5',
-        link: 'px-2.5 py-1.5 text-(length:--ui-font-size-xs) gap-1.5',
-        linkLeadingIcon: 'size-4',
-        linkTrailingIcon: 'size-4'
+        link: '[--ui-control-px:var(--ui-control-px-sm,--spacing(2.5))] px-(--ui-control-px) py-[var(--ui-control-py-sm,--spacing(1.5))] text-(length:--ui-font-size-xs) gap-[var(--ui-control-gap-sm,--spacing(1.5))]',
+        linkLeadingIcon: 'size-[var(--ui-control-icon-size-sm,--spacing(4))]',
+        linkTrailingIcon: 'size-[var(--ui-control-icon-size-sm,--spacing(4))]'
       },
       md: {
         listWithChildren: 'ms-5',
-        link: 'px-2.5 py-1.5 text-(length:--ui-font-size-md) gap-1.5',
-        linkLeadingIcon: 'size-5',
-        linkTrailingIcon: 'size-5'
+        link: '[--ui-control-px:var(--ui-control-px-md,--spacing(2.5))] px-(--ui-control-px) py-[var(--ui-control-py-md,--spacing(1.5))] text-(length:--ui-font-size-md) gap-[var(--ui-control-gap-md,--spacing(1.5))]',
+        linkLeadingIcon: 'size-[var(--ui-control-icon-size-md,--spacing(5))]',
+        linkTrailingIcon: 'size-[var(--ui-control-icon-size-md,--spacing(5))]'
       },
       lg: {
         listWithChildren: 'ms-5.5',
-        link: 'px-3 py-2 text-(length:--ui-font-size-md) gap-2',
-        linkLeadingIcon: 'size-5',
-        linkTrailingIcon: 'size-5'
+        link: '[--ui-control-px:var(--ui-control-px-lg,--spacing(3))] px-(--ui-control-px) py-[var(--ui-control-py-lg,--spacing(2))] text-(length:--ui-font-size-md) gap-[var(--ui-control-gap-lg,--spacing(2))]',
+        linkLeadingIcon: 'size-[var(--ui-control-icon-size-lg,--spacing(5))]',
+        linkTrailingIcon: 'size-[var(--ui-control-icon-size-lg,--spacing(5))]'
       },
       xl: {
         listWithChildren: 'ms-6',
-        link: 'px-3 py-2 text-(length:--ui-font-size-xl) gap-2',
-        linkLeadingIcon: 'size-6',
-        linkTrailingIcon: 'size-6'
+        link: '[--ui-control-px:var(--ui-control-px-xl,--spacing(3))] px-(--ui-control-px) py-[var(--ui-control-py-xl,--spacing(2))] text-(length:--ui-font-size-xl) gap-[var(--ui-control-gap-xl,--spacing(2))]',
+        linkLeadingIcon: 'size-[var(--ui-control-icon-size-xl,--spacing(6))]',
+        linkTrailingIcon: 'size-[var(--ui-control-icon-size-xl,--spacing(6))]'
       }
     },
     selected: {

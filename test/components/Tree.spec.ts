@@ -77,6 +77,18 @@ describe('Tree', () => {
     ['with dynamic slot', { props, slots: { app: () => 'dynamic slot' } }]
   ])
 
+  it.each([['xs', 2], ['xl', 3]] as const)('keeps the %s fallback for flattened rows with replaced classes', async (size, base) => {
+    const wrapper = await mountSuspended(Tree, {
+      props: {
+        items: [{ label: 'app', defaultExpanded: true, children: [{ label: 'child' }] }],
+        nested: false,
+        size,
+        b24ui: { link: () => 'custom' }
+      }
+    })
+    expect(wrapper.findAll('[data-slot="link"]')[1]?.attributes('style')).toContain(`--ui-control-px-${size}, calc(var(--spacing) * ${base})`)
+  })
+
   it('does not throw when flattened with a custom theme size', async () => {
     const wrapper = await mountSuspended(Tree, {
       props: {
