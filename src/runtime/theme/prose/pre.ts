@@ -23,7 +23,7 @@ export default defineTheme({
     ].join(' '),
     filename: 'text-(--ui-color-design-tinted-na-content) text-(length:--ui-font-size-md)/(--ui-size-xl)',
     icon: 'size-[16px] shrink-0 mt-px',
-    copy: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11 absolute top-[11px] end-[11px] lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100 transition',
+    copy: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11 absolute top-2.75 end-2.75 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100 transition',
     base: [
       'text-(--ui-color-base-1)',
       'group',

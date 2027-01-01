@@ -49,7 +49,7 @@ export default defineTheme({
       vertical: {
         header: 'flex-col gap-4',
         item: 'flex text-start',
-        separator: 'start-[calc(50%-1px)] -bottom-[10px] w-0.5'
+        separator: 'start-[calc(50%-1px)] -bottom-2.5 w-0.5'
       }
     },
     size: {

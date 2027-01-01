@@ -20,7 +20,7 @@ export default defineTheme({
         root: 'rounded-(--ui-border-radius-md)'
       },
       false: {
-        root: 'max-h-[200px] overflow-hidden rounded-b-(--ui-border-radius-md) [&_pre]:overflow-hidden',
+        root: 'max-h-50 overflow-hidden rounded-b-(--ui-border-radius-md) [&_pre]:overflow-hidden',
         footer: 'inset-x-0 bottom-0 border border-t-0 border-(--ui-color-design-outline-stroke) bg-linear-to-t from-(--ui-color-g-plastic-greish-bg)'
       }
     }
