@@ -32,7 +32,7 @@ const sides = [
         close
       >
         <template #body>
-          <Placeholder class="h-48 w-full" />
+          <Placeholder class="min-h-48 size-full" />
         </template>
         <template #footer>
           <B24Button label="Отмена" color="air-tertiary-no-accent" @click="open = false" />
@@ -42,13 +42,13 @@ const sides = [
       <B24Drawer title="Стек шторок" :inset="inset" :handle="handle" :handle-only="handleOnly" close>
         <B24Button color="air-secondary-accent" label="Открыть стек" />
         <template #body>
-          <Placeholder class="h-48 w-full" />
+          <Placeholder class="min-h-48 size-full" />
         </template>
         <template #footer>
           <B24Drawer title="Вложенная шторка" :inset="inset" :handle="handle" :handle-only="handleOnly" close>
             <B24Button color="air-primary" label="Открыть вложенную шторку" />
             <template #body>
-              <Placeholder class="h-48 w-full" />
+              <Placeholder class="min-h-48 size-full" />
             </template>
           </B24Drawer>
         </template>
@@ -67,7 +67,7 @@ const sides = [
       >
         <B24Button label="Открыть без закрытия по Esc" />
         <template #body>
-          <Placeholder class="h-48 w-full" />
+          <Placeholder class="min-h-48 size-full" />
         </template>
       </B24Drawer>
 
@@ -84,7 +84,7 @@ const sides = [
           <B24Button color="air-secondary-no-accent" label="На весь экран" @click="snapPoint = 1" />
         </template>
         <template #body>
-          <Placeholder class="h-64 w-full" />
+          <Placeholder class="min-h-64 size-full" />
         </template>
       </B24Drawer>
 

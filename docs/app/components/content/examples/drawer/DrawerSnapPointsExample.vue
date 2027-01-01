@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const { inset = true } = defineProps<{ inset?: boolean }>()
+
 const snapPoints = [0.35, 0.6, 1]
 const snapPoint = ref<number | string | null>(0.35)
 const places = [
@@ -17,6 +19,7 @@ const places = [
   <B24Drawer
     v-model:snap-point="snapPoint"
     :snap-points="snapPoints"
+    :inset="inset"
     title="Места поблизости"
     description="Перетащите шторку или выберите высоту кнопкой."
     :b24ui="{ container: 'max-w-xl mx-auto' }"

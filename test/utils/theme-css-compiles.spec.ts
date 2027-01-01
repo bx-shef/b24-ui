@@ -114,6 +114,12 @@ const compiler = await compile(
   '@import "tailwindcss";\n@import "./index.css";\n',
   { base: TOKEN_ENTRY_DIR, loadStylesheet: async (id: string, base: string) => loadStylesheet(id, base) }
 )
+const drawerClip = readFileSync(join(THEME_DIR, 'drawer.ts'), 'utf8').match(/\[clip-path:inset\(calc[^\]]+\]/)?.[0]
+const prefixed = await compile('@import "tailwindcss" prefix(tw);', {
+  base: TOKEN_ENTRY_DIR,
+  loadStylesheet: async (id: string, base: string) => loadStylesheet(id, base)
+})
+
 const overrides = [
   ['range', 'size-[var(--ui-control-box-md,16px)]', 'width: var(--ui-control-box-md,16px)'],
   ['tree', '[--b24ui-tree-spacing:--spacing(1)]', '--b24ui-tree-spacing: var(--spacing)'],
@@ -127,6 +133,12 @@ const overrides = [
 const css = compiler.build([...candidates, ...overrides.map(([, candidate]) => candidate)])
 
 describe('Air overrides', () => {
+  it('clips an inset drawer using the prefixed radius token', () => {
+    expect(drawerClip).toBeDefined()
+    const candidate = `tw:${drawerClip}`
+    expect(ruleFor(prefixed.build([candidate]), candidate)).toContain('var(--tw-radius-lg)')
+  })
+
   it.each(overrides)('%s emits %s with a fallback', (theme, candidate, declaration) => {
     expect(readFileSync(join(THEME_DIR, theme + '.ts'), 'utf8')).toContain(candidate)
     expect(ruleFor(css, candidate)).toContain(declaration)

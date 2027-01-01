@@ -194,6 +194,13 @@ slots:
 ---
 prettier: true
 name: 'drawer-snap-points-example'
+options:
+  - name: 'inset'
+    label: 'inset'
+    default: true
+    items:
+      - true
+      - false
 ---
 ::
 

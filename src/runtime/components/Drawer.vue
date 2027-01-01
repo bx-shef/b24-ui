@@ -197,7 +197,7 @@ parentStack?.add(stackEntry)
 onBeforeUnmount(() => parentStack?.delete(stackEntry))
 
 const stackStyle = computed(() => stack.value > 0
-  ? { '--drawer-stack': stack.value, '--drawer-own-width': `${size.value.width}px`, '--drawer-stack-width': `${frontmost.value.width}px`, '--drawer-stack-height': `${frontmost.value.height}px` }
+  ? { '--snap-offset': '0px', '--drawer-stack': stack.value, '--drawer-own-width': `${size.value.width}px`, '--drawer-stack-width': `${frontmost.value.width}px`, '--drawer-stack-height': `${frontmost.value.height}px` }
   : undefined)
 
 // Reka 2 measures snap points vertically, including for side drawers.
@@ -230,7 +230,7 @@ const contentEvents = { pointerDownOutside }
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
   side: props.side,
   inset: props.inset,
-  snapPoints: vertical.value && !!props.snapPoints?.length,
+  snapPoints: stack.value === 0 && vertical.value && !!props.snapPoints?.length,
   overlay: props.overlay,
   overlayBlur: props.overlayBlur,
   scrollbarThin: props.scrollbarThin
