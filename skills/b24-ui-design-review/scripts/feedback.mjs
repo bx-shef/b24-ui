@@ -164,7 +164,7 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
   const report = { directory, views: {}, failures: [] }
   const air = profile === 'air'
   const dimensions = air ? airSizes : sizes
-  const contract = [threshold, profile, states, Boolean(axePath)]
+  const contract = [threshold, profile, states, Boolean(axePath), air ? digest(String(exercise)) : null]
   const probes = []
   let phase = 'input'
   try {
@@ -272,7 +272,24 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
   } catch {
     Object.assign(report, { next: 'stop', reason: 'incomplete', incomplete: phase })
   }
+  if (report.contract && !report.incomplete) {
+    const regression = {
+      version: 1, contract: report.contract, probe: report.probeContract || null,
+      checks: [...new Set(report.failures)]
+    }
+    await writeFile(join(directory, 'regression.json'), JSON.stringify(regression, null, 2), { flag: 'wx', mode: 0o600 })
+  }
   await writeFile(join(directory, 'feedback.json'), JSON.stringify(report, null, 2), { flag: 'wx', mode: 0o600 })
   console.log(JSON.stringify(report))
   return report
+}
+
+// Run the same trusted exercise. Never load code from a recorded failure.
+export function checkRegression(record, result) {
+  if (record?.version !== 1 || !result?.contract || result.incomplete
+    || record.contract !== result.contract || record.probe !== (result.probeContract || null)
+    || !Array.isArray(record.checks) || !Array.isArray(result.failures)) throw new Error('Incompatible regression')
+  const remaining = result.failures.filter(id => record.checks.includes(id))
+  const added = result.failures.filter(id => !record.checks.includes(id))
+  return { pass: result.failures.length === 0 && ['review', 'audit'].includes(result.reason), remaining, added }
 }

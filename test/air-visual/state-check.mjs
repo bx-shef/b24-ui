@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { readFile, rm } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
-import { feedback } from '../../skills/b24-ui-design-review/scripts/feedback.mjs'
+import { feedback, checkRegression } from '../../skills/b24-ui-design-review/scripts/feedback.mjs'
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM })
 const server = createServer((_req, res) => {
@@ -49,6 +49,11 @@ try {
   broken = false
   const fixed = await run([original])
   assert.equal(fixed.reason, 'review')
+  const record = JSON.parse(await readFile(original.directory + '/regression.json', 'utf8'))
+  assert.equal(checkRegression(record, original).pass, false)
+  assert.equal(checkRegression(record, fixed).pass, true)
+  assert.throws(() => checkRegression(record, { ...fixed, incomplete: 'history' }))
+  assert.throws(() => checkRegression({ ...record, contract: '' }, fixed))
   assert.equal((await run([], { exercise: () => ({ visible: true }) })).reason, 'incomplete')
   assert.equal((await run([], { states: ['bad', 'bad'] })).reason, 'incomplete')
   assert.equal((await run([], { axePath: undefined })).reason, 'incomplete')
