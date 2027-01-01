@@ -10,6 +10,7 @@ const keys = new Set([
   'onEntryFocus', 'onOpenAutoFocus', 'onCloseAutoFocus'
 ])
 
+/** Keep supported Reka positioning and event props when rendering a nested menu. */
 export function subMenuContent(content?: object) {
   return Object.fromEntries(Object.entries(content ?? {}).filter(([key]) => keys.has(key)))
 }
