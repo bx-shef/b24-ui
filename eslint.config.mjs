@@ -1,6 +1,7 @@
 import { createConfigForNuxt } from '@nuxt/eslint-config/flat'
 import { fileURLToPath } from 'node:url'
 import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
+import { createJiti } from 'jiti'
 import { getDefaultSelectors } from 'eslint-plugin-better-tailwindcss/defaults'
 
 /**
@@ -347,6 +348,19 @@ function betterTailwindcssConfig(files, entryPoint, { ignore = [], settings = {}
   }
 }
 
+const b24ui = await createJiti(import.meta.url).import('./src/eslint.ts', { default: true })
+
+// Use the public selectors and Air palette rules in the docs and both playgrounds.
+function appTailwindcssConfig(files, entryPoint, options = {}) {
+  const [{ settings, rules }] = b24ui({ entryPoint: fileURLToPath(new URL(entryPoint, import.meta.url)) })
+  const [, palette] = rules['better-tailwindcss/no-restricted-classes']
+  return betterTailwindcssConfig(files, entryPoint, {
+    ...options,
+    settings: { selectors: settings['better-tailwindcss'].selectors },
+    rules: { 'better-tailwindcss/no-restricted-classes': ['error', palette] }
+  })
+}
+
 export default createConfigForNuxt({
   features: {
     tooling: true,
@@ -390,17 +404,23 @@ export default createConfigForNuxt({
     'bitrix24-ui/no-bare-prop-refs': 'error',
     'bitrix24-ui/no-unresolved-form-field-refs': 'error'
   }
-}).append(betterTailwindcssConfig(['docs/app/**/*.vue'], 'docs/app/assets/css/main.css', {
+}).append(appTailwindcssConfig(['docs/app/**/*.{vue,ts}'], 'docs/app/assets/css/main.css', {
   ignore: [
     ...AIR_HOOK_CLASSES,
     // Hook classes styled in `docs/app/assets/css/main.css` or in scoped `<style>` blocks.
-    '^bg-grid-example$', '^custom-scrollbar-transparent$', '^(nuxt|vue)-only$',
+    '^vsk-docs$', '^bg-grid-example$', '^custom-scrollbar-transparent$', '^(nuxt|vue)-only$',
     '^squircle$', '^example$', '^my-table-tbody$'
   ]
 })).append(
-  betterTailwindcssConfig(['playgrounds/nuxt/app/**/*.vue'], 'playgrounds/nuxt/app/assets/css/main.css', { ignore: AIR_HOOK_CLASSES })
+  appTailwindcssConfig(['playgrounds/nuxt/app/**/*.{vue,ts}'], 'playgrounds/nuxt/app/assets/css/main.css', {
+    ignore: AIR_HOOK_CLASSES,
+    ignores: ['playgrounds/nuxt/app/pages/filter-source.vue']
+  })
 ).append(
-  betterTailwindcssConfig(['playgrounds/vue/src/**/*.vue'], 'playgrounds/vue/src/assets/css/main.css', { ignore: AIR_HOOK_CLASSES })
+  // Keep the standalone filter fixture on its existing rules.
+  betterTailwindcssConfig(['playgrounds/nuxt/app/pages/filter-source.vue'], 'playgrounds/nuxt/app/assets/css/main.css', { ignore: AIR_HOOK_CLASSES })
+).append(
+  appTailwindcssConfig(['playgrounds/vue/src/**/*.{vue,ts}'], 'playgrounds/vue/src/assets/css/main.css', { ignore: AIR_HOOK_CLASSES })
 ).append(
   // Theme files use defineTheme or `export default (options) => ({...})`. Only the tv
   // class paths are checked, minus the `*Size` slots which hold a size prop for a nested component.

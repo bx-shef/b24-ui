@@ -25,7 +25,7 @@ useCanonical('/raw/showcase.md')
       <div class="flex flex-wrap items-end justify-between gap-6 mb-9 sm:mb-12">
         <div class="max-w-2xl">
           <h1 class="text-[clamp(32px,5vw,64px)] leading-[1.08] font-bold tracking-tight text-balance">
-            Сделано на <span class="text-[#0858a5] dark:text-[#8cc9ff]">Б24 UI</span>
+            Сделано на <span class="text-(--showcase-link)">Б24 UI</span>
           </h1>
           <p class="text-base sm:text-lg leading-relaxed mt-4 text-pretty">
             {{ description }}
@@ -45,7 +45,7 @@ useCanonical('/raw/showcase.md')
           :title="item.name"
           :as="{ title: 'h2' }"
           :description="item.summary"
-          class="group wrap-anywhere overflow-hidden rounded-2xl focus-within:ring-2 focus-within:ring-blue-500"
+          class="group wrap-anywhere overflow-hidden rounded-2xl focus-within:ring-2 focus-within:ring-primary"
           :b24ui="{
             container: 'p-0 sm:p-0',
             wrapper: 'items-stretch',
@@ -64,14 +64,14 @@ useCanonical('/raw/showcase.md')
               height="900"
               class="w-full aspect-video border-b border-black/10"
             >
-            <div class="px-5 sm:px-6 mt-5 mb-2 text-sm font-medium text-[#0858a5] dark:text-[#8cc9ff]">
+            <div class="px-5 sm:px-6 mt-5 mb-2 text-sm font-medium text-(--showcase-link)">
               {{ showcaseCategories[item.category] }}
             </div>
           </template>
           <template #footer>
             <div class="flex items-center justify-between gap-2 text-sm">
               <span>{{ item.author }}</span>
-              <span class="text-[#0858a5] dark:text-[#8cc9ff] font-medium group-hover:underline">Подробнее →</span>
+              <span class="text-(--showcase-link) font-medium group-hover:underline">Подробнее →</span>
             </div>
           </template>
         </B24PageCard>

@@ -29,7 +29,7 @@ useCanonical(`/raw/showcase/${item.id}.md`)
 <template>
   <main>
     <B24Container class="py-7 sm:py-12 text-label">
-      <NuxtLink :to="`/showcase/#case-${item.id}`" class="inline-flex items-center min-h-11 text-[#0858a5] dark:text-[#8cc9ff] hover:underline">
+      <NuxtLink :to="`/showcase/#case-${item.id}`" class="inline-flex items-center min-h-11 text-(--showcase-link) hover:underline">
         ← Все решения
       </NuxtLink>
       <div class="mt-5 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">

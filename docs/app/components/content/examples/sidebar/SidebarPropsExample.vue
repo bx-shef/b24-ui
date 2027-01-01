@@ -46,7 +46,7 @@ const items: NavigationMenuItem[] = [
     >
       <template #header>
         <B24Icon v-if="open" name="i-bx24-common-b24-bitrix-24" class="w-auto h-5 " />
-        <B24Icon v-else name="i-bx24-main-b-24" class="w-auto h-8 text-[#2fc6f6]" />
+        <B24Icon v-else name="i-bx24-main-b-24" class="w-auto h-8 text-primary" />
       </template>
 
       <B24NavigationMenu

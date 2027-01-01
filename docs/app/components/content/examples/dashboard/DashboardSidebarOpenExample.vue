@@ -30,7 +30,7 @@ defineShortcuts({
   >
     <template #header="{ collapsed }">
       <Logo v-if="!collapsed" class="h-5 w-auto text-label" />
-      <B24Icon v-else name="i-bx24-main-b-24" class="size-10 text-[#2fc6f6] mx-auto" />
+      <B24Icon v-else name="i-bx24-main-b-24" class="size-10 text-primary mx-auto" />
     </template>
 
     <B24NavigationMenu

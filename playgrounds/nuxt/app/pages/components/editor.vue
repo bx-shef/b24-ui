@@ -480,7 +480,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
       <B24EditorToolbar
         :editor="editor"
         :items="toolbarItems"
-        class="overflow-x-auto mx-auto sticky z-100 top-0 backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 edge-dark:bg-[#21334cf0] edge-light:bg-(--ui-color-base-white-fixed) shadow-sm"
+        class="overflow-x-auto mx-auto sticky z-100 top-0 backdrop-blur-3xl bg-(--ui-color-bg-content-primary) border border-(--ui-color-divider-default) rounded-md p-1 edge-dark:bg-(--ui-color-leftmenu-bg-overlayed) edge-light:bg-(--ui-color-base-white-fixed) shadow-sm"
       >
         <template #link>
           <EditorLinkPopover :editor="editor" auto-open />
@@ -490,7 +490,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
         :editor="editor"
         :items="toolbarItems"
         layout="bubble"
-        :b24ui="{ base: 'edge-dark:bg-[#21334cf0] edge-light:bg-(--ui-color-base-white-fixed) shadow-sm' }"
+        :b24ui="{ base: 'edge-dark:bg-(--ui-color-leftmenu-bg-overlayed) edge-light:bg-(--ui-color-base-white-fixed) shadow-sm' }"
         :should-show="({ editor, view, state }) => {
           if (editor.isActive('imageUpload') || editor.isActive('image')) {
             return false
@@ -508,7 +508,7 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
         :editor="editor"
         :items="imageToolbarItems(editor)"
         layout="bubble"
-        :b24ui="{ base: 'edge-dark:bg-[#21334cf0] edge-light:bg-(--ui-color-base-white-fixed) shadow-sm' }"
+        :b24ui="{ base: 'edge-dark:bg-(--ui-color-leftmenu-bg-overlayed) edge-light:bg-(--ui-color-base-white-fixed) shadow-sm' }"
         :should-show="({ editor, view }) => {
           return editor.isActive('image') && view.hasFocus()
         }"

@@ -3,7 +3,7 @@
     <B24Link
       to="https://github.com/bx-shef/b24-ui"
       target="_blank"
-      class="hover:ring-3 hover:ring-blue-500 transition"
+      class="hover:ring-3 hover:ring-primary transition"
       raw
     >
       <B24Avatar

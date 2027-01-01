@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "3ea65ec01d3da420244bb1bef16933edb7b56c26",
+  "cursor": "bae62d07fcd65b3d45eb6d613a14c89d1a67045e",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5244,10 +5244,16 @@
       "summary": "feat(table): перейти на TanStack Table v9"
     },
     "3ea65ec01d3da420244bb1bef16933edb7b56c26": {
+      "pr": 915,
+      "b24ui_sha": "9762952a006e4f419631be1fd9af918d5b645d3a",
+      "decision": "port",
+      "summary": "fix(components): read the control scale in the remaining slots (#7366)"
+    },
+    "bae62d07fcd65b3d45eb6d613a14c89d1a67045e": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "fix(components): read the control scale in the remaining slots (#7366)"
+      "summary": "feat(module): lint the class and ui of objects and palette colors in docs (#7363)"
     }
   }
 }

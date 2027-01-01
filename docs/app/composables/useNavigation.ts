@@ -157,7 +157,7 @@ function groupChildrenByCategory(items: ContentNavigationItem[], slug: string): 
          * @memo this path
          */
         path: `/docs/${slug}/`,
-        class: 'framework' in category ? [`${category.framework}-only`] : undefined,
+        class: 'framework' in category ? [category.framework === 'nuxt' ? 'nuxt-only' : 'vue-only'] : undefined,
         children: categorized[category.id]
       })
     }
