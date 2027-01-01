@@ -8,18 +8,21 @@ import { useComponentProps, useComponentTheme as selectTheme, useThemeConfig } f
 
 type Theme = { slots: NonNullable<TVSlots>, variants?: Record<string, any> }
 type SlotProps<T extends Theme> = TVProps<NonNullable<T['variants']>>
+/** Typed class functions keyed by the slots declared in the component theme. */
 export type ComponentThemeSlots<T extends Theme> = {
   [K in keyof T['slots']]: (props?: SlotProps<T>) => string
 }
 
-// Preserve the selector signature previously exported through the public barrel.
+/** Select the current theme and honor unstyled settings in the enclosing B24Theme. */
 export function useComponentTheme<T extends object>(source: () => T): ComputedRef<T>
+/** Resolve props and reactive slot classes, including variants derived from the resolved props. */
 export function useComponentTheme<P extends object, T extends Theme>(
   name: string,
   props: P,
   theme: T,
   variants?: (props: P) => TVVariantProps<NonNullable<T['variants']>> & Record<string, unknown>
 ): { props: P, b24ui: ComputedRef<ComponentThemeSlots<T>> }
+/** Resolve a theme selector or bind a named component to the Air variant engine. */
 export function useComponentTheme<P extends object, T extends Theme>(
   name: string | (() => object),
   props?: P,
