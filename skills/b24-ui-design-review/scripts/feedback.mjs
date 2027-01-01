@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { guardContext, scanPage } from './scan.mjs'
 
 const sizes = { desktop: [1280, 832], phone: [390, 844] }
+const airSizes = { narrow: [320, 844], phone: sizes.phone, tablet: [768, 844], desktop: sizes.desktop }
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 
 // Never send a reference to the page under test. Decode in a separate blank context.
@@ -108,13 +109,14 @@ function decision(history, current, allowed, unchanged, reopening = false) {
   return { next: 'edit', attempt: history.length + 1, target: current.failures[0] }
 }
 
-async function localPage(browser, viewport, address, ready, errors) {
+async function localPage(browser, viewport, address, ready, errors, axePath) {
   const url = new URL(address)
   if (url.protocol !== 'http:' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
     || url.username || url.password) throw new Error('Local only')
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' })
   try {
     await guardContext(context, url, errors, true)
+    if (axePath) await context.addInitScript({ path: axePath })
     const page = await context.newPage()
     context.on('page', () => errors.add('popup'))
     page.on('pageerror', () => errors.add('runtime'))
@@ -132,36 +134,79 @@ async function localPage(browser, viewport, address, ready, errors) {
   }
 }
 
+// Counts only. A small target is a review hint, not a WCAG verdict.
+function layoutMetrics() {
+  const targets = [...document.querySelectorAll('button,a[href],input,select,[role="button"],[role="combobox"]')]
+    .filter(el => !el.matches(':disabled,[aria-disabled="true"]') && el.checkVisibility({ visibilityProperty: true }))
+    .map(el => el.getBoundingClientRect()).filter(r => r.width && r.height)
+  return {
+    overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
+    below44: targets.filter(r => Math.min(r.width, r.height) < 44).length,
+    below24: targets.filter(r => Math.min(r.width, r.height) < 24).length
+  }
+}
+
+async function accessibility() {
+  const result = await window.axe.run(document, {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+    resultTypes: ['violations', 'incomplete']
+  })
+  const summarize = rules => rules.map(({ id, nodes }) => {
+    if (!/^[a-z0-9-]{1,64}$/.test(id) || !nodes.length || nodes.length > 5000) throw new Error('Invalid rule')
+    return [id, nodes.length]
+  })
+  return { violations: summarize(result.violations), incomplete: summarize(result.incomplete) }
+}
+
 // Custom open is for trusted test fixtures with their own isolation and cleanup.
-export async function feedback({ browser, address, ready, open, exercise, revision, review, probe, references = {}, threshold = 90, history = [], allowed = false, unchanged = false }) {
+export async function feedback({ browser, address, ready, open, exercise, revision, review, probe, profile = 'default', states = [], axePath, references = {}, threshold = 90, history = [], allowed = false, unchanged = false }) {
   const directory = await mkdtemp(join(tmpdir(), 'b24-feedback-'))
   const report = { directory, views: {}, failures: [] }
-  const contract = [threshold]
+  const air = profile === 'air'
+  const dimensions = air ? airSizes : sizes
+  const contract = [threshold, profile, states, Boolean(axePath)]
   const probes = []
   let phase = 'input'
   try {
+    if (!['default', 'air'].includes(profile) || (air && !axePath) || (axePath && open)
+      || !Array.isArray(states) || states.length > 10 || states.some(id => typeof id !== 'string' || !/^[a-z][a-z0-9_-]{0,39}$/.test(id))
+      || new Set(states).size !== states.length) throw new Error('Profile')
     if (!Array.isArray(history) || history.length > 3 || !Number.isFinite(threshold) || threshold <= 0 || threshold > 100
-      || Object.keys(references).some(key => !Object.hasOwn(sizes, key))) throw new Error('Invalid input')
+      || Object.keys(references).some(key => !Object.hasOwn(dimensions, key))) throw new Error('Invalid input')
     if (revision !== undefined) {
       if (typeof revision !== 'string' || !/^[a-f0-9]{64}$/.test(revision)) throw new Error('Revision')
       report.revision = revision
     }
-    for (const [size, [width, height]] of Object.entries(sizes)) {
+    for (const [size, [width, height]] of Object.entries(dimensions)) {
       phase = size + ':open'
       const errors = new Set()
       const page = open
         ? await open({ width, height }, size)
-        : await localPage(browser, { width, height }, address, ready, errors)
+        : await localPage(browser, { width, height }, address, ready, errors, axePath)
       try {
         const url = new URL(page.url())
         if (url.protocol !== 'http:' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || url.username || url.password) throw new Error('Local only')
         phase = size + ':scan'
-        const { frames, incomplete } = await scanPage(page, directory, size)
-        if (incomplete || !frames.some(f => f.tested) || frames.some(f => f.viewport[2] !== width || f.viewport[3] !== height || f.dpr !== 1)) throw new Error('Incomplete scan')
-        const findings = frames.flatMap(({ file, findings }) => findings.map(({ reason, area }) => ({ file, reason, area })))
-        const view = { file: frames[0].file, findings }
+        const measure = async (prefix) => {
+          if (page.url() !== url.href || errors.size) throw new Error('Unexpected route')
+          const { frames, incomplete } = await scanPage(page, directory, prefix)
+          if (incomplete || !frames.some(f => f.tested) || frames.some(f => f.viewport[2] !== width || f.viewport[3] !== height || f.dpr !== 1)) throw new Error('Incomplete scan')
+          const findings = frames.flatMap(({ file, findings }) => findings.map(({ reason, area }) => ({ file, reason, area })))
+          const snapshot = { file: frames[0].file, findings }
+          for (const { file, reason } of findings) report.failures.push(size + ':' + file + ':' + reason)
+          if (air) {
+            snapshot.layout = await page.evaluate(layoutMetrics)
+          }
+          if (axePath) {
+            snapshot.accessibility = await page.evaluate(accessibility)
+            for (const [id, count] of snapshot.accessibility.violations) {
+              for (let i = 0; i < count; i++) report.failures.push(prefix + ':axe:' + id)
+            }
+          }
+          return snapshot
+        }
+        const view = await measure(size)
         report.views[size] = view
-        for (const { file, reason } of findings) report.failures.push(size + ':' + file + ':' + reason)
         const reference = references[size]
         if (reference !== undefined) {
           phase = size + ':reference'
@@ -174,7 +219,22 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
           view.probes = Object.fromEntries(values)
           probes.push([size, values.map(([id]) => id).sort()])
         }
-        const checks = Object.entries(await exercise(page, size))
+        let index = 0
+        let invalid = false
+        const checkpoint = async (id) => {
+          if (invalid || index >= states.length || states[index] !== id) {
+            invalid = true
+            throw new Error('Unexpected checkpoint')
+          }
+          invalid = true
+          const snapshot = await measure(size + '-' + id)
+          view.states ||= {}
+          view.states[id] = snapshot
+          index++
+          invalid = false
+        }
+        const checks = Object.entries(await exercise(page, size, checkpoint))
+        if (invalid || index !== states.length) throw new Error('Missing checkpoint')
         if (!checks.length || checks.some(([id, value]) => !/^[a-z][a-z0-9_-]{0,63}$/.test(id) || typeof value !== 'boolean')) throw new Error('Invalid checks')
         if (errors.size || page.url() !== url.href) throw new Error('Navigation or runtime error')
         view.actions = Object.fromEntries(checks)
