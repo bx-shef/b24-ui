@@ -248,6 +248,11 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
     for (const [key, view] of Object.entries(report.views)) {
       if (view.visual?.f1 < threshold) report.failures.push(key + ':visual')
     }
+    // A repeated style issue must not hide an uncompleted user journey.
+    if (air) {
+      const priority = id => id.includes(':action:') ? 0 : id.includes(':axe:') ? 2 : 1
+      report.failures.sort((a, b) => priority(a) - priority(b))
+    }
     report.contract = digest(JSON.stringify(contract))
     phase = 'history'
     // A final review may discover a new issue. Reproduce it on the same
