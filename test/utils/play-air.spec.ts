@@ -22,6 +22,23 @@ describe('Air in MCP and Play', () => {
     expect(pattern?.tasks.find(item => item.task.toLowerCase() === query)?.verify).toBeTruthy()
   })
 
+  it.each([
+    ['Показать PDF и ввести замечание', 'viewer'],
+    ['Создать проект по шагам', 'wizard'],
+    ['Изменить вложенные строки', 'record'],
+    ['Подтверждение удаления файла', 'confirmation'],
+    ['Настройки просмотра документа', 'viewer'],
+    ['Форма компании', 'company']
+  ])('ranks intent in %s', (query, expected) => {
+    expect(searchAir(patterns, query!)[0]?.id).toBe(expected)
+  })
+
+  it('does not guess for unrelated text or activate intent in chat', () => {
+    expect(searchAir(patterns, 'геология')).toEqual([])
+    expect(searchAir(patterns, 'PDF', [], false)).toEqual([])
+    expect(searchAir(patterns, 'PDF')[0]?.id).toBe('viewer')
+  })
+
   it('keeps the direct chat lookup independent of external task ranking', () => {
     expect(searchAir(patterns, 'карточка компании', [], false)[0]?.id).toBe('company')
   })

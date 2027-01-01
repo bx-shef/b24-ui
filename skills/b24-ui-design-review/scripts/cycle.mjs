@@ -1,7 +1,7 @@
 // Local decision only. No model, file writes, browser or network access.
 import { readFileSync } from 'node:fs'
 
-const patterns = new Set('accents call catalog company composer confirmation directory limits promo roles scenarios sidepanel voice'.split(' '))
+const patterns = new Set('accents call catalog company composer confirmation directory limits promo roles scenarios sidepanel voice record wizard viewer'.split(' '))
 const gates = ['build', 'types', 'desktop', 'phone', 'actions', 'state', 'visual']
 
 // Keys come from two reads of get-design-pattern, with the selected search id.
@@ -28,14 +28,16 @@ export function reviewArguments(snapshot, current, observations) {
 // Compare the same actions across viewports and revisions. Dropping a
 // failed action or supplying a geometry-only report cannot clear the gate.
 function checks(entriesBySize, kind) {
-  const statuses = kind === 'label'
-    ? ['readable', 'clipped', 'hidden', 'covered', 'mismatch', 'split-word']
-    : ['visible', 'missing', 'empty', 'hidden']
+  const statuses = kind === 'composition'
+    ? ['pass', 'fail']
+    : kind === 'label'
+      ? ['readable', 'clipped', 'hidden', 'covered', 'mismatch', 'split-word']
+      : ['visible', 'missing', 'empty', 'hidden']
   const failures = []
   let ids
   for (const size of ['desktop', 'phone']) {
     const entries = entriesBySize?.[size]
-    if (!Array.isArray(entries) || (kind === 'label' && !entries.length)) return
+    if (!Array.isArray(entries) || (kind !== 'icon' && !entries.length)) return
     const seen = new Set()
     for (const entry of entries) {
       if (typeof entry?.id !== 'string' || !/^[a-z][a-z0-9_-]{0,63}$/.test(entry.id) || seen.has(entry.id)) return
@@ -54,7 +56,7 @@ function checks(entriesBySize, kind) {
 // A candidate improves on the last verified state only by removing failures.
 export function decide({ mode, runs, allowed, unchanged }) {
   const stop = (reason, best = null) => ({ next: 'stop', reason, best })
-  if (!['audit', 'repair', 'reproduce'].includes(mode) || !Array.isArray(runs) || !runs.length || runs.length > 3) return stop('invalid')
+  if (!['audit', 'repair', 'reproduce'].includes(mode) || !Array.isArray(runs) || !runs.length || runs.length > 4) return stop('invalid')
   if (mode === 'audit' && runs.length !== 1) return stop('invalid')
   if (unchanged === false || (mode !== 'audit' && unchanged !== true)) return stop('source-changed')
   let best = null
@@ -63,10 +65,11 @@ export function decide({ mode, runs, allowed, unchanged }) {
   for (const [index, run] of runs.entries()) {
     const labels = checks(run?.labels, 'label')
     const icons = checks(run?.icons, 'icon')
-    const keys = labels && icons && labels.ids + '/' + icons.ids
+    const composition = run?.composition === undefined ? { ids: '', failures: [] } : checks(run.composition, 'composition')
+    const keys = labels && icons && composition && labels.ids + '/' + icons.ids + '/' + composition.ids
     if (!keys || (actions && keys !== actions)) return stop('incomplete', best)
     actions = keys
-    const failures = Array.isArray(run?.failures) ? [...run.failures, ...labels.failures, ...icons.failures] : null
+    const failures = Array.isArray(run?.failures) ? [...run.failures, ...labels.failures, ...icons.failures, ...composition.failures] : null
     if (!gates.every(key => run?.[key] === true) || !Array.isArray(failures)
       || failures.some(id => typeof id !== 'string' || !id.trim()) || new Set(failures).size !== failures.length) return stop('incomplete', best)
     if (previous) {
@@ -80,7 +83,7 @@ export function decide({ mode, runs, allowed, unchanged }) {
   }
   if (mode === 'audit') return stop('audit', best)
   if (!previous.length) return stop('verified', best)
-  if (runs.length === 3) return stop('limit', best)
+  if (runs.length === 4) return stop('limit', best)
   if (allowed !== true) return stop('out-of-scope', best)
   return { next: 'edit', attempt: runs.length, best }
 }

@@ -384,3 +384,54 @@ async function main([address, w, h, ...extra]) {
 // Older supported Node releases lack import.meta.main. Resolve linked Skill installs too.
 const direct = import.meta.main ?? (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url))
 if (direct) await main(process.argv.slice(2))
+
+// Explicit design contracts for the active state. The caller owns locators,
+// including the exact error and explanation. Never return text or selectors.
+export async function checkComposition(contracts) {
+  if (!Array.isArray(contracts) || !contracts.length) throw new Error('Missing composition checks')
+  const seen = new Set()
+  const results = []
+  for (const { id, kind, target, related } of contracts) {
+    if (!/^[a-z][a-z0-9_-]{0,63}$/.test(id) || typeof id !== 'string' || seen.has(id)
+      || !['group', 'inline-error', 'initial', 'disabled-help'].includes(kind)) throw new Error('Invalid composition check')
+    seen.add(id)
+    let status = 'unknown'
+    let other
+    try {
+      if (await target.count() !== 1) throw new Error('Ambiguous target')
+      if (kind !== 'initial') {
+        if (await related.count() !== 1) throw new Error('Ambiguous related element')
+        other = await related.elementHandle({ timeout: 1500 })
+      }
+      const ok = await target.evaluate((el, { ref, type }) => {
+        const visible = node => node?.isConnected && node.checkVisibility({ opacityProperty: true, visibilityProperty: true })
+          && !node.closest('[hidden],[inert],[aria-hidden="true"]') && node.getBoundingClientRect().height > 0
+        if (!visible(el)) return false
+        if (type === 'initial') {
+          const r = el.getBoundingClientRect()
+          const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+          return r.width > 0 && r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth && el.contains(hit)
+        }
+        if (!visible(ref) || !ref.textContent.trim()) return false
+        const linked = attr => Boolean(ref.id && (el.getAttribute(attr) || '').split(/\s+/).includes(ref.id)
+          && document.getElementById(ref.id) === ref)
+        if (type === 'group') {
+          const group = el.closest('fieldset,[role="group"]')
+          return Boolean(group && (group.querySelector(':scope > legend') === ref
+            || (ref.id && (group.getAttribute('aria-labelledby') || '').split(/\s+/).includes(ref.id)
+              && document.getElementById(ref.id) === ref)))
+        }
+        if (type === 'disabled-help') return el.matches(':disabled,[aria-disabled="true"]') && linked('aria-describedby')
+        return el === document.activeElement && el.getAttribute('aria-invalid') === 'true'
+          && (linked('aria-describedby') || linked('aria-errormessage'))
+      }, { ref: other, type: kind }, { timeout: 2000 })
+      status = ok ? 'pass' : 'fail'
+    } catch {
+      // Missing or stale locators cannot prove success.
+    } finally {
+      await other?.dispose().catch(() => {})
+    }
+    results.push({ id, status })
+  }
+  return results
+}

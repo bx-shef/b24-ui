@@ -6,7 +6,7 @@ record регламент вложенн пунктами правки view/edit
 
 ## Композиция
 
-Оставьте заголовок и контекст одной карточки при смене режима. Для короткой сводки из строки достаточно B24Popover, для длинной правки используйте одну B24Slideover. Сохраняйте устойчивые ключи строк.
+Оставьте заголовок и контекст одной карточки при смене режима. Для короткой сводки из строки достаточно B24Popover, для длинной правки используйте одну B24Slideover. Сохраняйте устойчивые ключи строк. Вынесите имя объекта над дочерними полями. Объедините пункты через fieldset с видимым legend и отдельным отступом. Сверьте иерархию при узкой ширине и крупном шрифте.
 
 ## Поведение
 
@@ -42,12 +42,15 @@ async function change(edit: boolean) {
 
 <template>
   <section ref="card" class="space-y-3 p-4 [overflow-wrap:anywhere]">
-    <h2>Регламент</h2>
+    <h2 class="text-xl font-semibold">Регламент</h2>
     <template v-if="draft">
-      <B24FormField label="Название"><B24Input v-model="draft.title" /></B24FormField>
-      <B24FormField v-for="(row, i) in draft.rows" :key="row.id" :label="'Пункт ' + (i + 1)">
-        <B24Input v-model="row.text" />
-      </B24FormField>
+      <B24FormField label="Название" required><B24Input v-model="draft.title" /></B24FormField>
+      <fieldset class="min-w-0 space-y-3 border-l pl-4">
+        <legend class="font-medium">Пункты</legend>
+        <B24FormField v-for="(row, i) in draft.rows" :key="row.id" :label="'Пункт ' + (i + 1)" required>
+          <B24Input v-model="row.text" />
+        </B24FormField>
+      </fieldset>
       <B24Button label="Отмена" @click="change(false)" />
       <B24Button label="Сохранить" :disabled="!draft.title.trim() || draft.rows.some(row => !row.text.trim())" @click="record = draft; change(false)" />
     </template>
