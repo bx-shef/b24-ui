@@ -114,7 +114,7 @@ const modelValueWithMappedId = ref<(typeof itemsWithMappedId)[number]>()
     <B24Tree :default-value="modelValue" :items="items" />
     <B24Tree :items="items" @update:model-value="(payload) => payload" />
 
-    <B24Tree v-model="modelValueWithMappedId" :items="itemsWithMappedId" :get-key="(i) => i.id" />
+    <B24Tree v-model="modelValueWithMappedId" :items="itemsWithMappedId" value-key="id" />
     <B24Tree v-model="modelValueWithMappedId" :items="itemsWithMappedId" label-key="title" />
   </template>
 </template>

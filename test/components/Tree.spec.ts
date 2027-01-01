@@ -44,6 +44,7 @@ describe('Tree', () => {
     ['with defaultExpanded', { props: { ...props, defaultExpanded: ['app', 'composables'] } }],
     // Key mapping
     ['with labelKey', { props: { ...props, labelKey: 'id' } }],
+    ['with valueKey', { props: { ...props, valueKey: 'id' } }],
     ['with getKey', { props: { ...props, getKey: (item: TreeItem) => item.id, defaultExpanded: ['root'], modelValue: items[2] } }],
     // Multiple
     ['with multiple', { props: { ...props, multiple: true } }],
@@ -125,6 +126,174 @@ describe('Tree', () => {
     expect(parent.find('[data-slot="linkLeadingIcon"]').exists()).toBe(true)
     expect(parent.find('[data-slot="linkTrailingIcon"]').exists()).toBe(true)
     expect(wrapper.findAll('[data-slot="link"]')[1]!.find('[data-slot="linkLeadingIcon"]').exists()).toBe(false)
+  })
+
+  it('uses a custom valueKey to keep duplicate labels independent', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: {
+        valueKey: 'path',
+        modelValue: { label: 'references', path: 'module/references' },
+        items: [
+          {
+            label: 'references',
+            path: 'root-references',
+            defaultExpanded: true,
+            children: [{ label: 'nuxt.md', path: 'root-references/nuxt.md' }]
+          },
+          {
+            label: 'module',
+            path: 'module',
+            defaultExpanded: true,
+            children: [
+              {
+                label: 'references',
+                path: 'module/references',
+                defaultExpanded: true,
+                children: [{ label: 'querying.md', path: 'module/references/querying.md' }]
+              }
+            ]
+          }
+        ]
+      }
+    })
+
+    const foundItems = wrapper.findAll('[role="treeitem"]')
+    const initialRootReferences = foundItems.find(item => item.text() === 'references' && item.attributes('aria-level') === '1')
+    const nestedReferences = foundItems.find(item => item.text() === 'references' && item.attributes('aria-level') === '2')
+
+    expect(nestedReferences).toBeDefined()
+    expect(initialRootReferences?.attributes('aria-selected')).toBe('false')
+    expect(nestedReferences?.attributes('aria-selected')).toBe('true')
+
+    await nestedReferences!.trigger('click')
+
+    const updatedFoundItems = wrapper.findAll('[role="treeitem"]')
+    const rootReferences = updatedFoundItems.find(item => item.text() === 'references' && item.attributes('aria-level') === '1')
+    const reopenedNestedReferences = updatedFoundItems.find(item => item.text() === 'references' && item.attributes('aria-level') === '2')
+
+    expect(rootReferences?.attributes('aria-expanded')).toBe('true')
+    expect(reopenedNestedReferences?.attributes('aria-expanded')).toBe('false')
+  })
+
+  it('uses value as the default item key', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: {
+        expanded: ['root-references'],
+        items: [
+          {
+            label: 'references',
+            value: 'root-references',
+            children: [{ label: 'nuxt.md', value: 'root-references/nuxt.md' }]
+          }
+        ]
+      }
+    })
+
+    expect(wrapper.get('[role="treeitem"]').attributes('aria-expanded')).toBe('true')
+  })
+
+  it('keeps an empty string value as the item key', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: {
+        expanded: [''],
+        items: [
+          {
+            label: 'references',
+            value: '',
+            children: [{ label: 'nuxt.md', value: 'nuxt.md' }]
+          }
+        ]
+      }
+    })
+
+    expect(wrapper.get('[role="treeitem"]').attributes('aria-expanded')).toBe('true')
+  })
+
+  it('expands an item with an empty string value by default', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: {
+        items: [
+          {
+            label: 'references',
+            value: '',
+            defaultExpanded: true,
+            children: [{ label: 'nuxt.md', value: 'nuxt.md' }]
+          }
+        ]
+      }
+    })
+
+    expect(wrapper.get('[role="treeitem"]').attributes('aria-expanded')).toBe('true')
+  })
+
+  it('falls back to label when value is not provided', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: {
+        expanded: ['references'],
+        items: [
+          {
+            label: 'references',
+            children: [{ label: 'nuxt.md' }]
+          }
+        ]
+      }
+    })
+
+    expect(wrapper.get('[role="treeitem"]').attributes('aria-expanded')).toBe('true')
+  })
+
+  it('emits getKey values for expanded state', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: {
+        valueKey: 'path',
+        getKey: item => item.id,
+        items: [
+          {
+            id: 'custom-key',
+            label: 'label-key',
+            path: 'path-key',
+            children: [{ id: 'child-key', label: 'child-label', path: 'child-path' }]
+          }
+        ]
+      }
+    })
+
+    await wrapper.get('[role="treeitem"]').trigger('click')
+
+    expect(wrapper.emitted('update:expanded')).toEqual([[['custom-key']]])
+  })
+
+  it('keeps an empty string getKey result as the item key', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: {
+        getKey: () => '',
+        items: [
+          {
+            label: 'references',
+            value: 'references',
+            children: [{ label: 'nuxt.md' }]
+          }
+        ]
+      }
+    })
+
+    await wrapper.get('[role="treeitem"]').trigger('click')
+
+    expect(wrapper.emitted('update:expanded')).toEqual([[['']]])
+  })
+
+  it('uses the label for existing object payloads', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: { expanded: ['Root'], items: [{ value: { id: 1 }, label: 'Root', children: [{ label: 'Child' }] }] }
+    })
+    expect(wrapper.get('[role="treeitem"]').attributes('aria-expanded')).toBe('true')
+  })
+
+  it('keeps a numeric zero key when expanding by default', async () => {
+    const wrapper = await mountSuspended(Tree, {
+      props: { items: [{ value: 0, label: 'Root', defaultExpanded: true, children: [{ label: 'Child' }] }] }
+    })
+    expect(wrapper.get('[role="treeitem"]').attributes('aria-expanded')).toBe('true')
   })
 
   it('passes accessibility tests', async () => {

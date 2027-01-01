@@ -32,5 +32,5 @@ const expanded = ref(['sales', 'sales/contracts'])
 </script>
 
 <template>
-  <B24Tree v-model:expanded="expanded" :items="items" :get-key="i => i.id" />
+  <B24Tree v-model:expanded="expanded" :items="items" value-key="id" />
 </template>
