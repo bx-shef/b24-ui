@@ -52,6 +52,7 @@ export interface ContentSearchButtonProps extends Omit<ButtonProps, LinkPropsKey
 import { computed, toRef } from 'vue'
 import { defu } from 'defu'
 import { reactiveOmit, createReusableTemplate } from '@vueuse/core'
+import { useFieldGroup } from '../../composables/useFieldGroup'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useForwardProps } from '../../composables/useForwardProps'
 import { useContentSearch } from '../../composables/useContentSearch'
@@ -76,6 +77,16 @@ const _props = withDefaults(defineProps<ContentSearchButtonProps>(), {
 const slots = defineSlots<ButtonSlots>()
 
 const props = useComponentProps('contentSearchButton', _props, theme)
+
+const { size: fieldGroupSize } = useFieldGroup<ContentSearchButtonProps>(_props)
+const buttonSize = computed(() => fieldGroupSize.value ?? props.size)
+const kbdSize = computed<KbdProps['size']>(() => {
+  const size = buttonSize.value
+  if (size === 'xl') return 'lg'
+  if (size === 'lg') return 'md'
+  if (size === 'xss' || size === 'xs' || size === 'sm') return 'sm'
+  return size === 'md' ? 'md' : undefined
+})
 
 const [DefineButtonTemplate, ReuseButtonTemplate] = createReusableTemplate()
 
@@ -102,6 +113,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentSe
       :label="props.label || t('contentSearchButton.label')"
       v-bind="{
         ...buttonProps,
+        size: buttonSize,
         ...(props.collapsed ? {
           'aria-label': props.label || t('contentSearchButton.label')
         } : {
@@ -125,6 +137,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.contentSe
               <B24Kbd
                 v-for="(kbd, index) in props.kbds"
                 :key="index"
+                :size="kbdSize"
                 v-bind="typeof kbd === 'string' ? { value: kbd } : kbd"
               />
             </template>
