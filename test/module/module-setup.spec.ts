@@ -184,8 +184,14 @@ describe('module `eslint` option (#25)', () => {
     }
   }
 
-  it('adds nothing unless asked to', { timeout: 60_000 }, async () => {
-    const { collected, warnings } = await addons()
+  it('automatically configures an eligible application', { timeout: 60_000 }, async () => {
+    const { collected } = await addons()
+    expect(collected).toHaveLength(1)
+    expect(collected[0]!.getConfigs().configs).toEqual([`...b24ui(${JSON.stringify({ entryPoint: css })})`])
+  })
+
+  it('respects explicit opt-out', { timeout: 60_000 }, async () => {
+    const { collected, warnings } = await addons({ b24ui: { eslint: false } })
 
     expect(collected).toEqual([])
     expect(warnings.filter(w => w.includes('`eslint`'))).toEqual([])
@@ -204,6 +210,13 @@ describe('module `eslint` option (#25)', () => {
     const { collected } = await addons({ b24ui: { eslint: { entryPoint: css, ignore: ['^hook$'], rules: { 'no-palette-colors': 'error' } } }, css: [join(eslintCwd, 'plain.css')] })
 
     expect(collected[0]!.getConfigs().configs).toEqual([`...b24ui(${JSON.stringify({ entryPoint: css, ignore: ['^hook$'], rules: { 'no-palette-colors': 'error' } })})`])
+  })
+
+  it('silently skips missing dependencies, missing stylesheets and existing setups in automatic mode', { timeout: 60_000 }, async () => {
+    for (const result of [await addons({}, cwd), await addons({ css: [] }), await addons({ workspaceDir: process.cwd() })]) {
+      expect(result.collected).toEqual([])
+      expect(result.warnings.filter(w => w.includes('`eslint`'))).toEqual([])
+    }
   })
 
   it('warns and skips when `@nuxt/eslint` is missing', { timeout: 60_000 }, async () => {
