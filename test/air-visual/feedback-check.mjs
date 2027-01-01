@@ -23,7 +23,7 @@ try {
   async function run(history, offset, extra = {}) {
     const report = await feedback({
       browser, history, open: viewport => open(viewport, offset),
-      exercise: async page => ({ focus: await page.locator('button').isVisible() }),
+      exercise: async page => ({ focus: await page.locator('button').first().isVisible() }),
       references: { phone }, allowed: true, unchanged: true, ...extra
     })
     dirs.push(report.directory)
