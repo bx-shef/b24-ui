@@ -39,6 +39,24 @@ describe('Drawer', () => {
     ['with footer slot', { props, slots: { footer: () => 'Footer slot' } }]
   ])
 
+  it('clips the popup at the snap line only with `inset` and snap points', async () => {
+    const classes = async (extra: Record<string, any>) => {
+      const wrapper = await mountSuspended(Drawer, { props: { ...props, title: 'Title', ...extra } })
+      return wrapper.find('[data-slot="content"]').classes()
+    }
+
+    const insetSnap = await classes({ snapPoints: [0.4, 1] })
+    expect(insetSnap).toContain('after:content-[\'\']')
+    expect(insetSnap).not.toContain('after:content-none')
+    expect(insetSnap.some(c => c.startsWith('[--snap-clip:'))).toBe(true)
+
+    const plain = await classes({})
+    expect(plain).toContain('after:content-none')
+    expect(plain.some(c => c.startsWith('[clip-path:'))).toBe(false)
+    expect(insetSnap.some(c => c.startsWith('[clip-path:'))).toBe(true)
+    expect((await classes({ snapPoints: [0.4, 1], inset: false })).some(c => c.startsWith('[clip-path:'))).toBe(false)
+  })
+
   it.each(['left', 'right'] as const)('ignores vertical snap settings on the %s side', async (side) => {
     const wrapper = await mountSuspended(Drawer, { props: { ...props, side, snapPoints: [0.4, 1], snapPoint: 0.4 } })
     expect(wrapper.getComponent(DrawerRoot).props('snapPoints')).toBeUndefined()
@@ -277,7 +295,7 @@ describe('Drawer', () => {
     it('only closes the innermost drawer on Escape and restores its trigger', async () => {
       const wrapper = await mountSuspended(Drawer, {
         attachTo: document.body,
-        props: { ...props, title: 'Parent', close: true, overlay: false },
+        props: { ...props, title: 'Parent', close: true, overlay: false, snapPoints: [0.35, 1], defaultSnapPoint: 0.35 },
         slots: {
           body: () => h(Drawer, { portal: false, title: 'Child', close: true }, {
             default: () => h('button', { 'data-test': 'child-trigger' }, 'Open child')
@@ -292,6 +310,9 @@ describe('Drawer', () => {
       expect(wrapper.findAll('[data-slot="overlay"]')).toHaveLength(1)
       const [parent, child] = wrapper.findAll<HTMLElement>('[data-slot="content"]')
       expect(parent!.element.style.getPropertyValue('--drawer-stack')).toBe('1')
+      expect(parent!.element.style.getPropertyValue('--snap-offset')).toBe('0px')
+      expect(parent!.classes().some(c => c.startsWith('[clip-path:'))).toBe(false)
+      expect(child!.classes().some(c => c.startsWith('[clip-path:'))).toBe(false)
       const close = child!.get('[data-slot="close"]')
       await vi.waitFor(() => expect(document.activeElement).toBe(close.element))
       await close.trigger('keydown', { key: 'Escape', cancelable: true })
@@ -299,6 +320,8 @@ describe('Drawer', () => {
       await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element))
       expect(parent!.attributes('data-state')).toBe('open')
       expect(parent!.element.style.getPropertyValue('--drawer-stack')).toBe('')
+      expect(parent!.element.style.getPropertyValue('--snap-offset')).toBe('')
+      expect(parent!.classes().some(c => c.startsWith('[clip-path:'))).toBe(true)
       expect(wrapper.emitted('update:open')).toBeUndefined()
     })
   })
