@@ -23,7 +23,7 @@ import Bitrix24EnvironmentPlugin from './plugins/bitrix24-environment'
 import AutoImportPlugin from './plugins/auto-import'
 
 import type { TVConfig, TVMergeConfig } from './runtime/types/tv'
-import type { ColorModeType, ColorModeTypeLight, ThemeDefaultVariants, ThemeIcons } from './runtime/types'
+import type { ColorModeType, ColorModeTypeLight, ThemeDefaultVariants, ThemeIcons, CustomThemes } from './runtime/types'
 
 type AppConfigB24UI = {
   icons?: ThemeIcons
@@ -31,7 +31,7 @@ type AppConfigB24UI = {
   defaultVariants?: ThemeDefaultVariants
   tv?: TVMergeConfig
   prefix?: string
-} & TVConfig<typeof b24ui>
+} & TVConfig<typeof b24ui & CustomThemes>
 
 /** Per-app Vue options. Prefix, merge settings and icons are resolved by Vite. */
 export interface Bitrix24UIPluginOptions {

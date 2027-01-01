@@ -3,6 +3,8 @@ export * from './defineShortcuts'
 export * from './useAvatarGroup'
 export * from './useComponentIcons'
 export * from './useComponentProps'
+/** Bind component props to a named Air theme or select an existing theme. */
+export { useComponentTheme, type ComponentThemeSlots } from './useComponentTheme'
 export * from './useContentSearch'
 export * from './useEditorMenu'
 export * from './useFieldGroup'

@@ -369,7 +369,7 @@ export function getTemplates(options: ModuleOptions, nuxt?: Nuxt, resolve?: Reso
     dependsOn: [],
     getContents: () => {
       return `import * as b24ui from '#build/b24ui'
-import type { TVConfig, TVMergeConfig, ThemeDefaultVariants, ThemeIcons, DeepRequired } from '#b24ui/types'
+import type { TVConfig, TVMergeConfig, ThemeDefaultVariants, ThemeIcons, CustomThemes, DeepRequired } from '#b24ui/types'
 
 type AppConfigUI = {
   prefix?: string
@@ -377,11 +377,11 @@ type AppConfigUI = {
   icons?: ThemeIcons
   defaultVariants?: ThemeDefaultVariants
   tv?: TVMergeConfig
-} & TVConfig<typeof b24ui>
+} & TVConfig<typeof b24ui & CustomThemes>
 
 type FlatOptions = 'prefix' | 'cacheSize'
 type RuntimeTV = DeepRequired<Omit<TVMergeConfig, FlatOptions>> & Pick<TVMergeConfig, FlatOptions>
-type AppConfigRuntimeUI = { tv: RuntimeTV } & Pick<AppConfigUI, 'prefix' | 'defaultVariants' | 'unstyled' | 'icons'> & typeof b24ui
+type AppConfigRuntimeUI = { tv: RuntimeTV } & Pick<AppConfigUI, 'prefix' | 'defaultVariants' | 'unstyled' | 'icons'> & typeof b24ui & CustomThemes
 
 declare module '@nuxt/schema' {
   interface AppConfigInput {
