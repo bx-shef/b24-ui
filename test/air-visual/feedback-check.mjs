@@ -45,7 +45,10 @@ try {
   assert.equal((await run([], 120, { unchanged: false })).reason, 'source-changed')
   assert.equal((await run([], 0, { references: { desktop: phone } })).reason, 'incomplete')
   assert.equal((await run([], 0, { exercise: () => ({}) })).reason, 'incomplete')
-  assert.equal((await run([], 0, { exercise: () => { throw new Error('private-marker') } })).reason, 'incomplete')
+  function failedAction() {
+    throw new Error('private-marker')
+  }
+  assert.equal((await run([], 0, { exercise: failedAction })).reason, 'incomplete')
   assert.equal((await run([], 0, { exercise: () => ({ focus: 'private-marker' }) })).reason, 'incomplete')
   const history = []
   for (let i = 0; i < 4; i++) {
