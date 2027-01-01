@@ -46,7 +46,7 @@ const data = ref<Payment[]>([{
   amount: 639
 }])
 
-const columns: TableColumn<TableFeatures, Payment>[] = [{
+const columns: TableColumn<Payment>[] = [{
   accessorKey: 'id',
   enableSorting: true,
   header: ({ column }) => getHeader(column, 'ID'),
