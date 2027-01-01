@@ -140,15 +140,10 @@ const swipeDirection = computed(() => SWIPE_DIRECTION[props.side])
 
 // reka-ui's `--nested-drawers` only counts one level and clears once the nested drawer
 // has left, so the stack is counted here and flips as soon as a nested drawer closes.
-const isOpen = ref(props.open ?? props.defaultOpen ?? false)
+const uncontrolledOpen = ref(props.defaultOpen ?? false)
+const isOpen = computed(() => props.open ?? uncontrolledOpen.value)
 // Only accepted changes move focus (reka-ui#1280). Canceled requests leave the trigger intact.
-useBlurOnOpen(isOpen, emits)
-watch(() => props.open, (value) => {
-  if (value !== undefined) {
-    isOpen.value = value
-  }
-}, { flush: 'sync' })
-
+useBlurOnOpen(isOpen, emits, () => props.content?.finalFocus == null || props.content.finalFocus === true)
 // A swipe closes without a DOM event, so `dismissible` is checked on the close reason.
 const ALLOWED_CLOSE_REASONS = new Set(['close-press', 'trigger-press'])
 function onOpenChange(value: boolean, details: DrawerOpenChangeDetails) {
@@ -160,8 +155,8 @@ function onOpenChange(value: boolean, details: DrawerOpenChangeDetails) {
 
   // eslint-disable-next-line vue/require-explicit-emits -- inherited from DrawerRootEmits
   emits('update:open', value, details)
-  if (!details.isCanceled && props.open === undefined) {
-    isOpen.value = value
+  if (!details.isCanceled) {
+    uncontrolledOpen.value = value
   }
 }
 
@@ -204,7 +199,11 @@ const stackStyle = computed(() => stack.value > 0
   ? { '--drawer-stack': stack.value, '--drawer-own-width': `${size.value.width}px`, '--drawer-stack-width': `${frontmost.value.width}px`, '--drawer-stack-height': `${frontmost.value.height}px` }
   : undefined)
 
-const rootProps = useForwardProps(props, ['open', 'defaultOpen', 'modal', 'snapPoints', 'snapPoint', 'defaultSnapPoint', 'snapToSequentialPoints'])
+// Reka 2 measures snap points vertically, including for side drawers.
+const vertical = computed(() => props.side === 'top' || props.side === 'bottom')
+const baseProps = useForwardProps(props, ['open', 'defaultOpen', 'modal'])
+const snapProps = useForwardProps(props, ['snapPoints', 'snapPoint', 'defaultSnapPoint', 'snapToSequentialPoints'])
+const rootProps = computed(() => vertical.value ? { ...baseProps.value, ...snapProps.value } : baseProps.value)
 
 function onSnapPointChange(value: NonNullable<DrawerRootProps['snapPoint']> | null) {
   // eslint-disable-next-line vue/require-explicit-emits -- declared via `DrawerEmits extends DrawerRootEmits`, which the rule doesn't resolve through
@@ -230,7 +229,7 @@ const contentEvents = { pointerDownOutside }
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
   side: props.side,
   inset: props.inset,
-  snapPoints: props.snapPoints && props.snapPoints.length > 0,
+  snapPoints: vertical.value && !!props.snapPoints?.length,
   overlay: props.overlay,
   overlayBlur: props.overlayBlur,
   scrollbarThin: props.scrollbarThin

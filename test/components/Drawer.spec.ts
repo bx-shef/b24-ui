@@ -39,6 +39,12 @@ describe('Drawer', () => {
     ['with footer slot', { props, slots: { footer: () => 'Footer slot' } }]
   ])
 
+  it.each(['left', 'right'] as const)('ignores vertical snap settings on the %s side', async (side) => {
+    const wrapper = await mountSuspended(Drawer, { props: { ...props, side, snapPoints: [0.4, 1], snapPoint: 0.4 } })
+    expect(wrapper.getComponent(DrawerRoot).props('snapPoints')).toBeUndefined()
+    expect(wrapper.getComponent(DrawerRoot).props('snapPoint')).toBeUndefined()
+  })
+
   it.each([true, false])('keeps the nested modal backdrop clear at every snap point (controlled=%s)', async (controlled) => {
     const wrapper = await mountSuspended(Drawer, {
       props: {
@@ -107,6 +113,29 @@ describe('Drawer', () => {
     await trigger.trigger('click')
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
     expect(document.activeElement).toBe(trigger.element)
+  })
+
+  it.each([false, true])('respects an explicit finalFocus target (redirect=%s)', async (redirect) => {
+    const trigger = document.createElement('button')
+    const target = document.createElement('button')
+    document.body.append(trigger, target)
+    try {
+      const wrapper = await mountSuspended(Drawer, {
+        attachTo: document.body,
+        props: { open: false, portal: false, title: 'Title', content: { finalFocus: redirect ? target : false } }
+      })
+      trigger.focus()
+      const restore = vi.spyOn(trigger, 'focus')
+      await wrapper.setProps({ open: true })
+      await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.get('[data-slot="content"]').element))
+      await wrapper.setProps({ open: false })
+      await vi.waitFor(() => expect(wrapper.find('[data-slot="content"]').exists()).toBe(false))
+      if (redirect) await vi.waitFor(() => expect(document.activeElement).toBe(target))
+      expect(restore).not.toHaveBeenCalled()
+    } finally {
+      trigger.remove()
+      target.remove()
+    }
   })
 
   // Cover the reka-ui#1280 workaround for controlled drawers without a trigger slot.
