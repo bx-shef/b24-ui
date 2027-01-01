@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "47c591715e61616fbad15fba4bddc346b9fdcf4b",
+  "cursor": "393c53beedab51910145c4d457c0ed4bb28efa03",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5280,28 +5280,34 @@
       "summary": "feat(Drawer)!: replace vaul-vue with reka-ui primitives (#6691)"
     },
     "159e49d4285d2a5a75e62fcf435d551effbb59e3": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 923,
+      "b24ui_sha": "97567c6d50c943e47a8f8029a731c966dc17b635",
       "decision": "skip",
       "summary": "feat(components)!: migrate to Reka UI v3 (#7382)"
     },
     "92baba93e60aa8a33157baf7b970926f4e0f38b9": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 923,
+      "b24ui_sha": "97567c6d50c943e47a8f8029a731c966dc17b635",
       "decision": "no-op",
       "summary": "fix(Tabs)!: make the active tab less cramped (#7392)"
     },
     "58adbf5fd0f4deec4bb6bbae72afb10d8c90ff6f": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 923,
+      "b24ui_sha": "97567c6d50c943e47a8f8029a731c966dc17b635",
       "decision": "port",
       "summary": "fix(Drawer): keep the inset gap at partial snap points (#7394)"
     },
     "47c591715e61616fbad15fba4bddc346b9fdcf4b": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 923,
+      "b24ui_sha": "97567c6d50c943e47a8f8029a731c966dc17b635",
       "decision": "no-op",
       "summary": "refactor(components): go back to Reka UI v2 (#7400)"
+    },
+    "393c53beedab51910145c4d457c0ed4bb28efa03": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "feat(components)!: remove motion-v dependency (#7371)"
     }
   }
 }

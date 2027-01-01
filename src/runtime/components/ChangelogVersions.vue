@@ -1,13 +1,17 @@
 <!-- eslint-disable vue/block-tag-newline -->
 <script lang="ts">
-import type { VNode } from 'vue'
+import type { ComponentPublicInstance, VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
-import type { SpringOptions, UseScrollOptions } from 'motion-v'
 import theme from '#build/b24ui/changelog-versions'
 import type { ChangelogVersionProps, ChangelogVersionSlots } from './ChangelogVersion.vue'
 import type { ComponentConfig } from '../types/tv'
 
 type ChangelogVersions = ComponentConfig<typeof theme, AppConfig, 'changelogVersions'>
+
+export interface ChangelogVersionsIndicator {
+  /** Use the nearest scroll container instead of the document. */
+  container?: HTMLElement | ComponentPublicInstance | null
+}
 
 export interface ChangelogVersionsProps<T extends ChangelogVersionProps = ChangelogVersionProps> {
   /**
@@ -18,18 +22,15 @@ export interface ChangelogVersionsProps<T extends ChangelogVersionProps = Change
   versions?: T[]
   /**
    * Display an indicator bar on the left.
-   * By default, the indicator will track the scroll of the page. (https://motion.dev/docs/vue-use-scroll#page-scroll)
+   * By default, the indicator tracks the scroll of the page.
    * @defaultValue true
-   * @see https://motion.dev/docs/vue-use-scroll#api
    */
-  indicator?: boolean | UseScrollOptions
+  indicator?: boolean | ChangelogVersionsIndicator
   /**
-   * Enable scrolling motion effect on the indicator bar.
-   * `{ damping: 30, restDelta: 0.001 }`{lang="ts-type"}
+   * Fill the indicator bar as the page scrolls.
    * @defaultValue true
-   * @see https://motion.dev/docs/vue-transitions#spring
    */
-  indicatorMotion?: boolean | SpringOptions
+  indicatorMotion?: boolean
   class?: any
   b24ui?: ChangelogVersions['slots']
 }
@@ -51,8 +52,6 @@ export type ChangelogVersionsSlots<T extends ChangelogVersionProps = ChangelogVe
 <script setup lang="ts" generic="T extends ChangelogVersionProps">
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
-import { Motion, useScroll, useSpring, useTransform } from 'motion-v'
-import { defu } from 'defu'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { omit } from '../utils'
 import { tv } from '../utils/tv'
@@ -71,12 +70,7 @@ const getProxySlots = () => omit(slots, ['default', 'indicator'])
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as ChangelogVersions['AppConfig']
 
-const springOptions = computed(() => defu(typeof props.indicatorMotion === 'object' ? props.indicatorMotion : {}, { damping: 30, restDelta: 0.001 }))
-const scrollOptions = computed(() => typeof props.indicator === 'object' ? props.indicator : {})
-
-const { scrollYProgress } = useScroll(scrollOptions.value)
-const y = useSpring(scrollYProgress, springOptions)
-const height = useTransform(() => `${Number(y.get()) * 100}%`)
+const timeline = computed(() => typeof props.indicator === 'object' && props.indicator?.container ? 'scroll(nearest block)' : 'scroll(root block)')
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.changelogVersions)())
@@ -84,9 +78,9 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.changelog
 
 <template>
   <Primitive :as="props.as" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
-    <div v-if="!!props.indicator || !!slots.indicator" data-slot="indicator" :class="b24ui.indicator({ class: props.b24ui?.indicator })">
+    <div v-if="!!props.indicator || !!slots.indicator" data-slot="indicator" :style="{ animationTimeline: timeline }" :class="b24ui.indicator({ class: props.b24ui?.indicator })">
       <slot name="indicator">
-        <Motion v-if="!!props.indicatorMotion" data-slot="beam" :class="b24ui.beam({ class: props.b24ui?.beam })" :style="{ height }" />
+        <div v-if="!!props.indicatorMotion" data-slot="beam" :class="b24ui.beam({ class: props.b24ui?.beam })" />
       </slot>
     </div>
 

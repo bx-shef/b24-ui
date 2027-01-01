@@ -166,7 +166,7 @@
 | `B24BlogPost` | Статья блога `<article>`: картинка, дата и метка, заголовок `h2`, анонс, авторы (`User` или `AvatarGroup`); вся карточка — ссылка при `to`; `variant` `outline`/`soft`/`subtle`/`ghost`/`naked`, `orientation` | [blog-post.md](https://b24-ui.bx-shef.by/raw/docs/components/blog-post.md) |
 | `B24BlogPosts` | Статьи блога сеткой (`horizontal`) или списком (`vertical`) — из `posts` или слота | [blog-posts.md](https://b24-ui.bx-shef.by/raw/docs/components/blog-posts.md) |
 | `B24ChangelogVersion` | Запись журнала изменений `<article>`: метка версии, дата, заголовок `h2`, описание, картинка, авторы, слоты `body`/`actions`; точка и дата слева (`indicator`), ссылка на заголовке и картинке при `to` | [changelog-version.md](https://b24-ui.bx-shef.by/raw/docs/components/changelog-version.md) |
-| `B24ChangelogVersions` | Журнал изменений шкалой времени из `versions` или слота; полоса слева следит за прокруткой (`indicator`, `indicatorMotion` на motion-v) | [changelog-versions.md](https://b24-ui.bx-shef.by/raw/docs/components/changelog-versions.md) |
+| `B24ChangelogVersions` | Журнал изменений шкалой времени из `versions` или слота; полоса слева следит за прокруткой (`indicator`, `indicatorMotion` на CSS Scroll Timeline) | [changelog-versions.md](https://b24-ui.bx-shef.by/raw/docs/components/changelog-versions.md) |
 
 ## Prose — базовая типографика
 

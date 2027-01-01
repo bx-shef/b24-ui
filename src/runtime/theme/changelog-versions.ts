@@ -13,7 +13,7 @@ export default defineTheme({
   slots: {
     root: 'relative',
     container: 'flex flex-col gap-y-8 sm:gap-y-12 lg:gap-y-16',
-    indicator: 'absolute hidden lg:block overflow-hidden inset-y-3 start-36 h-full w-px bg-(--ui-color-divider-default) -ms-[8.5px]',
-    beam: 'absolute start-0 top-0 w-full bg-(--ui-color-design-filled-bg) will-change-[height]'
+    indicator: 'absolute hidden lg:block overflow-hidden inset-y-3 start-36 h-full w-px bg-(--ui-color-divider-default) -ms-[8.5px] supports-[animation-timeline:scroll()]:animate-[b24-changelog-versions-progress_linear_both]',
+    beam: 'absolute inset-0 origin-top scale-y-[var(--b24-changelog-versions-progress,0)] bg-(--ui-color-design-filled-bg) transition-[scale] duration-500 ease-out motion-reduce:transition-none'
   }
 })
