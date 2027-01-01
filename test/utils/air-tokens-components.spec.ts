@@ -236,6 +236,12 @@ describe('compiled CSS', async () => {
 describe('Air Button foreground', () => {
   const css = readFileSync(join(runtimeDir, 'air-design-tokens/components/button.css'), 'utf8')
 
+  it('prefers icon-size and keeps the legacy icon override for every Air size', () => {
+    expect(css).toContain('--ui-control-icon-size: initial;')
+    const icons = css.match(/--ui-btn-icon-size: var\(--ui-control-icon-size, var\(--ui-control-icon, \d+px\)\);/g)
+    expect(icons).toHaveLength(7)
+  })
+
   it.each(['alert', 'success'])('uses the semantic filled-%s content for text and icons', (variant) => {
     const selector = `.ui-btn.--air.--style-filled-${variant}`
     const rule = css.split(selector)[1]?.split('}')[0]

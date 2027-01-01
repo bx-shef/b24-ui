@@ -400,6 +400,7 @@
     --ui-control-px: initial;
     --ui-control-gap: initial;
     --ui-control-icon: initial;
+    --ui-control-icon-size: initial;
 
     /* size */
     --ui-btn-size-xss: 20px;
@@ -412,7 +413,7 @@
     --ui-btn-letter-spacing: -0.05;
 
     /* default param */
-    --ui-btn-icon-size: var(--ui-control-icon, 20px);
+    --ui-btn-icon-size: var(--ui-control-icon-size, var(--ui-control-icon, 20px));
 
     --ui-btn-title-compensation: -1px;
     --ui-btn-padding: 0 var(--ui-btn-padding-right) 0 var(--ui-btn-padding-left);
@@ -452,7 +453,7 @@
     --ui-btn-icon-compensation: 8px;
     --ui-btn-radius: var(--ui-border-radius-md);
     --ui-btn-font-size: var(--ui-font-size-xl);
-    --ui-btn-icon-size: var(--ui-control-icon, 28px);
+    --ui-btn-icon-size: var(--ui-control-icon-size, var(--ui-control-icon, 28px));
     --ui-btn-icon-space: var(--ui-control-gap, 4px);
     --ui-btn-dropdown-icon-size: 22px;
     --ui-btn-dropdown-icon-inline-space: 6px;
@@ -471,7 +472,7 @@
     --ui-btn-icon-compensation: 10px;
     --ui-btn-radius: var(--ui-border-radius-md);
     --ui-btn-font-size: var(--ui-font-size-lg);
-    --ui-btn-icon-size: var(--ui-control-icon, 28px);
+    --ui-btn-icon-size: var(--ui-control-icon-size, var(--ui-control-icon, 28px));
     --ui-btn-icon-space: var(--ui-control-gap, 4px);
     --ui-btn-dropdown-icon-size: 20px;
     --ui-btn-dropdown-icon-inline-space: 6px;
@@ -493,7 +494,7 @@
     --ui-btn-radius: var(--ui-border-radius-md);
     --ui-btn-font-size: var(--ui-font-size-md);
     --ui-btn-font-weight: var(--ui-font-weight-medium);
-    --ui-btn-icon-size: var(--ui-control-icon, 24px);
+    --ui-btn-icon-size: var(--ui-control-icon-size, var(--ui-control-icon, 24px));
     --ui-btn-icon-space: var(--ui-control-gap, 2px);
     --ui-btn-dropdown-icon-size: 18px;
     --ui-btn-dropdown-icon-inline-space: 4px;
@@ -513,7 +514,7 @@
     --ui-btn-radius: var(--ui-border-radius-sm);
     --ui-btn-font-size: var(--ui-font-size-sm);
     --ui-btn-font-weight: var(--ui-font-weight-normal);
-    --ui-btn-icon-size: var(--ui-control-icon, 20px);
+    --ui-btn-icon-size: var(--ui-control-icon-size, var(--ui-control-icon, 20px));
     --ui-btn-icon-space: var(--ui-control-gap, 4px);
     --ui-btn-dropdown-icon-size: 16px;
     --ui-btn-dropdown-icon-inline-space: 3px;
@@ -534,7 +535,7 @@
     --ui-btn-radius: var(--ui-border-radius-xs);
     --ui-btn-font-size: var(--ui-font-size-xs);
     --ui-btn-font-weight: var(--ui-font-weight-normal);
-    --ui-btn-icon-size: var(--ui-control-icon, 14px);
+    --ui-btn-icon-size: var(--ui-control-icon-size, var(--ui-control-icon, 14px));
     --ui-btn-icon-space: var(--ui-control-gap, 4px);
     --ui-btn-dropdown-icon-size: 14px;
     --ui-btn-dropdown-icon-inline-space: 4px;
@@ -555,7 +556,7 @@
     --ui-btn-radius: 5px;
     --ui-btn-font-size: var(--ui-font-size-4xs);
     --ui-btn-font-weight: var(--ui-font-weight-normal);
-    --ui-btn-icon-size: var(--ui-control-icon, 14px);
+    --ui-btn-icon-size: var(--ui-control-icon-size, var(--ui-control-icon, 14px));
     --ui-btn-icon-space: var(--ui-control-gap, 4px);
     --ui-btn-dropdown-icon-size: 12px;
     --ui-btn-dropdown-icon-inline-space: 2px;
