@@ -17,17 +17,17 @@ export interface Pattern {
 // Match stems only at word boundaries. Combinations describe user intent,
 // not individual project names. Keep direct docs-chat scoring unchanged.
 function intentScores(text: string): Record<string, number> {
-  const tokens = text.match(/[\p{L}\p{N}]+/gu) || []
+  const tokens: string[] = text.match(/[\p{L}\p{N}]+/gu) || []
   const has = (...stems: string[]) => tokens.some(token => stems.some(stem => token.startsWith(stem)))
   const edit = has('редакт', 'измен', 'правк', 'поправ', 'переимен', 'исправ', 'обнов', 'помен', 'менят', 'откат', 'отмен', 'сохран', 'чернов', 'edit', 'inline')
   const object = has('карточ', 'запис', 'регламент', 'объект', 'профил', 'паспор', 'сущност', 'спецификац', 'анкет', 'смет', 'record')
   const rows = has('пункт', 'строк', 'вложен', 'дочерн', 'позици', 'подзадач', 'подпункт', 'состав', 'элемент')
   const local = has('месте', 'уход', 'переход', 'перезагруз', 'inline', 'режим', 'переключ', 'чтен', 'просмотр')
-  const flow = has('пошаг', 'многошаг', 'шаг', 'этап', 'wizard', 'stepper', 'многоэтап', 'поэтап', 'последоват') || tokens.some(token => /^мастер(?:[аеу]|ом)?$/.test(token))
+  const flow = has('пошаг', 'многошаг', 'этап', 'wizard', 'stepper', 'многоэтап', 'поэтап', 'последоват') || tokens.some(token => /^шаг(?:[ауеи]|ов|ом|ам|ами|ах)?$/.test(token)) || tokens.some((token, i) => /^мастер(?:[аеу]|ом)?$/.test(token) && tokens[i + 1] !== 'по')
   const back = has('назад', 'предыдущ', 'вернут', 'возврат', 'далее', 'вперед', 'продолж')
   const summary = has('сводк', 'итог', 'проверк', 'сверк', 'подтвержд')
   const finish = has('запуск', 'отправ', 'создан', 'оформ', 'заверш', 'подпис', 'публикац', 'старт')
-  const file = has('документ', 'файл', 'pdf', 'пдф', 'договор', 'накладн', 'счет', 'отчет', 'бланк', 'акта', 'актом', 'протокол', 'скан', 'вложени', 'viewer') || tokens.includes('акт')
+  const file = has('документ', 'файл', 'pdf', 'пдф', 'договор', 'накладн', 'отчет', 'бланк', 'акта', 'актом', 'протокол', 'скан', 'вложени', 'viewer') || tokens.some(token => /^(?:акт|счет(?:[ауеы]|ом|ов)?)$/.test(token))
   const preview = has('предпросмотр', 'просмотр', 'превью', 'макет', 'читать', 'чтен', 'preview')
   const note = has('коммент', 'заметк', 'пометк', 'замечан', 'примечан', 'реквизит', 'параметр', 'настро', 'аннотац')
   const panel = has('панел', 'боков', 'слайдер', 'slideover', 'sidepanel', 'справа', 'рядом', 'колон', 'двухколон', 'прокрутк')
@@ -54,7 +54,7 @@ export function searchAir(patterns: Pattern[], prompt: string, tags: string[] = 
     const exact = pattern.id === text.trim()
     const byTag = pattern.components.some(tag => hints.has(tag.toLowerCase()))
     const byName = pattern.components.some(tag => mentioned.has(tag.toLowerCase()))
-    const words = pattern.keys.filter(key => !key.startsWith('b24') && text.includes(key))
+    const words = pattern.keys.filter(key => !key.startsWith('b24') && !(includeTasks && key === 'мастер') && text.includes(key))
     const focus = pattern.keys.some(key => mentioned.has(key) || hints.has(key))
     const taskMatch = includeTasks && pattern.tasks.some(({ task }) => text.includes(task.toLowerCase()))
     const direct = taskMatch && pattern.tasks.some(({ task }) => text.trim() === task.toLowerCase())

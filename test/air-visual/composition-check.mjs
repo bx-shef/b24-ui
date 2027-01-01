@@ -28,6 +28,10 @@ try {
       const result = await checkComposition(list)
       assert.equal(result.length, 4)
       assert.ok(result.every(item => item.status === (broken ? 'fail' : 'pass')))
+      if (!broken) {
+        await el('#hint').evaluate(node => node.style.cssText = 'display:block;width:0;height:20px;overflow:hidden')
+        assert.equal((await checkComposition([list[3]]))[0].status, 'fail')
+      }
       composition[size] = result
       assert.equal((await checkComposition([{ ...list[0], target: el('select') }]))[0].status, 'unknown')
       await assert.rejects(checkComposition([list[0], list[0]]))
@@ -41,6 +45,11 @@ try {
   assert.equal(check(reports).reason, 'verified')
   assert.equal(check([reports[0], { ...reports[1], composition: undefined }]).reason, 'incomplete')
   assert.equal(check([...reports].reverse()).reason, 'regression')
+  const changed = structuredClone(reports[1])
+  changed.composition.phone[0].kind = 'initial'
+  assert.equal(check([changed]).reason, 'incomplete')
+  changed.composition.desktop[0].kind = 'initial'
+  assert.equal(check([reports[0], changed]).reason, 'incomplete')
   console.log('OK: 8 defects, 8 controls, ambiguous evidence and cycle gates')
 } finally {
   await browser.close()

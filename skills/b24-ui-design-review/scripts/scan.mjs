@@ -405,14 +405,18 @@ export async function checkComposition(contracts) {
       }
       const ok = await target.evaluate((el, { ref, type }) => {
         const visible = node => node?.isConnected && node.checkVisibility({ opacityProperty: true, visibilityProperty: true })
-          && !node.closest('[hidden],[inert],[aria-hidden="true"]') && node.getBoundingClientRect().height > 0
+          && !node.closest('[hidden],[inert],[aria-hidden="true"]') && node.getBoundingClientRect().height > 0 && node.getBoundingClientRect().width > 0
         if (!visible(el)) return false
         if (type === 'initial') {
           const r = el.getBoundingClientRect()
           const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
           return r.width > 0 && r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth && el.contains(hit)
         }
-        if (!visible(ref) || !ref.textContent.trim()) return false
+        // eslint-disable-next-line unicorn/prefer-dom-node-text-content -- hidden descendants do not explain a disabled control
+        if (!visible(ref) || !ref.innerText?.trim()) return false
+        const style = getComputedStyle(ref)
+        if ((['hidden', 'clip'].includes(style.overflowX) && ref.scrollWidth > ref.clientWidth + 1)
+          || (['hidden', 'clip'].includes(style.overflowY) && ref.scrollHeight > ref.clientHeight + 1)) return false
         const linked = attr => Boolean(ref.id && (el.getAttribute(attr) || '').split(/\s+/).includes(ref.id)
           && document.getElementById(ref.id) === ref)
         if (type === 'group') {
@@ -431,7 +435,7 @@ export async function checkComposition(contracts) {
     } finally {
       await other?.dispose().catch(() => {})
     }
-    results.push({ id, status })
+    results.push({ id, kind, status })
   }
   return results
 }

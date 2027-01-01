@@ -45,7 +45,7 @@ async function change(edit: boolean) {
     <h2 class="text-xl font-semibold">Регламент</h2>
     <template v-if="draft">
       <B24FormField label="Название" required><B24Input v-model="draft.title" /></B24FormField>
-      <fieldset class="min-w-0 space-y-3 border-l pl-4">
+      <fieldset class="min-w-0 space-y-3 border-s ps-4">
         <legend class="font-medium">Пункты</legend>
         <B24FormField v-for="(row, i) in draft.rows" :key="row.id" :label="'Пункт ' + (i + 1)" required>
           <B24Input v-model="row.text" />

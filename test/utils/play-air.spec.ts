@@ -34,6 +34,7 @@ describe('Air in MCP and Play', () => {
   })
 
   it('does not guess for unrelated text or activate intent in chat', () => {
+    for (const q of ['шагомер', 'счётчик', 'фломастер', 'мастерская', 'мастер по ремонту']) expect(searchAir(patterns, q)).toEqual([])
     expect(searchAir(patterns, 'геология')).toEqual([])
     expect(searchAir(patterns, 'PDF', [], false)).toEqual([])
     expect(searchAir(patterns, 'PDF')[0]?.id).toBe('viewer')

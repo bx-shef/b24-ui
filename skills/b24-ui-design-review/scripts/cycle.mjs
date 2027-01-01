@@ -39,13 +39,18 @@ function checks(entriesBySize, kind) {
     const entries = entriesBySize?.[size]
     if (!Array.isArray(entries) || (kind !== 'icon' && !entries.length)) return
     const seen = new Set()
+    const contracts = []
     for (const entry of entries) {
       if (typeof entry?.id !== 'string' || !/^[a-z][a-z0-9_-]{0,63}$/.test(entry.id) || seen.has(entry.id)) return
       seen.add(entry.id)
+      if (kind === 'composition') {
+        if (!['group', 'inline-error', 'initial', 'disabled-help'].includes(entry.kind)) return
+        contracts.push(entry.id + ':' + entry.kind)
+      }
       if (!statuses.includes(entry.status)) return
       if (entry.status !== statuses[0]) failures.push(kind + ':' + size + ':' + entry.id)
     }
-    const key = [...seen].sort().join(',')
+    const key = (kind === 'composition' ? contracts : [...seen]).sort().join(',')
     if (ids !== undefined && key !== ids) return
     ids = key
   }
