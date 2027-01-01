@@ -225,7 +225,7 @@ exports[`ChatAttachment > renders with size xs correctly 1`] = `
   <div data-slot="leading" class="relative flex items-center justify-center shrink-0 aspect-square overflow-hidden bg-(--ui-color-bg-content-secondary) text-(--ui-color-design-plain-na-content-secondary) w-7 rounded-(--ui-border-radius-sm)">
     <!--v-if--><span class="iconify i-bx24:outline-file absolute shrink-0 size-3.5" aria-hidden="true" data-slot="leadingIcon"></span>
   </div>
-  <div data-slot="wrapper" class="grid grid-cols-[minmax(0,1fr)_auto] items-center min-w-0 flex-1"><span data-slot="name" class="block truncate font-(--ui-font-weight-medium) text-(--ui-color-design-plain-content)">report.pdf</span><span data-slot="description" class="block truncate row-start-2 text-description text-[10px]/3">PDF</span>
+  <div data-slot="wrapper" class="grid grid-cols-[minmax(0,1fr)_auto] items-center min-w-0 flex-1"><span data-slot="name" class="block truncate font-(--ui-font-weight-medium) text-(--ui-color-design-plain-content)">report.pdf</span><span data-slot="description" class="block truncate row-start-2 text-description text-[0.625rem]/3">PDF</span>
     <!--v-if-->
   </div><span style="position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); clip-path: inset(50%); white-space: nowrap; word-wrap: normal; top: -1px; left: -1px;" aria-live="polite"></span>
 </div>"
