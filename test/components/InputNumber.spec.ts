@@ -1,4 +1,4 @@
-import { reactive } from 'vue'
+import { h, reactive } from 'vue'
 import { describe, it, expect, test } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -71,6 +71,46 @@ describe('InputNumber', () => {
     await input.trigger('blur')
 
     expect(wrapper.emitted('update:modelValue')).toEqual([[15]])
+  })
+
+  it.each(['horizontal', 'vertical'] as const)('keeps %s slot controls independent and focuses from plain text', async (orientation) => {
+    const wrapper = await mountSuspended(InputNumber, {
+      props: { orientation, defaultValue: 5, b24ui: { trailing: 'unit' } },
+      slots: {
+        leading: () => h('button', { type: 'button' }, 'Currency'),
+        trailing: () => 'EUR'
+      },
+      attachTo: document.body
+    })
+
+    const input = wrapper.get('input').element
+    expect(wrapper.get('input, button').element).toBe(input)
+    await wrapper.get('[data-slot="leading"] button').trigger('click')
+    expect(document.activeElement).not.toBe(input)
+    const unit = wrapper.get('[data-slot="trailing"]')
+    expect(unit.classes()).toContain('unit')
+    await unit.trigger('click')
+    expect(document.activeElement).toBe(input)
+    input.blur()
+    await wrapper.setProps({ disabled: true })
+    await unit.trigger('click')
+    expect(document.activeElement).not.toBe(input)
+    wrapper.unmount()
+  })
+
+  it('updates spacing when optional slots appear and disappear', async () => {
+    const wrapper = await mountSuspended({
+      components: { InputNumber },
+      props: { show: Boolean },
+      template: '<InputNumber><template v-if="show" #leading>Price</template><template v-if="show" #trailing>EUR</template></InputNumber>'
+    })
+    const original = wrapper.get('input').classes()
+    await wrapper.setProps({ show: true })
+    expect(wrapper.get('input').classes().join(' ')).toContain('--b24ui-number-leading')
+    expect(wrapper.get('input').classes().join(' ')).toContain('--b24ui-number-trailing')
+    await wrapper.setProps({ show: false })
+    expect(wrapper.get('input').classes()).toEqual(original)
+    wrapper.unmount()
   })
 
   it('passes accessibility tests', async () => {

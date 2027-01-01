@@ -100,6 +100,8 @@ export interface InputNumberEmits<T extends InputNumberValue = InputNumberValue,
 }
 
 export interface InputNumberSlots {
+  leading?(props: { b24ui: InputNumber['b24ui'] }): VNode[]
+  trailing?(props: { b24ui: InputNumber['b24ui'] }): VNode[]
   increment?(props?: {}): VNode[]
   decrement?(props?: {}): VNode[]
 }
@@ -113,6 +115,8 @@ import { useForwardProps } from '../composables/useForwardProps'
 import { useFieldGroup } from '../composables/useFieldGroup'
 import { useFormField } from '../composables/useFormField'
 import { useLocale } from '../composables/useLocale'
+import { useElementSize } from '@vueuse/core'
+import { isFieldClick } from '../utils/field'
 import { tv } from '../utils/tv'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Badge from './Badge.vue'
@@ -132,7 +136,7 @@ const _props = withDefaults(defineProps<InputNumberProps<T, Mod>>(), {
 })
 const emits = defineEmits<InputNumberEmits<T, Mod>>()
 
-defineSlots<InputNumberSlots>()
+const slots = defineSlots<InputNumberSlots>()
 
 const props = useComponentProps<InputNumberProps<T, Mod>>('inputNumber', _props, theme)
 
@@ -179,6 +183,12 @@ const incrementIcon = computed(() => props.incrementIcon || (props.orientation =
 const decrementIcon = computed(() => props.decrementIcon || (props.orientation === 'horizontal' ? icons.minus : icons.chevronDown))
 
 const inputRef = useTemplateRef('inputRef')
+const { width: leadingWidth } = useElementSize(useTemplateRef('leadingRef'), undefined, { box: 'border-box' })
+const { width: trailingWidth } = useElementSize(useTemplateRef('trailingRef'), undefined, { box: 'border-box' })
+
+function onRootClick(event: MouseEvent) {
+  if (isFieldClick(event) && !disabled.value) inputRef.value?.$el?.focus()
+}
 
 function onUpdate(value: ApplyModifiers<T, Mod> | undefined) {
   if (props.modelModifiers?.optional) {
@@ -232,9 +242,10 @@ defineExpose({
     :max="props.max"
     :step="props.step"
     data-slot="root"
-    :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"
+    :class="b24ui.root({ leading: !!slots.leading, trailing: !!slots.trailing, class: [props.b24ui?.root, props.class] })"
     :name="name"
     :disabled="disabled"
+    @click="onRootClick"
     @update:model-value="(val) => onUpdate(val as ApplyModifiers<T, Mod>)"
   >
     <B24Badge
@@ -253,10 +264,22 @@ defineExpose({
       :placeholder="props.placeholder"
       :required="props.required"
       data-slot="base"
-      :class="b24ui.base({ class: props.b24ui?.base })"
+      :style="{
+        '--b24ui-number-leading': slots.leading ? leadingWidth + 'px' : undefined,
+        '--b24ui-number-trailing': slots.trailing ? trailingWidth + 'px' : undefined
+      }"
+      :class="b24ui.base({ leading: !!slots.leading, trailing: !!slots.trailing, class: props.b24ui?.base })"
       @blur="onBlur"
       @focus="emitFormFocus"
     />
+
+    <span v-if="slots.trailing" ref="trailingRef" data-slot="trailing" :class="b24ui.trailing({ class: props.b24ui?.trailing })">
+      <slot name="trailing" :b24ui="b24ui" />
+    </span>
+
+    <span v-if="slots.leading" ref="leadingRef" data-slot="leading" :class="b24ui.leading({ class: props.b24ui?.leading })">
+      <slot name="leading" :b24ui="b24ui" />
+    </span>
 
     <div v-if="!!props.increment" data-slot="increment" :class="b24ui.increment({ class: props.b24ui?.increment })">
       <NumberFieldIncrement as-child :disabled="disabled || props.incrementDisabled">
