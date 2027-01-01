@@ -308,21 +308,63 @@ export function checkRegression(record, result) {
   return { pass: result.failures.length === 0 && ['review', 'audit'].includes(result.reason), remaining, added }
 }
 
+// Never infer approval from a browser run. Require the raw Air observations.
+function auditJourney(variant, states) {
+  const { report, air } = variant
+  if (!report || report.incomplete || (!['review', 'audit', 'regression', 'repeated', 'limit'].includes(report.reason) && !(report.next === 'edit' && report.failures?.length))
+    || !Array.isArray(report.failures) || !report.views || Object.keys(report.views).length !== 4
+    || !air || !Array.isArray(air.components) || !Array.isArray(air.exceptions)) throw new Error('Missing Air evidence')
+  const issues = new Set()
+  if (report.failures.length || !['review', 'audit'].includes(report.reason)) issues.add('scanner')
+  if (!air.components.length || Array.from(air.components).some(c => typeof c !== 'string' || !/^B24[A-Z]\w+$/.test(c))
+    || Array.from(air.exceptions).some(e => !e?.element?.trim() || !e?.reason?.trim() || !e?.alternative?.trim())) issues.add('components')
+  for (const key of ['api', 'composition', 'hierarchy', 'density', 'actions', 'targets']) {
+    if (typeof air[key] !== 'boolean') throw new Error('Missing Air check')
+    if (!air[key]) issues.add(key)
+  }
+  for (const [key, [width]] of Object.entries(airSizes)) {
+    const view = report.views[key]
+    if (!view || !view.states || JSON.stringify(Object.keys(view.states)) !== JSON.stringify(states)
+      || !view.actions || !Object.keys(view.actions).length) throw new Error('Incomplete states')
+    if (report.probeContract && (!view.probes || !Object.keys(view.probes).length || Object.values(view.probes).some(value => value !== true))) issues.add(width + '-probe')
+    if (Object.values(view.actions).some(value => value !== true)) issues.add(width + '-actions')
+    for (const shot of [view, ...Object.values(view.states)]) {
+      const axe = shot?.accessibility
+      if (!Array.isArray(shot?.findings) || !Number.isFinite(shot.layout?.overflow)
+        || !Array.isArray(axe?.violations) || !Array.isArray(axe.incomplete)) throw new Error('Missing scan')
+      if (shot.findings.length || shot.layout.overflow !== 0) issues.add(width + '-layout')
+      if (axe.violations.length) issues.add(width + '-axe')
+      if (axe.incomplete.length) issues.add(width + '-manual')
+    }
+  }
+  return [...issues]
+}
+
 // Compare local observations only. Do not trade a lost edit for fewer actions.
-export function compareJourneys(variants) {
+export function compareJourneys(variants, states, mode = 'form') {
+  if (!['form', 'autosave'].includes(mode)) throw new Error('Unknown mode')
+  if (!Array.isArray(states) || !states.length || new Set(states).size !== states.length
+    || Array.from(states).some(s => typeof s !== 'string' || !s)) throw new Error('Declare checkpoints')
   const widths = [320, 390, 768, 1280]
-  const checks = ['saved', 'cancelled', 'draft', 'context', 'keyboard', 'accessible', 'fits']
+  const checks = ['saved', 'context', 'keyboard', 'accessible', 'fits',
+    ...(mode === 'autosave' ? ['changed', 'restored'] : ['cancelled', 'draft'])]
   if (!Array.isArray(variants) || variants.length < 3 || new Set(variants.map(v => v?.id)).size !== variants.length
     || Array.from(variants).some(v => !/^[a-z][a-z0-9-]{0,39}$/.test(v?.id ?? '') || typeof v.id !== 'string'
       || typeof v.scenario !== 'string' || !/^[a-f0-9]{64}$/.test(v.scenario ?? '') || v.scenario !== variants[0].scenario
+      || !['contract', 'scenario'].every(k => typeof v.report?.[k] === 'string' && /^[a-f0-9]{64}$/.test(v.report[k]) && v.report[k] === variants[0].report[k])
+      || v.report.probeContract !== variants[0].report.probeContract
       || !Array.isArray(v.runs) || v.runs.length !== widths.length)) throw new Error('Incomparable journeys')
-  const scores = variants.map(({ id, runs }) => {
-    const failures = []
+  const scores = variants.map((variant) => {
+    const { id, runs } = variant
+    const failures = auditJourney(variant, states).map(key => ({ key }))
     const actions = []
     for (const width of widths) {
       const row = runs.find(r => r?.width === width)
       if (!row || !Number.isSafeInteger(row.actions) || row.actions < 1) throw new Error('Missing observation')
+      const size = Object.keys(airSizes).find(k => airSizes[k][0] === width)
+      if (mode === 'autosave' && ['changed', 'saved', 'restored'].some(k => typeof variant.report.views[size].actions[k] !== 'boolean')) throw new Error('Missing autosave evidence')
       for (const key of checks) {
+        if (['accessible', 'fits'].includes(key) && row[key] === undefined) continue
         if (typeof row[key] !== 'boolean') throw new Error('Missing check')
         if (!row[key]) failures.push({ width, key })
       }
@@ -333,5 +375,5 @@ export function compareJourneys(variants) {
   const safe = scores.filter(s => !s.failures.length)
   const best = safe.filter(a => !safe.some(b =>
     b.actions.every((n, i) => n <= a.actions[i]) && b.actions.some((n, i) => n < a.actions[i])))
-  return { widths, scores, shortlist: best.map(s => s.id), winner: best.length === 1 ? best[0].id : null }
+  return { review: 'awaiting-expert-review', widths, scores, shortlist: best.map(s => s.id), winner: best.length === 1 ? best[0].id : null }
 }
