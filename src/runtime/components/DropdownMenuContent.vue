@@ -23,7 +23,6 @@ interface DropdownMenuContentProps<T extends ArrayOrNested<DropdownMenuItem>> ex
    */
   arrow?: boolean | Omit<DropdownMenuArrowProps, 'as' | 'asChild'>
   portal?: boolean | string | HTMLElement
-  sub?: boolean
   labelKey: GetItemKeys<T>
   descriptionKey: GetItemKeys<T>
   /**
@@ -69,6 +68,7 @@ import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { omit, get, isArrayOfArray, safeIcon } from '../utils'
 import { pickLinkProps } from '../utils/link'
+import { subMenuContent } from '../utils/menu'
 import { useComponentProps } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useThemeIcons } from '../composables/useThemeIcons'
@@ -77,7 +77,6 @@ import B24Link from './Link.vue'
 import B24Avatar from './Avatar.vue'
 import B24Input from './Input.vue'
 import B24Kbd from './Kbd.vue'
-import B24DropdownMenuContent from './DropdownMenuContent.vue'
 
 const icons = useThemeIcons()
 
@@ -105,8 +104,9 @@ const searchTerm = computed({
   }
 })
 
-const inputProps = toRef(() => defu(props.filter, { placeholder: t('dropdownMenu.search'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
-const inputRef = useTemplateRef('inputRef')
+const filterProps = (filter: DropdownMenuItem['filter']) => defu(filter, { placeholder: t('dropdownMenu.search'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>
+const inputProps = toRef(() => filterProps(props.filter))
+const inputRef = useTemplateRef<{ inputRef?: HTMLInputElement }>('inputRef')
 
 // With `unmountOnHide: false` the content stays mounted while closed, so the input's
 // `autofocus` only runs on the first open. Focus it again on each open, after Reka's own focus.
@@ -118,15 +118,21 @@ function onOpenAutoFocus(event: Event) {
   setTimeout(() => inputRef.value?.inputRef?.focus(), inputProps.value.autofocusDelay ?? 0)
 }
 
-// A sub menu's search lives in this component, which stays mounted with the root content
-// when `unmountOnHide` is `false`. Reset it when the menu opens again, as a remount would.
-if (props.sub) {
-  watch(injectDropdownMenuRootContext().open, (open) => {
-    if (open) {
-      _searchTerm.value = ''
-    }
-  })
+// Only the root participates in v-model. Discard descendants when a branch closes.
+const terms = ref(new Map<string, string>())
+const termFor = (path: string) => path ? terms.value.get(path) ?? '' : searchTerm.value
+function setTerm(path: string, value: string) {
+  if (path) terms.value.set(path, value)
+  else searchTerm.value = value
 }
+
+function clearBranch(path: string) {
+  for (const key of terms.value.keys()) {
+    if (key.startsWith(path + '/')) terms.value.delete(key)
+  }
+}
+
+watch(injectDropdownMenuRootContext().open, () => terms.value.clear())
 
 const portalProps = usePortal(toRef(() => props.portal))
 // @memo we not use^ loadingIcon, size
@@ -135,32 +141,55 @@ const portalProps = usePortal(toRef(() => props.portal))
 // and `hideShiftedArrow`). Left in, it reached the content root as an attribute --
 // `arrow="true"` for the boolean form, `arrow="[object Object]"` for the object one.
 // The arrow itself reads `props.arrow` directly, so omitting it here changes nothing.
-const contentProps = useForwardProps(reactiveOmit(props, 'arrow', 'sub', 'items', 'portal', 'labelKey', 'descriptionKey', 'checkedIcon', 'externalIcon', 'filter', 'filterFields', 'ignoreFilter', 'searchTerm', 'class', 'b24ui', 'b24uiOverride'), emits)
-const getProxySlots = () => omit(slots, ['default'])
+const contentProps = useForwardProps(reactiveOmit(props, 'arrow', 'items', 'portal', 'labelKey', 'descriptionKey', 'checkedIcon', 'externalIcon', 'filter', 'filterFields', 'ignoreFilter', 'searchTerm', 'class', 'b24ui', 'b24uiOverride'), emits)
 const arrowProps = toRef(() => defu(typeof props.arrow === 'boolean' ? {} : props.arrow, { width: 20, height: 10 }) as DropdownMenuArrowProps)
 
 const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: DropdownMenuItem, active?: boolean, index: number }>()
 
 const childrenIcon = computed(() => dir.value === 'rtl' ? icons.chevronLeft : icons.chevronRight)
-const groups = computed(() => {
-  if (!props.items?.length) return [] as DropdownMenuItem[][]
-  return (isArrayOfArray(props.items) ? props.items : [props.items]) as DropdownMenuItem[][]
-})
+function groups(items?: ArrayOrNested<DropdownMenuItem>): DropdownMenuItem[][] {
+  if (!items?.length) return []
+  return isArrayOfArray(items) ? items : [items]
+}
+
+interface Level {
+  path: string
+  groups: DropdownMenuItem[][]
+  content: Record<string, any>
+  contentClass?: any
+  filter?: DropdownMenuItem['filter']
+  filterFields?: string[]
+  ignoreFilter?: boolean
+}
+
+const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate<Level>({ inheritAttrs: false })
+
 const isStructuralItem = (item: DropdownMenuItem) => !!item.type && ['label', 'separator'].includes(item.type)
 
-const filteredGroups = computed(() => {
-  if (!props.filter || props.ignoreFilter || !searchTerm.value) {
-    return groups.value
-  }
-
-  const fields = Array.isArray(props.filterFields) && props.filterFields.length ? props.filterFields : [props.labelKey] as string[]
-
-  return filterGroups(groups.value, searchTerm.value, {
-    fields,
+function visibleGroups(items: DropdownMenuItem[][], term: string, fields?: string[], ignore?: boolean) {
+  if (!term || ignore) return items
+  return filterGroups(items, term, {
+    fields: fields?.length ? fields : [props.labelKey] as string[],
     isStructural: isStructuralItem
   })
-})
-const hasFilteredItems = computed(() => filteredGroups.value.some(group => group.some(item => !isStructuralItem(item))))
+}
+
+const rootGroups = computed(() => visibleGroups(groups(props.items), props.filter ? searchTerm.value : '', props.filterFields, props.ignoreFilter))
+const hasItems = (items: DropdownMenuItem[][]) => items.some(group => group.some(item => !isStructuralItem(item)))
+
+function childLevel(level: Level, item: DropdownMenuItem, path: string): Level {
+  const filterFields = item.filterFields || level.filterFields
+  const ignoreFilter = item.ignoreFilter ?? level.ignoreFilter
+  return {
+    path,
+    filterFields,
+    ignoreFilter,
+    filter: item.filter,
+    groups: visibleGroups(groups(item.children), item.filter ? termFor(path) : '', filterFields, ignoreFilter),
+    contentClass: item.b24ui?.content,
+    content: { align: 'start', alignOffset: -4, sideOffset: 3, ...subMenuContent(item.content) }
+  }
+}
 </script>
 
 <template>
@@ -269,128 +298,117 @@ const hasFilteredItems = computed(() => filteredGroups.value.some(group => group
     </slot>
   </DefineItemTemplate>
 
-  <DropdownMenu.Portal v-bind="portalProps">
-    <FieldGroupReset>
-      <component
-        :is="props.sub ? DropdownMenu.SubContent : DropdownMenu.Content"
-        data-slot="content"
-        :class="props.b24ui.content({ class: [props.b24uiOverride?.content, props.class] })"
-        v-bind="contentProps"
-        @open-auto-focus="onOpenAutoFocus"
-      >
-        <DropdownMenu.Filter v-if="!!props.filter" v-model="searchTerm" as-child>
-          <B24Input
-            ref="inputRef"
-            no-border
-            autofocus
-            autocomplete="off"
-            size="md"
-            v-bind="inputProps"
-            data-slot="input"
-            :class="props.b24ui.input({ class: props.b24uiOverride?.filter || props.b24uiOverride?.input })"
-            @change.stop
-          />
-        </DropdownMenu.Filter>
+  <DefineContentTemplate v-slot="level">
+    <DropdownMenu.Portal v-bind="portalProps">
+      <FieldGroupReset>
+        <component
+          :is="!!level.path ? DropdownMenu.SubContent : DropdownMenu.Content"
+          data-slot="content"
+          :class="props.b24ui.content({ class: [props.b24uiOverride?.content, level.contentClass, level.content.class] })"
+          v-bind="omit(level.content, ['class'])"
+          @open-auto-focus="!level.path && onOpenAutoFocus($event)"
+        >
+          <DropdownMenu.Filter v-if="!!level.filter" :model-value="termFor(level.path)" as-child @update:model-value="setTerm(level.path, $event)">
+            <B24Input
+              :ref="level.path ? undefined : 'inputRef'"
+              no-border
+              autofocus
+              autocomplete="off"
+              size="md"
+              v-bind="level.path ? filterProps(level.filter) : inputProps"
+              data-slot="input"
+              :class="props.b24ui.input({ class: props.b24uiOverride?.filter || props.b24uiOverride?.input })"
+              @change.stop
+            />
+          </DropdownMenu.Filter>
 
-        <slot name="content-top" :sub="props.sub ?? false" />
+          <slot name="content-top" :sub="!!level.path" />
 
-        <div v-if="!searchTerm || hasFilteredItems" role="presentation" data-slot="viewport" :class="props.b24ui.viewport({ class: props.b24uiOverride?.viewport })">
-          <DropdownMenu.Group
-            v-for="(group, groupIndex) in filteredGroups"
-            :key="`group-${groupIndex}`"
-            data-slot="group"
-            :class="props.b24ui.group({ class: props.b24uiOverride?.group })"
-          >
-            <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
-              <DropdownMenu.Label v-if="item.type === 'label'" data-slot="label" :class="props.b24ui.label({ class: [props.b24uiOverride?.label, item.b24ui?.label, item.class] })">
-                <ReuseItemTemplate :item="item" :index="index" />
-              </DropdownMenu.Label>
-              <DropdownMenu.Separator v-else-if="item.type === 'separator'" data-slot="separator" :class="props.b24ui.separator({ class: [props.b24uiOverride?.separator, item.b24ui?.separator, item.class] })" />
-              <DropdownMenu.Sub
-                v-else-if="item?.children?.length"
-                :open="item.open"
-                :default-open="item.defaultOpen"
-              >
-                <DropdownMenu.SubTrigger
-                  as="button"
-                  type="button"
+          <div v-if="!termFor(level.path) || hasItems(level.groups)" role="presentation" data-slot="viewport" :class="props.b24ui.viewport({ class: props.b24uiOverride?.viewport })">
+            <DropdownMenu.Group
+              v-for="(group, groupIndex) in level.groups"
+              :key="`group-${groupIndex}`"
+              data-slot="group"
+              :class="props.b24ui.group({ class: props.b24uiOverride?.group })"
+            >
+              <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
+                <DropdownMenu.Label v-if="item.type === 'label'" data-slot="label" :class="props.b24ui.label({ class: [props.b24uiOverride?.label, item.b24ui?.label, item.class] })">
+                  <ReuseItemTemplate :item="item" :index="index" />
+                </DropdownMenu.Label>
+                <DropdownMenu.Separator v-else-if="item.type === 'separator'" data-slot="separator" :class="props.b24ui.separator({ class: [props.b24uiOverride?.separator, item.b24ui?.separator, item.class] })" />
+                <DropdownMenu.Sub
+                  v-else-if="item?.children?.length"
+                  :open="item.open"
+                  :default-open="item.defaultOpen"
+                  @update:open="!$event && clearBranch(`${level.path}/${groupIndex}-${index}`)"
+                >
+                  <DropdownMenu.SubTrigger
+                    as="button"
+                    type="button"
+                    :disabled="item.disabled"
+                    :text-value="get(item, props.labelKey as string)"
+                    data-slot="item"
+                    :class="props.b24ui.item({ class: [props.b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color })"
+                  >
+                    <ReuseItemTemplate :item="item" :index="index" />
+                  </DropdownMenu.SubTrigger>
+
+                  <ReuseContentTemplate v-bind="childLevel(level, item, `${level.path}/${groupIndex}-${index}`)" />
+                </DropdownMenu.Sub>
+                <DropdownMenu.CheckboxItem
+                  v-else-if="item.type === 'checkbox'"
+                  :model-value="item.checked"
                   :disabled="item.disabled"
                   :text-value="get(item, props.labelKey as string)"
                   data-slot="item"
                   :class="props.b24ui.item({ class: [props.b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color })"
-                >
-                  <ReuseItemTemplate :item="item" :index="index" />
-                </DropdownMenu.SubTrigger>
-
-                <B24DropdownMenuContent
-                  sub
-                  data-slot="content"
-                  :class="item.b24ui?.content"
-                  :b24ui="props.b24ui"
-                  :b24ui-override="props.b24uiOverride"
-                  :portal="props.portal"
-                  :items="(item.children as T)"
-                  :arrow="props.arrow"
-                  align="start"
-                  :align-offset="-4"
-                  :side-offset="3"
-                  :label-key="props.labelKey"
-                  :description-key="props.descriptionKey"
-                  :checked-icon="props.checkedIcon"
-                  :external-icon="props.externalIcon"
-                  v-bind="item.content"
-                  :filter="item.filter"
-                  :filter-fields="item.filterFields || props.filterFields"
-                  :ignore-filter="item.ignoreFilter ?? props.ignoreFilter"
-                >
-                  <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
-                    <slot :name="(name as keyof DropdownMenuContentSlots<T>)" v-bind="slotData" />
-                  </template>
-                  <DropdownMenuArrow v-if="!!props.arrow" v-bind="arrowProps" data-slot="arrow" :class="props.b24ui.arrow({ class: props.b24uiOverride?.arrow })" />
-                </B24DropdownMenuContent>
-              </DropdownMenu.Sub>
-              <DropdownMenu.CheckboxItem
-                v-else-if="item.type === 'checkbox'"
-                :model-value="item.checked"
-                :disabled="item.disabled"
-                :text-value="get(item, props.labelKey as string)"
-                data-slot="item"
-                :class="props.b24ui.item({ class: [props.b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color })"
-                @update:model-value="item.onUpdateChecked"
-                @select="item.onSelect"
-              >
-                <ReuseItemTemplate :item="item" :index="index" />
-              </DropdownMenu.CheckboxItem>
-              <B24Link v-else v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(item as Omit<DropdownMenuItem, 'type'>)" custom>
-                <DropdownMenu.Item
-                  as-child
-                  :disabled="item.disabled"
-                  :text-value="get(item, props.labelKey as string)"
+                  @update:model-value="item.onUpdateChecked"
                   @select="item.onSelect"
                 >
-                  <B24LinkBase
-                    v-bind="slotProps"
-                    data-slot="item"
-                    :class="props.b24ui.item({ class: [props.b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color, active })"
+                  <ReuseItemTemplate :item="item" :index="index" />
+                </DropdownMenu.CheckboxItem>
+                <B24Link v-else v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(item as Omit<DropdownMenuItem, 'type'>)" custom>
+                  <DropdownMenu.Item
+                    as-child
+                    :disabled="item.disabled"
+                    :text-value="get(item, props.labelKey as string)"
+                    @select="item.onSelect"
                   >
-                    <ReuseItemTemplate :item="item" :active="active" :index="index" />
-                  </B24LinkBase>
-                </DropdownMenu.Item>
-              </B24Link>
-            </template>
-          </DropdownMenu.Group>
-        </div>
+                    <B24LinkBase
+                      v-bind="slotProps"
+                      data-slot="item"
+                      :class="props.b24ui.item({ class: [props.b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color, active })"
+                    >
+                      <ReuseItemTemplate :item="item" :active="active" :index="index" />
+                    </B24LinkBase>
+                  </DropdownMenu.Item>
+                </B24Link>
+              </template>
+            </DropdownMenu.Group>
+          </div>
 
-        <div v-if="searchTerm && !hasFilteredItems" data-slot="empty" :class="props.b24ui.empty({ class: props.b24uiOverride?.empty })">
-          <slot name="empty" :search-term="searchTerm">
-            {{ t('dropdownMenu.noMatch', { searchTerm }) }}
-          </slot>
-        </div>
+          <div v-if="termFor(level.path) && !hasItems(level.groups)" data-slot="empty" :class="props.b24ui.empty({ class: props.b24uiOverride?.empty })">
+            <slot name="empty" :search-term="termFor(level.path)">
+              {{ t('dropdownMenu.noMatch', { searchTerm: termFor(level.path) }) }}
+            </slot>
+          </div>
 
-        <slot />
+          <slot v-if="!level.path" />
+          <DropdownMenuArrow v-else-if="!!props.arrow" v-bind="arrowProps" data-slot="arrow" :class="props.b24ui.arrow({ class: props.b24uiOverride?.arrow })" />
 
-        <slot name="content-bottom" :sub="props.sub ?? false" />
-      </component>
-    </FieldGroupReset>
-  </DropdownMenu.Portal>
+          <slot name="content-bottom" :sub="!!level.path" />
+        </component>
+      </FieldGroupReset>
+    </DropdownMenu.Portal>
+  </DefineContentTemplate>
+
+  <ReuseContentTemplate
+    path=""
+    :groups="rootGroups"
+    :filter="props.filter"
+    :filter-fields="props.filterFields"
+    :ignore-filter="props.ignoreFilter"
+    :content="contentProps"
+    :content-class="props.class"
+  />
 </template>

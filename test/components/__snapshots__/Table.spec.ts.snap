@@ -553,6 +553,7 @@ exports[`Table > renders with column pinning and footer correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-11" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-2" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -612,6 +613,7 @@ exports[`Table > renders with column pinning and footer correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -673,6 +675,7 @@ exports[`Table > renders with column pinning and footer correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-15" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-6" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -733,6 +736,7 @@ exports[`Table > renders with column pinning and footer correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-17" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-8" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -792,6 +796,7 @@ exports[`Table > renders with column pinning and footer correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -920,6 +925,7 @@ exports[`Table > renders with columns correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-11" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-2" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -979,6 +985,7 @@ exports[`Table > renders with columns correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -1040,6 +1047,7 @@ exports[`Table > renders with columns correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-15" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-6" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -1100,6 +1108,7 @@ exports[`Table > renders with columns correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-17" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-8" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -1159,6 +1168,7 @@ exports[`Table > renders with columns correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -2371,6 +2381,7 @@ exports[`Table > renders with meta field on columns correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-11" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-2" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -2430,6 +2441,7 @@ exports[`Table > renders with meta field on columns correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -2491,6 +2503,7 @@ exports[`Table > renders with meta field on columns correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-15" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-6" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -2551,6 +2564,7 @@ exports[`Table > renders with meta field on columns correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-17" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-8" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -2610,6 +2624,7 @@ exports[`Table > renders with meta field on columns correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -2860,6 +2875,7 @@ exports[`Table > renders with sorting asc correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-11" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-2" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -2919,6 +2935,7 @@ exports[`Table > renders with sorting asc correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -2980,6 +2997,7 @@ exports[`Table > renders with sorting asc correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-15" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-6" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -3040,6 +3058,7 @@ exports[`Table > renders with sorting asc correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-17" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-8" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -3099,6 +3118,7 @@ exports[`Table > renders with sorting asc correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -3227,6 +3247,7 @@ exports[`Table > renders with sorting desc correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-11" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-2" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -3286,6 +3307,7 @@ exports[`Table > renders with sorting desc correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
@@ -3347,6 +3369,7 @@ exports[`Table > renders with sorting desc correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-15" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-6" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -3407,6 +3430,7 @@ exports[`Table > renders with sorting desc correctly 1`] = `
             </div>
           </button>
           <!---->
+          <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
             <div data-dismissable-layer="" style="--reka-dropdown-menu-content-transform-origin: var(--reka-popper-transform-origin); --reka-dropdown-menu-content-available-width: var(--reka-popper-available-width); --reka-dropdown-menu-content-available-height: var(--reka-popper-available-height); --reka-dropdown-menu-trigger-width: var(--reka-popper-anchor-width); --reka-dropdown-menu-trigger-height: var(--reka-popper-anchor-height); animation: none; pointer-events: none; outline-color: none; outline-style: none; outline-width: initial;" tabindex="-1" id="reka-dropdown-menu-content-v-0-0-17" aria-labelledby="reka-dropdown-menu-trigger-v-0-0-8" data-slot="content" class="base-mode flex flex-col min-w-[min(12rem,var(--reka-dropdown-menu-content-available-width,100vw))] max-w-(--reka-dropdown-menu-content-available-width) max-h-[min(var(--max-height-popup-menu),var(--reka-dropdown-menu-content-available-height,var(--max-height-popup-menu)))] bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] shadow-(--popup-window-box-shadow) rounded-(--ui-border-radius-xl) will-change-[opacity] motion-safe:data-[state=open]:animate-[scale-in_100ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[scale-out_100ms_var(--ease-out)] origin-(--reka-dropdown-menu-content-transform-origin) font-[family-name:var(--ui-font-family-primary)] relative isolate px-0 py-(--menu-popup-padding) bitrix-mobile:py-0! pointer-events-auto" data-orientation="vertical" role="menu" aria-orientation="vertical" data-reka-menu-content="" data-state="open" data-side="bottom" data-align="end" dir="ltr">
@@ -3466,6 +3490,7 @@ exports[`Table > renders with sorting desc correctly 1`] = `
               <!--v-if-->
             </div>
           </button>
+          <!---->
           <!---->
           <!--teleport start-->
           <div data-reka-popper-content-wrapper="" dir="ltr" style="position: fixed; left: 0px; top: 0px; transform: translate(0, -200%); min-width: max-content;">
