@@ -104,7 +104,7 @@ export function useBlurOnOpen<E extends (event: any, ...args: any[]) => any>(
 
     blurred = null
 
-    if (!target || !import.meta.client || !toValue(restore)) return
+    if (!target || !import.meta.client) return
 
     // Let reka-ui's own close handling run first — where it works, on the
     // trigger-slot path, it wins and this does nothing. Waiting one tick is
@@ -115,7 +115,7 @@ export function useBlurOnOpen<E extends (event: any, ...args: any[]) => any>(
     await nextTick()
     await new Promise(resolve => setTimeout(resolve, 0))
 
-    if (!target.isConnected) return
+    if (!target.isConnected || !toValue(restore)) return
 
     const holder = activeElement()
 

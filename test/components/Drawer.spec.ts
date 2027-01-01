@@ -1,4 +1,4 @@
-import { h } from 'vue'
+import { h, ref, nextTick } from 'vue'
 import { DrawerRoot } from 'reka-ui'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
@@ -102,6 +102,17 @@ describe('Drawer', () => {
     expect(await axe(wrapper.element)).toHaveNoViolations()
   })
 
+  it('resumes the uncontrolled state when the open prop is removed', async () => {
+    const controlled = ref(true)
+    const wrapper = await mountSuspended({
+      setup: () => () => h(Drawer, { title: 'Title', defaultOpen: true, portal: false, ...(controlled.value ? { open: false } : {}) })
+    })
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    controlled.value = false
+    await nextTick()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+  })
+
   it('keeps focus on the trigger when the opening is canceled', async () => {
     const wrapper = await mountSuspended(Drawer, {
       attachTo: document.body,
@@ -122,13 +133,13 @@ describe('Drawer', () => {
     try {
       const wrapper = await mountSuspended(Drawer, {
         attachTo: document.body,
-        props: { open: false, portal: false, title: 'Title', content: { finalFocus: redirect ? target : false } }
+        props: { open: false, portal: false, title: 'Title', content: { finalFocus: redirect ? target : true } }
       })
       trigger.focus()
       const restore = vi.spyOn(trigger, 'focus')
       await wrapper.setProps({ open: true })
       await vi.waitFor(() => expect(document.activeElement).toBe(wrapper.get('[data-slot="content"]').element))
-      await wrapper.setProps({ open: false })
+      await wrapper.setProps({ open: false, content: { finalFocus: redirect ? target : false } })
       await vi.waitFor(() => expect(wrapper.find('[data-slot="content"]').exists()).toBe(false))
       if (redirect) await vi.waitFor(() => expect(document.activeElement).toBe(target))
       expect(restore).not.toHaveBeenCalled()

@@ -116,6 +116,7 @@ import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 
 const _props = withDefaults(defineProps<DrawerProps>(), {
+  open: undefined,
   side: 'bottom',
   inset: true,
   portal: true,
