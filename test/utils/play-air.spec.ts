@@ -9,6 +9,8 @@ const { patterns } = buildAir('skills/b24-ui-air/references')
 
 describe('Air in MCP and Play', () => {
   it.each([
+    ['редактирование на месте', 'record'], ['пошаговая форма', 'wizard'],
+    ['мастер запуска', 'wizard'], ['панель документа', 'viewer'],
     ['карточка компании', 'directory'], ['редактирование компании', 'company'],
     ['список с фильтрами', 'directory'], ['закрепить действия', 'sidepanel'],
     ['подтверждение удаления', 'confirmation'], ['настройки', 'sidepanel'],
