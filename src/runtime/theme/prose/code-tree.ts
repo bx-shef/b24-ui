@@ -14,7 +14,7 @@ import { defineTheme } from '../../utils/theme'
  */
 export default defineTheme({
   slots: {
-    root: 'relative lg:h-[450px] my-5 grid lg:grid-cols-3 border border-(--ui-color-design-tinted-na-stroke) rounded-(--ui-border-radius-md)',
+    root: 'relative lg:h-112.5 my-5 grid lg:grid-cols-3 border border-(--ui-color-design-tinted-na-stroke) rounded-(--ui-border-radius-md)',
     list: 'isolate relative p-2 border-b lg:border-b-0 lg:border-e border-(--ui-color-design-tinted-na-stroke) overflow-y-auto',
     item: '',
     listWithChildren: 'ms-4.5 border-s border-(--ui-color-divider-default)',

@@ -43,7 +43,7 @@ export default defineTheme({
         root: 'light:[--leftmenu-group-stroke:var(--ui-color-base-30)] rounded-md ring ring-(--leftmenu-group-stroke) overflow-hidden',
         trigger: 'px-2 py-1',
         trailingIcon: 'ms-auto',
-        body: 'border-t border-(--leftmenu-group-stroke) p-2 max-h-[200px] overflow-y-auto',
+        body: 'border-t border-(--leftmenu-group-stroke) p-2 max-h-50 overflow-y-auto',
         actions: 'border-t border-(--leftmenu-group-stroke) p-2'
       }
     },
