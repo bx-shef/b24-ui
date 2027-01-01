@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import type { RowPinningState } from '@tanstack/table-core'
+import type { RowPinningState } from '@tanstack/vue-table'
 
 const B24Button = resolveComponent('B24Button')
 const B24Badge = resolveComponent('B24Badge')

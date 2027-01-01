@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import type { Cell } from '@tanstack/vue-table'
+import { cellSpanningFeature } from '@tanstack/vue-table'
 
 type Product = {
   category: string
   name: string
   price: number
   stock: number
+  total?: boolean
 }
 
 const data = ref<Product[]>([
@@ -14,50 +15,18 @@ const data = ref<Product[]>([
   { category: 'Электроника', name: 'Телефон', price: 699, stock: 120 },
   { category: 'Электроника', name: 'Планшет', price: 499, stock: 78 },
   { category: 'Одежда', name: 'Футболка', price: 29, stock: 200 },
-  { category: 'Одежда', name: 'Джинсы', price: 59, stock: 150 }
+  { category: 'Одежда', name: 'Джинсы', price: 59, stock: 150 },
+  { category: 'Итого', name: '', price: 2285, stock: 593, total: true }
 ])
 
-function getCategoryRowSpan(cell: Cell<Product, unknown>) {
-  const category = cell.row.original.category
-  const rows = cell.getContext().table.getRowModel().rows
-  const rowIndex = rows.findIndex((r: typeof rows[number]) => r.id === cell.row.id)
-
-  if (rowIndex > 0 && rows[rowIndex - 1]!.original.category === category) {
-    return '1'
-  }
-
-  let span = 1
-  for (let i = rowIndex + 1; i < rows.length; i++) {
-    if (rows[i]!.original.category === category) span++
-    else break
-  }
-
-  return `${span}`
-}
-
-function getCategoryClass(cell: Cell<Product, unknown>) {
-  const category = cell.row.original.category
-  const rows = cell.getContext().table.getRowModel().rows
-  const rowIndex = rows.findIndex((r: typeof rows[number]) => r.id === cell.row.id)
-
-  if (rowIndex > 0 && rows[rowIndex - 1]!.original.category === category) {
-    return 'hidden'
-  }
-
-  return 'font-medium align-middle border-e border-default'
-}
+const features = { cellSpanningFeature }
 
 const columns: TableColumn<Product>[] = [{
   accessorKey: 'category',
   header: 'Категория',
-  meta: {
-    rowspan: {
-      td: getCategoryRowSpan
-    },
-    class: {
-      td: getCategoryClass
-    }
-  }
+  spanRows: true,
+  spanColumns: ({ row }) => row.original.total ? 2 : 1,
+  meta: { class: { td: 'font-medium align-middle border-e border-default' } }
 }, {
   accessorKey: 'name',
   header: 'Имя'
@@ -89,5 +58,5 @@ const columns: TableColumn<Product>[] = [{
 </script>
 
 <template>
-  <B24Table :data="data" :columns="columns" class="flex-1" />
+  <B24Table :data="data" :columns="columns" :features="features" class="flex-1" />
 </template>

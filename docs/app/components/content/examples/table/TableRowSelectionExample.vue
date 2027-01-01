@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
+import type { RowSelectionState } from '@tanstack/vue-table'
 
 const B24Checkbox = resolveComponent('B24Checkbox')
 const B24Badge = resolveComponent('B24Badge')
@@ -54,14 +55,14 @@ const data = ref<Payment[]>([
 const columns: TableColumn<Payment>[] = [{
   id: 'select',
   header: ({ table }) => h(B24Checkbox, {
-    'modelValue': table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected(),
+    'modelValue': table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
     'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
     'size': 'sm',
     'aria-label': 'Выбрать все'
   }),
   cell: ({ row }) => h(B24Checkbox, {
     'modelValue': row.getIsSelected(),
-    'onUpdate:modelValue': (value: boolean | 'indeterminate') => row.toggleSelected(!!value),
+    'onClick': (event: MouseEvent) => row.getToggleSelectedHandler()({ shiftKey: event.shiftKey, target: { checked: !row.getIsSelected() } }),
     'size': 'sm',
     'aria-label': 'Выбрать строку'
   })
@@ -113,7 +114,7 @@ const columns: TableColumn<Payment>[] = [{
 
 const table = useTemplateRef('table')
 
-const rowSelection = ref({ 1: true })
+const rowSelection = ref<RowSelectionState>({ 1: true })
 </script>
 
 <template>

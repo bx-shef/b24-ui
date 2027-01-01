@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
-import type { TableColumn } from '@bxshefby/b24ui-nuxt'
+import type { TableColumn, TableFeatures } from '@bxshefby/b24ui-nuxt'
 import type { Column } from '@tanstack/vue-table'
 
 const B24Badge = resolveComponent('B24Badge')
@@ -46,18 +46,18 @@ const data = ref<Payment[]>([{
   amount: 639000
 }])
 
-const columns: TableColumn<Payment>[] = [{
+const columns: TableColumn<TableFeatures, Payment>[] = [{
   accessorKey: 'id',
-  header: ({ column }) => getHeader(column, 'ID', 'left'),
+  header: ({ column }) => getHeader(column, 'ID', 'start'),
   cell: ({ row }) => `#${row.getValue('id')}`,
   size: 381
 }, {
   accessorKey: 'date',
-  header: ({ column }) => getHeader(column, 'Дата', 'left'),
+  header: ({ column }) => getHeader(column, 'Дата', 'start'),
   size: 172
 }, {
   accessorKey: 'status',
-  header: ({ column }) => getHeader(column, 'Статус', 'left'),
+  header: ({ column }) => getHeader(column, 'Статус', 'start'),
   cell: ({ row }) => {
     const color = ({
       paid: 'air-primary-success' as const,
@@ -70,11 +70,11 @@ const columns: TableColumn<Payment>[] = [{
   size: 103
 }, {
   accessorKey: 'email',
-  header: ({ column }) => getHeader(column, 'Email', 'left'),
+  header: ({ column }) => getHeader(column, 'Email', 'start'),
   size: 232
 }, {
   accessorKey: 'amount',
-  header: ({ column }) => getHeader(column, 'Сумма', 'right'),
+  header: ({ column }) => getHeader(column, 'Сумма', 'end'),
   meta: {
     class: {
       th: 'text-end',
@@ -91,7 +91,7 @@ const columns: TableColumn<Payment>[] = [{
   size: 130
 }]
 
-function getHeader(column: Column<Payment>, label: string, position: 'left' | 'right') {
+function getHeader(column: Column<TableFeatures, Payment>, label: string, position: 'start' | 'end') {
   const isPinned = column.getIsPinned()
 
   return h(B24Button, {
@@ -107,8 +107,8 @@ function getHeader(column: Column<Payment>, label: string, position: 'left' | 'r
 }
 
 const columnPinning = ref({
-  left: ['id'],
-  right: ['amount']
+  start: ['id'],
+  end: ['amount']
 })
 </script>
 

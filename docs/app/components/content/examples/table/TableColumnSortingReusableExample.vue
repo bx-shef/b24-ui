@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
-import type { TableColumn } from '@bxshefby/b24ui-nuxt'
+import type { TableColumn, TableFeatures } from '@bxshefby/b24ui-nuxt'
 import type { Column } from '@tanstack/vue-table'
 
 const B24Badge = resolveComponent('B24Badge')
@@ -46,7 +46,7 @@ const data = ref<Payment[]>([{
   amount: 639
 }])
 
-const columns: TableColumn<Payment>[] = [{
+const columns: TableColumn<TableFeatures, Payment>[] = [{
   accessorKey: 'id',
   enableSorting: true,
   header: ({ column }) => getHeader(column, 'ID'),
@@ -101,7 +101,7 @@ const columns: TableColumn<Payment>[] = [{
   }
 }]
 
-function getHeader(column: Column<Payment>, label: string) {
+function getHeader(column: Column<TableFeatures, Payment>, label: string) {
   const isSorted = column.getIsSorted()
 
   return h(B24Button, {

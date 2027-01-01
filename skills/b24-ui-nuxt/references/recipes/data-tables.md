@@ -109,12 +109,14 @@ const filteredRows = computed(() => {
 
 ## С выбором строк
 
-Выбор строк использует состояние `rowSelection` из TanStack Table — `Record<string, boolean>` с ID строки в качестве ключа. По умолчанию ID — индекс строки. Если данные заменяются, фильтруются до передачи в таблицу или приходят страницами с сервера, задайте `getRowId` со стабильным уникальным строковым ID.
+Выбор строк использует состояние `rowSelection` из TanStack Table — `RowSelectionState` со стабильным ID строки и значением `true` только для выбранных строк. По умолчанию ID — индекс строки. Если данные заменяются, фильтруются до передачи в таблицу или приходят страницами с сервера, задайте `getRowId` со стабильным уникальным строковым ID.
 
 ```vue
 <script setup lang="ts">
 const table = useTemplateRef('table')
-const rowSelection = ref<Record<string, boolean>>({})
+import type { RowSelectionState } from '@tanstack/vue-table'
+
+const rowSelection = ref<RowSelectionState>({})
 </script>
 
 <template>
@@ -132,14 +134,14 @@ const rowSelection = ref<Record<string, boolean>>({})
 Колонку с чекбоксами добавьте через функцию `h`. Для заголовка «выбрать всё» используйте трёхзначный `modelValue` (`true`, `false` или `'indeterminate'`):
 
 ```ts
-import { h } from 'vue'
+import { h, resolveComponent } from 'vue'
 
 const B24Checkbox = resolveComponent('B24Checkbox')
 
 const columns: TableColumn[] = [{
   id: 'select',
   header: ({ table }) => h(B24Checkbox, {
-    'modelValue': table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected(),
+    'modelValue': table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
     'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
     'aria-label': 'Выбрать все'
   }),
@@ -155,13 +157,15 @@ const columns: TableColumn[] = [{
 
 ## С пагинацией
 
-Задайте `v-model:pagination` у `B24Table` вместе с `getPaginationRowModel` из TanStack, затем свяжите `B24Pagination` с API таблицы. `total` у `B24Pagination` — общее число **элементов** (не страниц): число страниц он считает как `total / items-per-page`.
+Задайте `v-model:pagination` у `B24Table` и зарегистрируйте `rowPaginationFeature` с `createPaginatedRowModel()` из TanStack, затем свяжите `B24Pagination` с API таблицы. `total` у `B24Pagination` — общее число **элементов** (не страниц): число страниц он считает как `total / items-per-page`.
 
 ```vue
 <script setup lang="ts">
-import { getPaginationRowModel } from '@tanstack/vue-table'
+import { createPaginatedRowModel, rowPaginationFeature } from '@tanstack/vue-table'
 
 const table = useTemplateRef('table')
+
+const features = { rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }
 
 const pagination = ref({
   pageIndex: 0,
@@ -175,13 +179,13 @@ const pagination = ref({
     v-model:pagination="pagination"
     :data="data"
     :columns="columns"
-    :pagination-options="{ getPaginationRowModel: getPaginationRowModel() }"
+    :features="features"
   />
 
   <div class="flex justify-end p-4">
     <B24Pagination
-      :page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1"
-      :items-per-page="table?.tableApi?.getState().pagination.pageSize"
+      :page="pagination.pageIndex + 1"
+      :items-per-page="pagination.pageSize"
       :total="table?.tableApi?.getFilteredRowModel().rows.length"
       @update:page="(p) => table?.tableApi?.setPageIndex(p - 1)"
     />
@@ -249,7 +253,7 @@ function renameRow(id: string, name: string) {
 
 ## Советы
 
-- Таблица построена на [TanStack Table v8](https://tanstack.com/table/v8): колонки описываются в формате `ColumnDef` с `accessorKey`, `header`, `cell`.
+- Таблица построена на [TanStack Table v9](https://tanstack.com/table/v9): колонки описываются в формате `ColumnDef` с `accessorKey`, `header`, `cell`.
 - Слоты `#<column>-cell` и `#<column>-header` позволяют настраивать отрисовку Vue-шаблонами.
 - Либо используйте функцию `h` в свойствах колонки `header` и `cell` для отрисовки на месте.
 - Данные строки в слотах берутся через `row.original` (не из `row` напрямую).

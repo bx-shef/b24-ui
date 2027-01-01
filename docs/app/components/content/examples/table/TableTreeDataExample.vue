@@ -85,7 +85,7 @@ const data = ref<Payment[]>([
 const columns: TableColumn<Payment>[] = [{
   id: 'select',
   header: ({ table }) => h(B24Checkbox, {
-    'modelValue': table.getIsSomePageRowsSelected() ? 'indeterminate' : table.getIsAllPageRowsSelected(),
+    'modelValue': table.getIsAllPageRowsSelected() ? true : table.getIsSomePageRowsSelected() ? 'indeterminate' : false,
     'onUpdate:modelValue': (value: boolean | 'indeterminate') => table.toggleAllPageRowsSelected(!!value),
     'size': 'sm',
     'aria-label': 'Выбрать все'

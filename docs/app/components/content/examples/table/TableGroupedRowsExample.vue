@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { resolveComponent } from 'vue'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
-import { getGroupedRowModel } from '@tanstack/vue-table'
-import type { GroupingOptions } from '@tanstack/vue-table'
+import { aggregationFn_count, aggregationFn_max, aggregationFn_uniqueCount, columnGroupingFeature, createGroupedRowModel, rowAggregationFeature } from '@tanstack/vue-table'
 
 const B24Badge = resolveComponent('B24Badge')
 
@@ -88,6 +87,21 @@ const data = ref<Payment[]>([
   }
 ])
 
+function formatDate(date: Date) {
+  return date.toLocaleString('en-US', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'UTC'
+  })
+}
+
+function formatAmount(amount: number) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(amount)
+}
+
 const columns: TableColumn<Payment>[] = [
   {
     id: 'title',
@@ -100,26 +114,17 @@ const columns: TableColumn<Payment>[] = [
   {
     accessorKey: 'id',
     header: '#',
-    cell: ({ row }) =>
-      row.getIsGrouped()
-        ? `${row.getValue('id')} records`
-        : `#${row.getValue('id')}`,
-    aggregationFn: 'count'
+    cell: ({ row }) => `#${row.getValue('id')}`,
+    aggregationFn: aggregationFn_count,
+    aggregatedCell: ({ getValue }) => `Записей: ${getValue()}`
   },
   {
-    accessorKey: 'date',
+    id: 'date',
+    accessorFn: row => new Date(row.date),
     header: 'Дата',
-    cell: ({ row }) => {
-      return new Date(row.getValue('date')).toLocaleString('en-US', {
-        day: 'numeric',
-        month: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-        timeZone: 'UTC'
-      })
-    },
-    aggregationFn: 'max'
+    cell: ({ getValue }) => formatDate(getValue() as Date),
+    aggregationFn: aggregationFn_max,
+    aggregatedCell: ({ getValue }) => formatDate(getValue() as Date)
   },
   {
     accessorKey: 'status',
@@ -133,11 +138,8 @@ const columns: TableColumn<Payment>[] = [
         td: 'w-full'
       }
     },
-    cell: ({ row }) =>
-      row.getIsGrouped()
-        ? `${row.getValue('email')} customers`
-        : row.getValue('email'),
-    aggregationFn: 'uniqueCount'
+    aggregationFn: aggregationFn_uniqueCount,
+    aggregatedCell: ({ getValue }) => `Клиентов: ${getValue()}`
   },
   {
     accessorKey: 'amount',
@@ -148,21 +150,13 @@ const columns: TableColumn<Payment>[] = [
         td: 'text-end font-medium'
       }
     },
-    cell: ({ row }) => {
-      const amount = Number.parseFloat(row.getValue('amount'))
-      return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'EUR'
-      }).format(amount)
-    },
-    aggregationFn: 'sum'
+    cell: ({ getValue }) => formatAmount(getValue() as number),
+    aggregationFn: 'sum',
+    aggregatedCell: ({ getValue }) => formatAmount(getValue() as number)
   }
 ]
 
-const grouping_options = ref<GroupingOptions>({
-  groupedColumnMode: 'remove',
-  getGroupedRowModel: getGroupedRowModel()
-})
+const features = { columnGroupingFeature, rowAggregationFeature, groupedRowModel: createGroupedRowModel() }
 </script>
 
 <template>
@@ -170,11 +164,9 @@ const grouping_options = ref<GroupingOptions>({
     :data="data"
     :columns="columns"
     :grouping="['account_id', 'status']"
-    :grouping-options="grouping_options"
-    :b24ui="{
-      root: 'min-w-full',
-      td: 'empty:p-0' // helps with the colspaned row added for expand slot
-    }"
+    :features="features"
+    :options="{ groupedColumnMode: 'remove' }"
+    :b24ui="{ root: 'min-w-full' }"
   >
     <template #title-cell="{ row }">
       <div v-if="row.getIsGrouped()" class="flex items-center">

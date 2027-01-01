@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { getPaginationRowModel } from '@tanstack/vue-table'
+import { createPaginatedRowModel, rowPaginationFeature } from '@tanstack/vue-table'
 import type { TableColumn } from '@bxshefby/b24ui-nuxt'
 
 const table = useTemplateRef('table')
@@ -149,6 +149,8 @@ const columns: TableColumn<Payment>[] = [{
   }
 }]
 
+const features = { rowPaginationFeature, paginatedRowModel: createPaginatedRowModel() }
+
 const pagination = ref({
   pageIndex: 0,
   pageSize: 5
@@ -180,15 +182,15 @@ const globalFilter = ref('')
       v-model:global-filter="globalFilter"
       :data="data"
       :columns="columns"
-      :pagination-options="{ getPaginationRowModel: getPaginationRowModel() }"
+      :features="features"
       class="flex-1"
     />
     <template #footer>
       <B24Pagination
         size="sm"
         color="air-tertiary-no-accent"
-        :page="(table?.tableApi?.getState().pagination.pageIndex || 0) + 1"
-        :items-per-page="table?.tableApi?.getState().pagination.pageSize"
+        :page="pagination.pageIndex + 1"
+        :items-per-page="pagination.pageSize"
         :total="table?.tableApi?.getFilteredRowModel().rows.length"
         @update:page="(p) => table?.tableApi?.setPageIndex(p - 1)"
       />
