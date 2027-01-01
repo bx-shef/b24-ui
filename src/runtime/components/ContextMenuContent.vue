@@ -14,7 +14,6 @@ type ContextMenu = ComponentConfig<typeof theme, AppConfig, 'contextMenu'>
 interface ContextMenuContentProps<T extends ArrayOrNested<ContextMenuItem>> extends Omit<RekaContextMenuContentProps, 'as' | 'asChild' | 'forceMount'> {
   items?: T
   portal?: boolean | string | HTMLElement
-  sub?: boolean
   labelKey: GetItemKeys<T>
   descriptionKey: GetItemKeys<T>
   /**
@@ -52,7 +51,6 @@ import B24LinkBase from './LinkBase.vue'
 import B24Link from './Link.vue'
 import B24Avatar from './Avatar.vue'
 import B24Kbd from './Kbd.vue'
-import B24ContextMenuContent from './ContextMenuContent.vue'
 
 const icons = useThemeIcons()
 
@@ -67,19 +65,22 @@ const slots = defineSlots<ContextMenuSlots<T>>()
 const { dir } = useLocale()
 
 const portalProps = usePortal(toRef(() => props.portal))
-const contentProps = useForwardPropsEmits(reactiveOmit(props, 'sub', 'items', 'portal', 'labelKey', 'descriptionKey', 'checkedIcon', 'loadingIcon', 'externalIcon', 'class', 'b24ui', 'b24uiOverride'), emits)
-const getProxySlots = () => omit(slots, ['default'])
+const contentProps = useForwardPropsEmits(reactiveOmit(props, 'items', 'portal', 'labelKey', 'descriptionKey', 'checkedIcon', 'loadingIcon', 'externalIcon', 'class', 'b24ui', 'b24uiOverride'), emits)
 
 const [DefineItemTemplate, ReuseItemTemplate] = createReusableTemplate<{ item: ContextMenuItem, active?: boolean, index: number }>()
 
 const childrenIcon = computed(() => dir.value === 'rtl' ? icons.chevronLeft : icons.chevronRight)
-const groups = computed<ContextMenuItem[][]>(() =>
-  props.items?.length
-    ? isArrayOfArray(props.items)
-      ? props.items
-      : [props.items]
-    : []
-)
+function groups(items?: ArrayOrNested<ContextMenuItem>): ContextMenuItem[][] {
+  if (!items?.length) return []
+  return isArrayOfArray(items) ? items : [items]
+}
+
+const [DefineContentTemplate, ReuseContentTemplate] = createReusableTemplate<{
+  groups: ContextMenuItem[][]
+  sub: boolean
+  content: Record<string, any>
+  contentClass?: any
+}>({ inheritAttrs: false })
 </script>
 
 <template>
@@ -182,100 +183,91 @@ const groups = computed<ContextMenuItem[][]>(() =>
     </slot>
   </DefineItemTemplate>
 
-  <ContextMenu.Portal v-bind="portalProps">
-    <FieldGroupReset>
-      <component
-        :is="sub ? ContextMenu.SubContent : ContextMenu.Content"
-        data-slot="content"
-        :class="b24ui.content({ class: [b24uiOverride?.content, props.class] })"
-        v-bind="contentProps"
-      >
-        <slot name="content-top" :sub="sub ?? false" />
+  <DefineContentTemplate v-slot="level">
+    <ContextMenu.Portal v-bind="portalProps">
+      <FieldGroupReset>
+        <component
+          :is="level.sub ? ContextMenu.SubContent : ContextMenu.Content"
+          data-slot="content"
+          :class="b24ui.content({ class: [b24uiOverride?.content, level.contentClass, level.content.class] })"
+          v-bind="omit(level.content, ['class'])"
+        >
+          <slot name="content-top" :sub="level.sub" />
 
-        <div role="presentation" data-slot="viewport" :class="b24ui.viewport({ class: b24uiOverride?.viewport })">
-          <ContextMenu.Group
-            v-for="(group, groupIndex) in groups"
-            :key="`group-${groupIndex}`"
-            data-slot="group"
-            :class="b24ui.group({ class: b24uiOverride?.group })"
-          >
-            <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
-              <ContextMenu.Label v-if="item.type === 'label'" data-slot="label" :class="b24ui.label({ class: [b24uiOverride?.label, item.b24ui?.label, item.class] })">
-                <ReuseItemTemplate :item="item" :index="index" />
-              </ContextMenu.Label>
-              <ContextMenu.Separator v-else-if="item.type === 'separator'" data-slot="separator" :class="b24ui.separator({ class: [b24uiOverride?.separator, item.b24ui?.separator, item.class] })" />
-              <ContextMenu.Sub
-                v-else-if="item?.children?.length"
-                :open="item.open"
-                :default-open="item.defaultOpen"
-              >
-                <ContextMenu.SubTrigger
-                  as="button"
-                  type="button"
+          <div role="presentation" data-slot="viewport" :class="b24ui.viewport({ class: b24uiOverride?.viewport })">
+            <ContextMenu.Group
+              v-for="(group, groupIndex) in level.groups"
+              :key="`group-${groupIndex}`"
+              data-slot="group"
+              :class="b24ui.group({ class: b24uiOverride?.group })"
+            >
+              <template v-for="(item, index) in group" :key="`group-${groupIndex}-${index}`">
+                <ContextMenu.Label v-if="item.type === 'label'" data-slot="label" :class="b24ui.label({ class: [b24uiOverride?.label, item.b24ui?.label, item.class] })">
+                  <ReuseItemTemplate :item="item" :index="index" />
+                </ContextMenu.Label>
+                <ContextMenu.Separator v-else-if="item.type === 'separator'" data-slot="separator" :class="b24ui.separator({ class: [b24uiOverride?.separator, item.b24ui?.separator, item.class] })" />
+                <ContextMenu.Sub
+                  v-else-if="item?.children?.length"
+                  :open="item.open"
+                  :default-open="item.defaultOpen"
+                >
+                  <ContextMenu.SubTrigger
+                    as="button"
+                    type="button"
+                    :disabled="item.disabled"
+                    :text-value="get(item, props.labelKey as string)"
+                    data-slot="item"
+                    :class="b24ui.item({ class: [b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color })"
+                  >
+                    <ReuseItemTemplate :item="item" :index="index" />
+                  </ContextMenu.SubTrigger>
+
+                  <ReuseContentTemplate
+                    :sub="true"
+                    :groups="groups(item.children)"
+                    :content-class="item.b24ui?.content"
+                    :content="{ alignOffset: -4, ...item.content }"
+                  />
+                </ContextMenu.Sub>
+                <ContextMenu.CheckboxItem
+                  v-else-if="item.type === 'checkbox'"
+                  :model-value="item.checked"
                   :disabled="item.disabled"
                   :text-value="get(item, props.labelKey as string)"
                   data-slot="item"
                   :class="b24ui.item({ class: [b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color })"
-                >
-                  <ReuseItemTemplate :item="item" :index="index" />
-                </ContextMenu.SubTrigger>
-
-                <B24ContextMenuContent
-                  sub
-                  :class="item.b24ui?.content"
-                  :b24ui="b24ui"
-                  :b24ui-override="b24uiOverride"
-                  :portal="portal"
-                  :items="(item.children as T)"
-                  :align-offset="-4"
-                  :label-key="labelKey"
-                  :description-key="descriptionKey"
-                  :checked-icon="checkedIcon"
-                  :loading-icon="loadingIcon"
-                  :external-icon="externalIcon"
-                  v-bind="item.content"
-                >
-                  <template v-for="(_, name) in getProxySlots()" #[name]="slotData">
-                    <slot :name="(name as keyof ContextMenuSlots<T>)" v-bind="slotData" />
-                  </template>
-                </B24ContextMenuContent>
-              </ContextMenu.Sub>
-              <ContextMenu.CheckboxItem
-                v-else-if="item.type === 'checkbox'"
-                :model-value="item.checked"
-                :disabled="item.disabled"
-                :text-value="get(item, props.labelKey as string)"
-                data-slot="item"
-                :class="b24ui.item({ class: [b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color })"
-                @update:model-value="item.onUpdateChecked"
-                @select="item.onSelect"
-              >
-                <ReuseItemTemplate :item="item" :index="index" />
-              </ContextMenu.CheckboxItem>
-              <B24Link v-else v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(item as Omit<ContextMenuItem, 'type'>)" custom>
-                <ContextMenu.Item
-                  as-child
-                  :disabled="item.disabled"
-                  :text-value="get(item, props.labelKey as string)"
+                  @update:model-value="item.onUpdateChecked"
                   @select="item.onSelect"
                 >
-                  <B24LinkBase
-                    v-bind="slotProps"
-                    data-slot="item"
-                    :class="b24ui.item({ class: [b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color, active })"
+                  <ReuseItemTemplate :item="item" :index="index" />
+                </ContextMenu.CheckboxItem>
+                <B24Link v-else v-slot="{ active, ...slotProps }" v-bind="pickLinkProps(item as Omit<ContextMenuItem, 'type'>)" custom>
+                  <ContextMenu.Item
+                    as-child
+                    :disabled="item.disabled"
+                    :text-value="get(item, props.labelKey as string)"
+                    @select="item.onSelect"
                   >
-                    <ReuseItemTemplate :item="item" :active="active" :index="index" />
-                  </B24LinkBase>
-                </ContextMenu.Item>
-              </B24Link>
-            </template>
-          </ContextMenu.Group>
-        </div>
+                    <B24LinkBase
+                      v-bind="slotProps"
+                      data-slot="item"
+                      :class="b24ui.item({ class: [b24uiOverride?.item, item.b24ui?.item, item.class], color: item?.color, active })"
+                    >
+                      <ReuseItemTemplate :item="item" :active="active" :index="index" />
+                    </B24LinkBase>
+                  </ContextMenu.Item>
+                </B24Link>
+              </template>
+            </ContextMenu.Group>
+          </div>
 
-        <slot />
+          <slot v-if="!level.sub" />
 
-        <slot name="content-bottom" :sub="sub ?? false" />
-      </component>
-    </FieldGroupReset>
-  </ContextMenu.Portal>
+          <slot name="content-bottom" :sub="level.sub" />
+        </component>
+      </FieldGroupReset>
+    </ContextMenu.Portal>
+  </DefineContentTemplate>
+
+  <ReuseContentTemplate :sub="false" :groups="groups(props.items)" :content="contentProps" :content-class="props.class" />
 </template>

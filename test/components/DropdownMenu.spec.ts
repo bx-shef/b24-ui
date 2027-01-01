@@ -265,6 +265,37 @@ describe('DropdownMenu', () => {
     wrapper.unmount()
   })
 
+  it('opens a submenu with ArrowRight', async () => {
+    const wrapper = await mountSuspended(DropdownMenu, {
+      props: { open: true, portal: false, items: [{ label: 'More', children: [{ label: 'Leaf' }] }] },
+      slots: { default: () => h('button', 'Open') },
+      attachTo: document.body
+    })
+
+    const trigger = wrapper.get('[role=menuitem]')
+    await trigger.trigger('keydown', { key: 'ArrowRight' })
+    await vi.waitFor(() => expect(wrapper.text()).toContain('Leaf'))
+    wrapper.unmount()
+  })
+
+  it('keeps item and boundary slots through two nested levels', async () => {
+    const wrapper = await mountSuspended(DropdownMenu, {
+      props: {
+        open: true,
+        portal: false,
+        items: [{ label: 'First', open: true, children: [{ label: 'Second', open: true, children: [[{ label: 'Leaf' }]] }] }]
+      },
+      slots: {
+        'content-top': ({ sub }: { sub: boolean }) => h('strong', sub ? 'nested' : 'root'),
+        'item-label': ({ item }: { item: { label: string } }) => h('em', item.label)
+      }
+    })
+
+    expect(wrapper.findAll('strong').map(el => el.text())).toEqual(['root', 'nested', 'nested'])
+    expect(wrapper.findAll('em').map(el => el.text())).toEqual(['First', 'Second', 'Leaf'])
+    wrapper.unmount()
+  })
+
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(DropdownMenu, {
       props
