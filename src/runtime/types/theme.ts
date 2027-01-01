@@ -4,6 +4,11 @@ import type { LayoutKey, SlotClass, TVConfig } from './tv'
 import type * as b24ui from '#build/b24ui'
 import type * as ComponentTypes from './index'
 
+/** Augment this interface with the themes of application components. */
+export interface CustomThemes {}
+
+type AllThemes = typeof b24ui & CustomThemes
+
 type ThemeSlotOverrides<T> = T extends { slots: infer S extends Record<string, any> }
   ? { [K in keyof S]?: SlotClass }
   : { [K in keyof T]?: T[K] extends any[] ? SlotClass : T[K] extends Record<string, any> ? ThemeSlotOverrides<T[K]> : SlotClass }
@@ -14,7 +19,7 @@ type ThemeSlotOverrides<T> = T extends { slots: infer S extends Record<string, a
  * scope class overrides without touching component prop defaults.
  */
 export type ThemeUI = {
-  [K in keyof typeof b24ui]?: ThemeSlotOverrides<(typeof b24ui)[K]> & (K extends LayoutKey ? { base?: SlotClass } : unknown)
+  [K in keyof AllThemes]?: ThemeSlotOverrides<(AllThemes)[K]> & (K extends LayoutKey ? { base?: SlotClass } : unknown)
 }
 
 type VariantOverrides<T extends Record<string, any>> = {
@@ -23,7 +28,7 @@ type VariantOverrides<T extends Record<string, any>> = {
 }
 
 /** Component variant classes inherited through B24Theme. */
-export type ThemeVariants = VariantOverrides<typeof b24ui>
+export type ThemeVariants = VariantOverrides<AllThemes>
 
 /** Safe substitutions for the Air icon dictionary. */
 export type ThemeIcons = Partial<Record<keyof typeof dictionary, IconProp>>
