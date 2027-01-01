@@ -15,7 +15,7 @@ export default defineTheme({
   },
   variants: {
     zoom: {
-      true: ''
+      true: { base: '' }
     },
     open: {
       true: { base: '' }
