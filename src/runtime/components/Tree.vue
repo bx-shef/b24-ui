@@ -16,6 +16,8 @@ export type TreeItem = {
    */
   icon?: IconProp
   label?: string
+  /** String and numeric values are keys. Other payloads fall back to the label. */
+  value?: unknown
   /**
    * @IconComponent
    */
@@ -45,8 +47,13 @@ export interface TreeProps<T extends TreeItem[] = TreeItem[], M extends boolean 
    * @defaultValue 'md'
    */
   size?: Tree['variants']['size']
-  /** This function is passed the index of each item and should return a unique key for that item */
+  /** Return a unique key for each item. Takes precedence over valueKey. */
   getKey?: (val: T[number]) => string
+  /**
+   * The field used to identify the item before falling back to its label.
+   * @defaultValue 'value'
+   */
+  valueKey?: GetItemKeys<T>
   /**
    * The key used to get the label from the item.
    * @defaultValue 'label'
@@ -158,6 +165,7 @@ const icons = useThemeIcons()
 defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<TreeProps<T, M>>(), {
+  valueKey: 'value',
   labelKey: 'label',
   nested: true,
   virtualize: false
@@ -227,16 +235,17 @@ function getItemLabel<Item extends T[number]>(item: Item): string {
 }
 
 function getItemKey<Item extends T[number]>(item: Item): string {
-  return props.getKey
-    ? props.getKey(item) || getItemLabel(item)
-    : getItemLabel(item)
+  const key = props.getKey?.(item)
+  if (key != null) return key
+  const value = get(item, props.valueKey as string)
+  return typeof value === 'string' || typeof value === 'number' ? String(value) : getItemLabel(item)
 }
 
 function getDefaultOpenedItems(item: T[number]): string[] {
   const currentItem = item.defaultExpanded ? getItemKey(item) : null
   const childItems = item.children?.flatMap((child: T[number]) => getDefaultOpenedItems(child)) ?? []
 
-  return [currentItem, ...childItems].filter(Boolean) as string[]
+  return [currentItem, ...childItems].filter(key => key != null)
 }
 
 const defaultExpanded = computed(() => props.defaultExpanded ?? props.items?.flatMap(item => getDefaultOpenedItems(item)))
