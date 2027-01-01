@@ -298,16 +298,14 @@ describe('DropdownMenu', () => {
 
   it('keeps item and boundary slots through two nested levels', async () => {
     const content = { class: 'custom-branch', as: 'section', title: 'unexpected' }
-    const wrapper = await mountSuspended(DropdownMenu, {
-      props: {
-        open: true,
-        portal: false,
-        items: [{ label: 'First', open: true, content, children: [{ label: 'Second', open: true, children: [[{ label: 'Leaf' }]] }] }]
-      },
-      slots: {
-        'content-top': ({ sub }: { sub: boolean }) => h('strong', sub ? 'nested' : 'root'),
-        'item-label': ({ item }: { item: { label?: string } }) => h('em', item.label ?? '')
-      }
+    const items = [{ label: 'First', open: true, content, children: [{ label: 'Second', open: true, children: [[{ label: 'Leaf' }]] }] }]
+    const wrapper = await mountSuspended({
+      components: { DropdownMenu },
+      setup: () => ({ items }),
+      template: `<DropdownMenu open :portal="false" :items="items">
+        <template #content-top="{ sub }"><strong>{{ sub ? 'nested' : 'root' }}</strong></template>
+        <template #item-label="{ item }"><em>{{ item.label }}</em></template>
+      </DropdownMenu>`
     })
 
     expect(wrapper.get('.custom-branch').element.tagName).not.toBe('SECTION')
