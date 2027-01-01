@@ -173,6 +173,8 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
       || new Set(states).size !== states.length) throw new Error('Profile')
     if (!Array.isArray(history) || history.length > 3 || !Number.isFinite(threshold) || threshold <= 0 || threshold > 100
       || Object.keys(references).some(key => !Object.hasOwn(dimensions, key))) throw new Error('Invalid input')
+    report.scenario = digest(JSON.stringify([String(exercise), String(ready), axePath ? digest(await readFile(axePath)) : null]))
+    if (air && history.some(row => row?.scenario !== report.scenario)) throw new Error('Changed scenario')
     if (revision !== undefined) {
       if (typeof revision !== 'string' || !/^[a-f0-9]{64}$/.test(revision)) throw new Error('Revision')
       report.revision = revision
@@ -261,11 +263,15 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
       report.probeContract = digest(JSON.stringify([probes, String(probe)]))
       const last = history.at(-1)
       if (review) {
-        if (last?.probeContract || !revision || review.revision !== revision || review.next !== 'stop'
+        for (const [size, view] of Object.entries(report.views)) {
+          const previous = review.views?.[size]
+          if (!previous || (view.visual && !(view.visual.f1 >= previous.visual?.f1 - 1))) throw new Error('Changed review')
+        }
+        if (review.scenario !== report.scenario || last?.probeContract || !revision || review.revision !== revision || review.next !== 'stop'
           || review.reason !== 'review' || review.contract !== report.contract || review.failures?.length !== 0
           || review.chain !== digest(JSON.stringify(history)) || report.failures.length
           || decision(history, report, allowed === true, unchanged === true).reason !== 'review') throw new Error('Unverified review')
-      } else if (last?.probeContract !== report.probeContract) throw new Error('Missing review')
+      } else if (!revision || revision === last?.revision || last?.scenario !== report.scenario || last?.probeContract !== report.probeContract) throw new Error('Missing review')
       for (const [key, view] of Object.entries(report.views)) {
         for (const [id, ok] of Object.entries(view.probes)) if (!ok) report.failures.push(key + ':probe:' + id)
       }
@@ -279,7 +285,7 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
   }
   if (report.contract && !report.incomplete) {
     const regression = {
-      version: 1, contract: report.contract, probe: report.probeContract || null,
+      version: 1, contract: report.contract, scenario: report.scenario, probe: report.probeContract || null,
       checks: [...new Set(report.failures)]
     }
     await writeFile(join(directory, 'regression.json'), JSON.stringify(regression, null, 2), { flag: 'wx', mode: 0o600 })
@@ -292,6 +298,7 @@ export async function feedback({ browser, address, ready, open, exercise, revisi
 // Run the same trusted exercise. Never load code from a recorded failure.
 export function checkRegression(record, result) {
   if (record?.version !== 1 || !result?.contract || result.incomplete
+    || !result.scenario || record.scenario !== result.scenario
     || record.contract !== result.contract || record.probe !== (result.probeContract || null)
     || !Array.isArray(record.checks) || !Array.isArray(result.failures)) throw new Error('Incompatible regression')
   const remaining = result.failures.filter(id => record.checks.includes(id))

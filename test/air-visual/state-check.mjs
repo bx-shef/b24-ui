@@ -28,7 +28,7 @@ async function run(history = [], options = {}) {
         })
       }
       await checkpoint('opened')
-      return { visible: await page.locator('button').isVisible() }
+      return { visible: await page.locator('button').isVisible(), completed: !broken }
     },
     ...options
   })
@@ -41,6 +41,7 @@ try {
   assert.ok(process.env.AXE)
   const original = await run()
   assert.equal(original.next, 'edit')
+  assert.equal(original.target, 'narrow:action:completed')
   assert.equal(original.views.narrow.layout.overflow, 0)
   assert.ok(original.views.narrow.layout.below44)
   assert.ok(original.failures.includes('narrow:narrow-opened-0.png:overflow'))
@@ -54,6 +55,7 @@ try {
   assert.equal(checkRegression(record, fixed).pass, true)
   assert.throws(() => checkRegression(record, { ...fixed, incomplete: 'history' }))
   assert.throws(() => checkRegression({ ...record, contract: '' }, fixed))
+  assert.throws(() => checkRegression({ ...record, scenario: 'changed' }, fixed))
   assert.equal((await run([], { exercise: () => ({ visible: true }) })).reason, 'incomplete')
   assert.equal((await run([], { states: ['bad', 'bad'] })).reason, 'incomplete')
   assert.equal((await run([], { axePath: undefined })).reason, 'incomplete')

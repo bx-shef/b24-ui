@@ -44,6 +44,10 @@ try {
   assert.equal((await run([review], 100, options)).reason, 'incomplete')
   assert.equal((await run([evidence], 0, { references: {} })).reason, 'incomplete')
   assert.equal((await run([evidence], 0, { references: {}, revision: 'b'.repeat(64), probe })).reason, 'review')
+  for (const rev of [undefined, revision]) {
+    assert.equal((await run([evidence], 0, { references: {}, revision: rev, probe })).reason, 'incomplete')
+  }
+  assert.equal((await run([], 100, { ...options, exercise: () => ({ focus: true }) })).reason, 'incomplete')
   const first = await run([], 120)
   assert.equal(first.target, 'phone:visual')
   assert.equal(first.attempt, 1)
