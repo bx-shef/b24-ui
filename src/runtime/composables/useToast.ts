@@ -42,8 +42,7 @@ export interface ToastPromiseOptions<T> {
 
 /**
  * How long a toast counts as still animating after it entered or pulsed.
- * Covers the longest of the `toaster` theme's slide-in (200ms) and pulse
- * (300ms) animations.
+ * Matches the Air pulse animation duration.
  */
 const ANIMATION_DURATION = 300
 
@@ -87,7 +86,7 @@ export function useToast() {
   function mergeDuplicate(index: number, toast: Toast) {
     const existing = toasts.value[index] as Toast
     const now = Date.now()
-    // The pulse replaces the slide-in, and two pulses in the same tick cancel each other out, so skip it while the toast is still animating.
+    // Two pulses in the same tick cancel each other out, so skip it while the toast is still animating.
     const animating = now - (existing._animatedAt || 0) < ANIMATION_DURATION
 
     toasts.value[index] = {

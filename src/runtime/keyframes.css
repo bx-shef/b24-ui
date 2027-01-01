@@ -53,32 +53,13 @@
   }
 }
 
-@keyframes toast-slide-in-from-top {
-  from {
-    transform: translateY(-100%);
-  }
-
-  to {
-    transform: var(--transform);
-  }
-}
-
-@keyframes toast-slide-in-from-bottom {
-  from {
-    transform: translateY(100%);
-  }
-
-  to {
-    transform: var(--transform);
-  }
-}
-
 @keyframes toast-slide-up {
   from {
     transform: translateX(0) translateY(var(--translate));
   }
 
   to {
+    opacity: 0;
     transform: translateX(0) translateY(calc(var(--translate) - 100%));
   }
 }
@@ -89,6 +70,7 @@
   }
 
   to {
+    opacity: 0;
     transform: translateX(0) translateY(calc(var(--translate) + 100%));
   }
 }
@@ -121,7 +103,8 @@
   }
 
   to {
-    transform: translateY(calc((var(--before) - var(--height)) * var(--gap))) scale(var(--scale));
+    opacity: 0;
+    transform: translateY(calc(var(--gap) * -0.5));
   }
 }
 
@@ -130,7 +113,13 @@
     transform: var(--transform);
   }
 
+  /* Hold the fade so the toast is seen sliding out, the ease-out curve would hide it within the first frames. */
+  40% {
+    opacity: 1;
+  }
+
   to {
+    opacity: 0;
     transform: translateY(calc((var(--offset) - var(--height)) * var(--translate-factor)));
   }
 }
@@ -141,6 +130,7 @@
   }
 
   to {
+    opacity: 0;
     transform: translateX(-100%) translateY(var(--translate));
   }
 }
@@ -151,6 +141,7 @@
   }
 
   to {
+    opacity: 0;
     transform: translateX(100%) translateY(var(--translate));
   }
 }
@@ -791,23 +782,11 @@
     to { opacity: 0; }
   }
 
-  @keyframes toast-slide-in-from-top {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @keyframes toast-slide-in-from-bottom {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
   @keyframes toast-closed {
-    from { opacity: 1; }
     to { opacity: 0; }
   }
 
   @keyframes toast-collapsed-closed {
-    from { opacity: 1; }
     to { opacity: 0; }
   }
 }

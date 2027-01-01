@@ -1,4 +1,4 @@
-import { defineComponent, h } from 'vue'
+import { defineComponent, h, nextTick } from 'vue'
 import { describe, it, expect, vi } from 'vitest'
 import { axe } from 'vitest-axe'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
@@ -158,6 +158,42 @@ describe('Toast', () => {
     expect([front!.attributes('data-collapsed'), front!.attributes('data-front')]).toEqual(['true', 'true'])
 
     toast.clear()
+  })
+
+  it('keeps three visible positions and freezes closing toasts', async () => {
+    let toast!: ReturnType<typeof useToast>
+
+    const Harness = defineComponent({
+      components: { B24Toaster: Toaster },
+      setup() {
+        toast = useToast()
+        return { duration }
+      },
+      template: `<B24Toaster :portal="false" :expand="false" :duration="duration" />`
+    })
+
+    const wrapper = await mountSuspended(Harness)
+    toast.clear()
+    const measure = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
+      return this.textContent?.includes('Fourth') ? 90 : 50
+    })
+    for (const title of ['First', 'Second', 'Third', 'Fourth']) toast.add({ title })
+    const items = () => wrapper.findAll('li[data-slot="base"]')
+    await vi.waitFor(() => expect(items()).toHaveLength(4), { timeout: 4000 })
+    expect(items().map(item => item.attributes('data-visible'))).toEqual(['false', 'true', 'true', 'true'])
+
+    measure.mockRestore()
+    const stack = [...toast.toasts.value]
+    toast.remove(stack[3]!.id)
+    toast.remove(stack[2]!.id)
+    await nextTick()
+    const [, front, closing] = wrapper.findAllComponents(Toast)
+    expect(front!.vm.$attrs['data-front']).toBe(true)
+    expect((front!.vm.$attrs.style as Record<string, unknown>)['--front-height']).toBe('50px')
+    expect((closing!.vm.$attrs.style as Record<string, unknown>)['--front-height']).toBe('90px')
+    expect((closing!.vm.$attrs.style as Record<string, unknown>)['--before']).toBe(1)
+    toast.clear()
+    wrapper.unmount()
   })
 
   it('labels the toasts with the label prop', async () => {
