@@ -237,6 +237,7 @@ const pages = [
   '/docs/components/color-mode-button/',
   '/docs/components/color-mode-image/',
   '/docs/components/color-mode-select/',
+  '/docs/components/color-mode-tabs/',
   '/docs/components/color-mode-switch/',
   // endregion ////
   // region i18n ////
