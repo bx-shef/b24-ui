@@ -9,7 +9,7 @@
 
 ## Подключение в существующем Playwright-тесте
 
-Импортируйте feedback из scripts/feedback.mjs установленного навыка. Модуль не запускает модель и не пишет исходники. Сценарий задаёт агент по цели пользователя. Метод open должен вернуть новую страницу для каждого размера после готовности нужного состояния. Адаптер закрывает её после проверки. Ограничьте сеть до навигации. Не открывайте рабочие порталы, не используйте серверные операции. Для обычной диагностики URL без сценария используйте scan.mjs.
+Импортируйте feedback из scripts/feedback.mjs установленного навыка. Модуль не запускает модель и не пишет исходники. Сценарий задаёт агент по цели пользователя. Передайте address доверенного локального стенда. Предпочитайте локальную сборку preview без HMR, запрос WebSocket приведёт к incomplete. Адаптер сам откроет и закроет отдельный контекст, заблокирует редиректы, внешние запросы и WebSocket. ready дожидается состояния до измерения. Если нужен свой open, используйте его только на доверенных тестовых страницах с собственной изоляцией до навигации, контролем ошибок и очисткой при сбое. Не открывайте рабочие порталы, не используйте серверные операции. Проверяются две ширины без эмуляции аппаратного устройства. Для обычной диагностики URL без сценария используйте scan.mjs.
 
 ```js
 // В доверенном тесте, где browser уже запущен. Для первого вызова history = [].
@@ -17,19 +17,8 @@
 const report = await feedback({
   browser, history, allowed, unchanged,
   references: { phone: await readFile('target.png') },
-  async open(viewport) {
-    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' })
-    const origin = 'http://127.0.0.1:4173'
-    await page.routeWebSocket('**/*', ws => ws.close())
-    await page.route('**/*', route => {
-      const request = route.request()
-      return new URL(request.url()).origin === origin && request.method() === 'GET'
-        ? route.continue() : route.abort()
-    })
-    await page.goto(origin)
-    await page.getByRole('textbox', { name: 'Название' }).waitFor()
-    return page
-  },
+  address: 'http://127.0.0.1:4173/',
+  ready: page => page.getByRole('textbox', { name: 'Название' }).waitFor(),
   async exercise(page) {
     const input = page.getByRole('textbox', { name: 'Название' })
     const value = await input.inputValue()

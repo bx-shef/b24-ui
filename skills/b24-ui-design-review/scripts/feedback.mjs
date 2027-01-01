@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { scanPage } from './scan.mjs'
+import { guardContext, scanPage } from './scan.mjs'
 
 const sizes = { desktop: [1280, 832], phone: [390, 844] }
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -72,10 +72,24 @@ function decision(history, current, allowed, unchanged) {
   if (current.incomplete) return stop('incomplete')
   if (!allowed) return stop('audit')
   if (!unchanged) return stop('source-changed')
+  for (const [i, prior] of history.entries()) {
+    if (prior?.next !== 'edit' || prior.attempt !== i + 1 || prior.contract !== current.contract
+      || !Array.isArray(prior.failures) || !prior.failures.length || prior.target !== prior.failures[0]
+      || !prior.failures.every(id => typeof id === 'string')) throw new Error('Invalid history')
+    for (const size of Object.keys(sizes)) {
+      const previous = prior.views?.[size]
+      if (!previous || Boolean(previous.visual) !== Boolean(current.views[size].visual)
+        || (previous.visual && !Number.isFinite(previous.visual.f1))) throw new Error('Invalid measurements')
+    }
+  }
   const last = history.at(-1)
   if (last) {
-    if (last.next !== 'edit' || last.attempt !== history.length || last.contract !== current.contract) return stop('incomplete')
-    if (current.failures.some(id => !last.failures.includes(id))) return stop('regression')
+    const remaining = [...last.failures]
+    for (const id of current.failures) {
+      const index = remaining.indexOf(id)
+      if (index < 0) return stop('regression')
+      remaining.splice(index, 1)
+    }
     for (const key of Object.keys(sizes)) {
       const score = current.views[key].visual?.f1
       const old = last.views[key].visual?.f1
@@ -93,9 +107,32 @@ function decision(history, current, allowed, unchanged) {
   return { next: 'edit', attempt: history.length + 1, target: current.failures[0] }
 }
 
-// open must return a fresh, caller-owned trusted local page. exercise returns
-// stable public action IDs with boolean outcomes, never strings from the app.
-export async function feedback({ browser, open, exercise, references = {}, threshold = 90, history = [], allowed = false, unchanged = false }) {
+async function localPage(browser, viewport, address, ready, errors) {
+  const url = new URL(address)
+  if (url.protocol !== 'http:' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+    || url.username || url.password) throw new Error('Local only')
+  const context = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block' })
+  try {
+    await guardContext(context, url, errors, true)
+    const page = await context.newPage()
+    context.on('page', () => errors.add('popup'))
+    page.on('pageerror', () => errors.add('runtime'))
+    page.on('requestfailed', () => errors.add('request'))
+    page.on('console', msg => msg.type() === 'error' && errors.add('console'))
+    page.setDefaultTimeout(10000)
+    const response = await page.goto(url.href)
+    if (!response?.ok()) throw new Error('Navigation')
+    await ready?.(page)
+    if (errors.size || page.url() !== url.href) throw new Error('Page not ready')
+    return page
+  } catch (error) {
+    await context.close()
+    throw error
+  }
+}
+
+// Custom open is for trusted test fixtures with their own isolation and cleanup.
+export async function feedback({ browser, address, ready, open, exercise, references = {}, threshold = 90, history = [], allowed = false, unchanged = false }) {
   const directory = await mkdtemp(join(tmpdir(), 'b24-feedback-'))
   const report = { directory, views: {}, failures: [] }
   const contract = [threshold]
@@ -105,7 +142,10 @@ export async function feedback({ browser, open, exercise, references = {}, thres
       || Object.keys(references).some(key => !Object.hasOwn(sizes, key))) throw new Error('Invalid input')
     for (const [size, [width, height]] of Object.entries(sizes)) {
       phase = size + ':open'
-      const page = await open({ width, height }, size)
+      const errors = new Set()
+      const page = open
+        ? await open({ width, height }, size)
+        : await localPage(browser, { width, height }, address, ready, errors)
       try {
         const url = new URL(page.url())
         if (url.protocol !== 'http:' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname) || url.username || url.password) throw new Error('Local only')
@@ -124,11 +164,13 @@ export async function feedback({ browser, open, exercise, references = {}, thres
         phase = size + ':actions'
         const checks = Object.entries(await exercise(page, size))
         if (!checks.length || checks.some(([id, value]) => !/^[a-z][a-z0-9_-]{0,63}$/.test(id) || typeof value !== 'boolean')) throw new Error('Invalid checks')
+        if (errors.size || page.url() !== url.href) throw new Error('Navigation or runtime error')
         view.actions = Object.fromEntries(checks)
         for (const [id, ok] of checks) if (!ok) report.failures.push(size + ':action:' + id)
         contract.push(size, reference === undefined ? null : digest(reference), checks.map(([id]) => id).sort())
       } finally {
-        await page.close()
+        if (open) await page.close()
+        else await page.context().close()
       }
     }
     for (const [key, view] of Object.entries(report.views)) {

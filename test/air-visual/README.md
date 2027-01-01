@@ -106,6 +106,7 @@ node test/air-visual/scan-check.mjs
 
 ```sh
 node test/air-visual/cycle-check.mjs
+node test/air-visual/feedback-check.mjs
 node test/air-visual/repair-check.mjs
 ```
 

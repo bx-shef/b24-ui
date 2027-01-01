@@ -294,6 +294,33 @@ export function compareEdges(reference, actual) {
   return edges(actual).map((value, index) => value - edges(reference)[index])
 }
 
+export async function guardContext(context, url, errors, strictSockets = false) {
+  await context.routeWebSocket('**/*', (ws) => {
+    if (strictSockets) errors.add('blocked socket')
+    ws.close()
+  })
+  await context.route('**/*', async (route) => {
+    const req = route.request()
+    if (new URL(req.url()).origin !== url.origin || !['GET', 'HEAD'].includes(req.method())) {
+      errors.add('blocked request')
+      return route.abort()
+    }
+    try {
+      const response = await route.fetch({ maxRedirects: 0, timeout: 10000 })
+      const status = response.status()
+      if (status >= 300 && status < 400) {
+        errors.add('redirect')
+        return await route.abort()
+      }
+      if (status >= 400) errors.add('HTTP ' + status)
+      await route.fulfill({ response })
+    } catch {
+      errors.add('request failed')
+      await route.abort().catch(() => {})
+    }
+  })
+}
+
 async function visit(browser, url, viewport, mobile, dir) {
   const context = await browser.newContext({
     viewport, deviceScaleFactor: 1, hasTouch: mobile, isMobile: mobile,
@@ -301,27 +328,7 @@ async function visit(browser, url, viewport, mobile, dir) {
   })
   const errors = new Set()
   try {
-    await context.routeWebSocket('**/*', ws => ws.close())
-    await context.route('**/*', async (route) => {
-      const req = route.request()
-      if (new URL(req.url()).origin !== url.origin || !['GET', 'HEAD'].includes(req.method())) {
-        errors.add('blocked request')
-        return route.abort()
-      }
-      try {
-        const response = await route.fetch({ maxRedirects: 0, timeout: 10000 })
-        const status = response.status()
-        if (status >= 300 && status < 400) {
-          errors.add('redirect')
-          return await route.abort()
-        }
-        if (status >= 400) errors.add('HTTP ' + status)
-        await route.fulfill({ response })
-      } catch {
-        errors.add('request failed')
-        await route.abort().catch(() => {})
-      }
-    })
+    await guardContext(context, url, errors)
     const page = await context.newPage()
     page.on('pageerror', () => errors.add('pageerror'))
     page.on('console', msg => msg.type() === 'error' && errors.add('console.error'))
