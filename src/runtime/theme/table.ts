@@ -45,7 +45,7 @@ export default defineTheme({
     td: [
       'p-4',
       'data-[selected=true]:bg-(--ui-color-design-selection-bg)',
-      'focus-visible:outline-2 focus-visible:outline-(--ui-color-accent-main-primary) -outline-offset-2',
+      'focus-visible:outline-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke) -outline-offset-2',
       'text-(length:--ui-font-size-md)/(--ui-font-line-height-md)',
       'text-label',
       'whitespace-nowrap',
