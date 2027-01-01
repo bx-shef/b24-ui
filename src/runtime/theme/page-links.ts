@@ -20,7 +20,7 @@ export default defineTheme({
       'text-(length:--ui-font-size-sm)',
       'cursor-pointer',
       'focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
-      'focus-visible:outline-1',
+      'focus-visible:outline-[length:var(--b24ui-focus-width,1px)]',
       'focus-visible:rounded-[4px]',
       'text-start',
       'text-(--ui-color-design-selection-content)',

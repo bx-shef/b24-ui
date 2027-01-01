@@ -74,7 +74,7 @@ export default defineTheme({
       4: { grid: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' }
     },
     disabled: {
-      true: { root: 'opacity-30 pointer-events-none' }
+      true: { root: 'opacity-[var(--b24ui-disabled-opacity,30%)] pointer-events-none' }
     }
   },
   defaultVariants: {

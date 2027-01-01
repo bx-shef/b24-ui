@@ -15,7 +15,7 @@ export default () => {
         'disabled:cursor-not-allowed',
         'disabled:pointer-events-auto',
         'disabled:select-none',
-        'disabled:opacity-30',
+        'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'disabled:resize-none',
         'appearance-none transition-colors duration-300 ease-linear',
         'text-(--ui-color-base-1)',
@@ -31,7 +31,7 @@ export default () => {
         'group',
         'absolute inset-y-0 end-0 flex items-center',
         'disabled:cursor-not-allowed',
-        'disabled:opacity-30',
+        'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'focus:outline-none'
       ].join(' '),
       trailingClear: 'p-0',
@@ -89,7 +89,7 @@ export default () => {
         'flex flex-row rtl:flex-row-reverse items-center',
         'select-none outline-none whitespace-nowrap',
         'cursor-pointer',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-30',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'data-disabled:select-none',
         'text-start',
         'text-(length:--ui-font-size-md)',
@@ -133,7 +133,7 @@ export default () => {
         // separate rows, and truncating sooner to avoid that is the worse
         // trade. See .sync/PORTING.md §2, tag width caps.
         'min-w-0 max-w-[70%]',
-        'data-disabled:cursor-not-allowed data-disabled:opacity-30',
+        'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'data-disabled:select-none',
         'text-(--ui-color-design-tinted-content)',
         'bg-(--ui-color-design-tinted-bg-alt)'
@@ -213,7 +213,7 @@ export default () => {
             'disabled:cursor-not-allowed',
             'disabled:pointer-events-auto',
             'disabled:select-none',
-            'disabled:opacity-30',
+            'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
             'focus:ring-0 focus-visible:ring-0'
           ].join(' ')
         },
@@ -225,7 +225,7 @@ export default () => {
             'disabled:cursor-not-allowed',
             'disabled:pointer-events-auto',
             'disabled:select-none',
-            'disabled:opacity-30'
+            'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]'
           ].join(' ')
         }
       },

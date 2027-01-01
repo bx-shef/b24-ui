@@ -29,7 +29,7 @@ const STATES = [
   'hover:not-data-[disabled]:not-data-[selected]:bg-(--b24ui-background)',
   'focus-visible:ring-(--b24ui-background-hover)',
   'data-unavailable:line-through',
-  'data-disabled:opacity-30'
+  'data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]'
 ]
 
 describe('Calendar month and year cells', () => {

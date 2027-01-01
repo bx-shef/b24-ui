@@ -20,7 +20,7 @@ export default defineTheme({
       'disabled:cursor-default',
       'disabled:hover:text-muted',
       'hover:text-label',
-      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
+      'focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       'transition-colors'
     ].join(' '),
     leading: 'relative shrink-0 size-5',

@@ -20,7 +20,7 @@ export default defineTheme({
       'cursor-pointer',
       'rounded-(--ui-border-radius-pill)',
       'ring ring-inset ring-(--ui-color-base-5)',
-      'outline-(--ui-color-background-transparent) focus-visible:outline-2 focus-visible:outline-offset-2',
+      'outline-(--ui-color-background-transparent) focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2',
       'focus-visible:outline-(--b24ui-background)'
     ].join(' '),
     indicator: [
@@ -107,7 +107,7 @@ export default defineTheme({
       },
       hidden: {
         base: 'sr-only',
-        item: 'outline-(--ui-color-background-transparent) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-(--b24ui-background)',
+        item: 'outline-(--ui-color-background-transparent) has-focus-visible:outline-[length:var(--b24ui-focus-width,2px)] has-focus-visible:outline-offset-2 has-focus-visible:outline-(--b24ui-background)',
         wrapper: 'flex flex-col items-center gap-1 text-center'
       }
     },
@@ -151,7 +151,7 @@ export default defineTheme({
     },
     disabled: {
       true: {
-        item: 'opacity-30',
+        item: 'opacity-[var(--b24ui-disabled-opacity,30%)]',
         base: 'cursor-not-allowed',
         label: 'cursor-not-allowed',
         description: 'cursor-not-allowed'

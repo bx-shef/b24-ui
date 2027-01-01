@@ -12,7 +12,7 @@ export default () => ({
       'disabled:cursor-not-allowed',
       'disabled:pointer-events-auto',
       'disabled:select-none',
-      'disabled:opacity-30',
+      'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
       'disabled:resize-none',
       'text-center',
       'appearance-none transition-colors duration-300 ease-linear',
@@ -23,7 +23,7 @@ export default () => ({
       'focus:text-(--ui-color-base-1)',
       'active:text-(--ui-color-base-1)',
       'font-[family-name:var(--ui-font-family-primary)] font-(--ui-font-weight-regular)',
-      'focus-visible:ring-1',
+      'focus-visible:ring-[length:var(--b24ui-focus-width,1px)]',
       'focus-visible:ring-inset',
       'focus-visible:ring-(--b24ui-border-color)'
     ].join(' '),
@@ -94,7 +94,7 @@ export default () => ({
         base: [
           'ring ring-inset',
           'ring-(--ui-color-design-outline-stroke)',
-          'focus-visible:ring-1',
+          'focus-visible:ring-[length:var(--b24ui-focus-width,1px)]',
           'focus-visible:ring-inset',
           'focus-visible:ring-(--b24ui-border-color)',
           'hover:not-disabled:not-data-disabled:ring-1 hover:not-disabled:not-data-disabled:ring-inset hover:not-disabled:not-data-disabled:ring-(--b24ui-border-color)',
@@ -110,7 +110,7 @@ export default () => ({
         base: [
           'ring ring-inset',
           'ring-(--b24ui-border-color)',
-          'focus-visible:ring-1',
+          'focus-visible:ring-[length:var(--b24ui-focus-width,1px)]',
           'focus-visible:ring-inset',
           'focus-visible:ring-(--b24ui-border-color)',
           'hover:ring-1 hover:ring-inset hover:ring-(--b24ui-border-color)',

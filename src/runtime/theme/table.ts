@@ -19,9 +19,9 @@ export default defineTheme({
     tbody: [
       'isolate',
       '[&>tr]:data-[selectable=true]:hover:bg-[var(--b24ui-table-row-hover,var(--ui-color-bg-content-secondary))]',
-      '[&>tr]:data-[selectable=true]:focus-visible:outline-3 [&>tr]:data-[selectable=true]:-outline-offset-3',
+      '[&>tr]:data-[selectable=true]:focus-visible:outline-[length:var(--b24ui-focus-width,3px)] [&>tr]:data-[selectable=true]:-outline-offset-[var(--b24ui-focus-width,3px)]',
       '[&>tr]:data-[selectable=true]:focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
-      '[&>tr]:data-[selected=true]:focus-visible:outline-3 [&>tr]:data-[selected=true]:-outline-offset-3',
+      '[&>tr]:data-[selected=true]:focus-visible:outline-[length:var(--b24ui-focus-width,3px)] [&>tr]:data-[selected=true]:-outline-offset-[var(--b24ui-focus-width,3px)]',
       '[&>tr]:data-[selected=true]:focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       '[&>tr]:last:[&>td]:border-b-0',
       'divide-y divide-(--ui-color-divider-default)'

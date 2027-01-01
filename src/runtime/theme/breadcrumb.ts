@@ -44,7 +44,7 @@ export default defineTheme({
     },
     disabled: {
       true: {
-        link: 'cursor-not-allowed opacity-30'
+        link: 'cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,30%)]'
       }
     },
     to: {

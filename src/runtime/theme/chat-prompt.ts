@@ -22,7 +22,7 @@ export default defineTheme({
       'text-(length:--ui-font-size-xs) font-(--ui-font-weight-medium)',
       'text-description hover:text-(--ui-color-design-plain-content)',
       'rounded-(--ui-border-radius-sm)',
-      'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)'
+      'focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:-outline-offset-[var(--b24ui-focus-width,2px)] focus-visible:outline-(--ui-color-design-outline-focused-stroke)'
     ].join(' '),
     queueTriggerIcon: 'shrink-0 size-4 data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none',
     queueCount: 'tabular-nums text-(--ui-color-design-plain-na-content-secondary)',

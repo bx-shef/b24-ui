@@ -8,14 +8,14 @@ export const fieldGroupVariant = {
   fieldGroup: {
     horizontal: { base: [
       'focus-visible:outline-none',
-      'ring ring-inset ring-0 focus-visible:ring-2',
+      'ring ring-inset ring-0 focus-visible:ring-[length:var(--b24ui-focus-width,2px)]',
       'group-[.is-field-group]/items:not-only:first:rounded-e-none group-[.is-field-group]/items:not-only:last:rounded-s-none group-[.is-field-group]/items:not-last:not-first:rounded-none',
       'group-[.is-field-group]/items:not-only:first:border-e-0 group-[.is-field-group]/items:not-only:not-first:border-s-0',
       'focus-visible:z-[1]'
     ].join(' ') },
     vertical: { base: [
       'focus-visible:outline-none',
-      'ring ring-inset ring-0 focus-visible:ring-2',
+      'ring ring-inset ring-0 focus-visible:ring-[length:var(--b24ui-focus-width,2px)]',
       'not-only:first:rounded-b-none not-only:last:rounded-t-none not-last:not-first:rounded-none',
       'focus-visible:z-[1]'
     ].join(' ') }
@@ -35,7 +35,7 @@ export const fieldGroupVariantWithRoot = {
       root: 'group leading-none has-focus-visible:z-[1]',
       base: [
         'focus-visible:outline-none',
-        'ring ring-inset ring-1 focus-visible:ring-2',
+        'ring ring-inset ring-1 focus-visible:ring-[length:var(--b24ui-focus-width,2px)]',
         'group-not-only:group-first:rounded-e-3xl group-not-only:group-last:rounded-s-none group-not-last:group-not-first:rounded-none',
         'group-not-only:group-first:rounded-e-none group-not-only:group-last:rounded-s-none group-not-last:group-not-first:rounded-none',
         'group-not-only:group-first:border-e-0 group-not-only:group-not-first:border-s-0'
@@ -45,7 +45,7 @@ export const fieldGroupVariantWithRoot = {
       root: 'group has-focus-visible:z-[1]',
       base: [
         'focus-visible:outline-none',
-        'ring ring-inset ring-1 focus-visible:ring-2',
+        'ring ring-inset ring-1 focus-visible:ring-[length:var(--b24ui-focus-width,2px)]',
         'group-not-only:group-first:rounded-b-none group-not-only:group-last:rounded-t-none group-not-last:group-not-first:rounded-none'
       ].join(' ')
     }

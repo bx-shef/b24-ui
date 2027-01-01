@@ -24,7 +24,7 @@ export default defineTheme({
       'text-(length:--ui-font-size-md)',
       'before:absolute before:inset-y-px before:inset-x-0 before:z-[-1] before:rounded-(--ui-border-radius-sm)',
       'focus:outline-none focus-visible:outline-none',
-      'before:outline-(--ui-color-design-outline-focused-stroke) focus-visible:before:outline-3'
+      'before:outline-(--ui-color-design-outline-focused-stroke) focus-visible:before:outline-[length:var(--b24ui-focus-width,3px)]'
     ].join(' '),
     linkLeadingIcon: 'size-4 shrink-0',
     linkLabel: 'truncate',

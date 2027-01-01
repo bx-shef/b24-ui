@@ -22,7 +22,7 @@ export default defineTheme({
     root: '',
     list: '',
     item: 'relative',
-    link: 'group text-(length:--ui-font-size-md) flex items-center gap-1.5 py-1 rounded-sm outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-2',
+    link: 'group text-(length:--ui-font-size-md) flex items-center gap-1.5 py-1 rounded-sm outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-[length:var(--b24ui-focus-width,2px)]',
     linkLeading: 'rounded-md p-1 inline-flex ring-inset ring',
     linkLeadingIcon: 'size-4 shrink-0',
     linkLabel: 'truncate',

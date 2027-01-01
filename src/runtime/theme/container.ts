@@ -6,5 +6,5 @@ import { defineTheme } from '../utils/theme'
  */
 
 export default defineTheme({
-  slots: { root: 'w-full max-w-(--b24ui-container-width) mx-auto px-4 sm:px-6 lg:px-8' }
+  slots: { root: 'w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))]' }
 })

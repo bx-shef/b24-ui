@@ -52,7 +52,7 @@ export default defineTheme({
     },
     to: {
       true: {
-        title: 'outline-(--ui-color-design-outline-focused-stroke) has-focus-visible:outline-2 rounded-xs transition',
+        title: 'outline-(--ui-color-design-outline-focused-stroke) has-focus-visible:outline-[length:var(--b24ui-focus-width,2px)] rounded-xs transition',
         image: 'transform transition-transform ease-out motion-reduce:transition-none group-hover/changelog-version-image:scale-105 group-has-focus-visible/changelog-version-image:scale-105'
       }
     },

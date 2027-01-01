@@ -332,24 +332,24 @@ export default defineTheme({
     // `md` 24/22/16, `lg` 32/28/20 (px, then the `sm:` breakpoint).
     size: {
       xs: {
-        header: 'p-sm sm:px-xs2 sm:py-xs',
-        body: 'p-sm sm:px-xs2 sm:py-xs',
-        footer: 'p-sm sm:px-xs2 sm:py-xs'
+        header: 'p-[var(--b24ui-gutter,var(--spacing-sm))] sm:px-[var(--b24ui-gutter,var(--spacing-xs2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs))]',
+        body: 'p-[var(--b24ui-gutter,var(--spacing-sm))] sm:px-[var(--b24ui-gutter,var(--spacing-xs2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs))]',
+        footer: 'p-[var(--b24ui-gutter,var(--spacing-sm))] sm:px-[var(--b24ui-gutter,var(--spacing-xs2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs))]'
       },
       sm: {
-        header: 'p-md sm:px-sm2 sm:py-xs2',
-        body: 'p-md sm:px-sm2 sm:py-xs2',
-        footer: 'p-md sm:px-sm2 sm:py-xs2'
+        header: 'p-[var(--b24ui-gutter,var(--spacing-md))] sm:px-[var(--b24ui-gutter,var(--spacing-sm2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs2))]',
+        body: 'p-[var(--b24ui-gutter,var(--spacing-md))] sm:px-[var(--b24ui-gutter,var(--spacing-sm2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs2))]',
+        footer: 'p-[var(--b24ui-gutter,var(--spacing-md))] sm:px-[var(--b24ui-gutter,var(--spacing-sm2))] sm:py-[var(--b24ui-gutter,var(--spacing-xs2))]'
       },
       md: {
-        header: 'p-xl sm:px-lg2 sm:py-md',
-        body: 'p-xl sm:px-lg2 sm:py-md',
-        footer: 'p-xl sm:px-lg2 sm:py-md'
+        header: 'p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]',
+        body: 'p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]',
+        footer: 'p-[var(--b24ui-gutter,var(--spacing-xl))] sm:px-[var(--b24ui-gutter,var(--spacing-lg2))] sm:py-[var(--b24ui-gutter,var(--spacing-md))]'
       },
       lg: {
-        header: 'p-3xl sm:px-2xl sm:py-lg',
-        body: 'p-3xl sm:px-2xl sm:py-lg',
-        footer: 'p-3xl sm:px-2xl sm:py-lg'
+        header: 'p-[var(--b24ui-gutter,var(--spacing-3xl))] sm:px-[var(--b24ui-gutter,var(--spacing-2xl))] sm:py-[var(--b24ui-gutter,var(--spacing-lg))]',
+        body: 'p-[var(--b24ui-gutter,var(--spacing-3xl))] sm:px-[var(--b24ui-gutter,var(--spacing-2xl))] sm:py-[var(--b24ui-gutter,var(--spacing-lg))]',
+        footer: 'p-[var(--b24ui-gutter,var(--spacing-3xl))] sm:px-[var(--b24ui-gutter,var(--spacing-2xl))] sm:py-[var(--b24ui-gutter,var(--spacing-lg))]'
       }
     }
   },

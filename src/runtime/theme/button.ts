@@ -24,8 +24,8 @@ export default defineTheme({
       'font-[family-name:var(--ui-font-family-primary)]',
       'select-none cursor-pointer inline-flex items-center',
       'relative',
-      'outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2',
-      'disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-30 aria-disabled:opacity-30',
+      'outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2',
+      'disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-[var(--b24ui-disabled-opacity,30%)] aria-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
       'transition duration-0 ease-linear', // transition-colors
       'border-(length:--ui-btn-border-width)',
       'text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color)',

@@ -18,7 +18,7 @@ export default defineTheme({
       'text-(--b24ui-color)',
       'flex flex-col gap-2 items-stretch justify-center',
       'rounded-(--ui-border-radius-md)',
-      'focus-visible:outline-2',
+      'focus-visible:outline-[length:var(--b24ui-focus-width,2px)]',
       'transition-[background]'
     ].join(' '),
     wrapper: 'flex flex-col items-center justify-center text-center',
@@ -135,7 +135,7 @@ export default defineTheme({
       true: { base: '' }
     },
     disabled: {
-      true: { base: 'cursor-not-allowed opacity-75' }
+      true: { base: 'cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,75%)]' }
     }
   },
   compoundVariants: [

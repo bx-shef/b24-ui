@@ -9,7 +9,7 @@ export default defineTheme({
     base: [
       'group',
       'relative block',
-      'my-5 p-4 sm:p-6',
+      'my-5 p-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:p-[var(--b24ui-gutter,calc(var(--spacing)*6))]',
       'text-(--b24ui-color)',
       'border border-(--ui-color-design-tinted-na-stroke)',
       'bg-(--b24ui-background)',

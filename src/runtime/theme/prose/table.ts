@@ -11,7 +11,7 @@ export default defineTheme({
     root: [
       'my-4 first:mt-0 last:mb-0',
       'overflow-x-auto',
-      'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)'
+      'focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:-outline-offset-[var(--b24ui-focus-width,2px)] focus-visible:outline-(--ui-color-design-outline-focused-stroke)'
     ].join(' '),
     base: ''
   }

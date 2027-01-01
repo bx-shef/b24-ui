@@ -39,7 +39,7 @@ export default defineTheme({
       'font-(--ui-font-weight-medium)',
       'cursor-pointer',
       'disabled:cursor-not-allowed',
-      'disabled:opacity-30',
+      'disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
       'transition-colors',
       'rounded-(--ui-border-radius-md)' // @memo for ring
     ].join(' '),
@@ -135,7 +135,7 @@ export default defineTheme({
       class: {
         indicator: 'bg-(--ui-color-design-selection-content)',
         trigger: [
-          'focus-visible:ring-1 focus-visible:ring-inset',
+          'focus-visible:ring-[length:var(--b24ui-focus-width,1px)] focus-visible:ring-inset',
           'data-[state=active]:text-(--b24ui-color)',
           'focus-visible:ring-(--ui-color-design-selection-content)',
           'not-supports-[((anchor-scope:--b24-tab)_and_(width:anchor-size(width)))]:in-[[data-slot=list]:not(:has([data-slot=indicator]))]:data-[state=active]:after:bg-(--ui-color-design-selection-content)'

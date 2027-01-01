@@ -38,7 +38,7 @@ export default defineTheme({
       'text-(length:--ui-font-size-md)',
       'before:absolute before:inset-y-px before:inset-x-0 before:z-[-1] before:rounded-(--ui-border-radius-sm)',
       'focus:outline-none focus-visible:outline-none',
-      'focus-visible:before:outline-3 focus-visible:before:outline-(--ui-color-design-outline-focused-stroke)'
+      'focus-visible:before:outline-[length:var(--b24ui-focus-width,3px)] focus-visible:before:outline-(--ui-color-design-outline-focused-stroke)'
     ].join(' '),
     linkLeadingIcon: 'shrink-0 size-5',
     linkTrailing: 'ms-auto inline-flex gap-1.5 items-center',

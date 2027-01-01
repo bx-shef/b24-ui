@@ -42,11 +42,11 @@ export default defineTheme({
     },
     disabled: {
       true: {
-        label: 'cursor-not-allowed opacity-75',
-        description: 'opacity-75',
-        hint: 'opacity-75',
-        help: 'opacity-75',
-        error: 'opacity-75'
+        label: 'cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,75%)]',
+        description: 'opacity-[var(--b24ui-disabled-opacity,75%)]',
+        hint: 'opacity-[var(--b24ui-disabled-opacity,75%)]',
+        help: 'opacity-[var(--b24ui-disabled-opacity,75%)]',
+        error: 'opacity-[var(--b24ui-disabled-opacity,75%)]'
       }
     },
     orientation: {

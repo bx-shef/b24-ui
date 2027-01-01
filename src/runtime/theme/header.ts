@@ -15,8 +15,8 @@ export default defineTheme({
     toggle: 'lg:hidden pointer-coarse:min-h-11 pointer-coarse:min-w-11',
     content: 'lg:hidden',
     overlay: 'lg:hidden',
-    header: 'px-4 sm:px-6 h-(--b24ui-header-height) shrink-0 flex items-center justify-between gap-3',
-    body: 'p-4 sm:p-6 overflow-y-auto'
+    header: 'px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] h-(--b24ui-header-height) shrink-0 flex items-center justify-between gap-3',
+    body: 'p-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:p-[var(--b24ui-gutter,calc(var(--spacing)*6))] overflow-y-auto'
   },
   variants: {
     toggleSide: {

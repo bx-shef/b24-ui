@@ -27,7 +27,7 @@ export default defineTheme({
     dot: [
       'relative cursor-pointer size-3 bg-(--ui-color-divider-vibrant-default) rounded-full',
       'after:absolute after:-inset-1.5 after:-z-1',
-      'outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-3',
+      'outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-[length:var(--b24ui-focus-width,3px)]',
       'motion-safe:transition'
     ].join(' ')
   },

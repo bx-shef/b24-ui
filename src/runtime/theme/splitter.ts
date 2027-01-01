@@ -12,7 +12,7 @@ export default defineTheme({
     panel: 'flex',
     handle: [
       'group relative shrink-0',
-      'outline-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
+      'outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 focus-visible:outline-(--ui-color-design-outline-focused-stroke)',
       'data-[panel-resize-handle-enabled=false]:cursor-default'
     ].join(' ')
   },
