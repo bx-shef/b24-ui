@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
+import { flushPromises } from '@vue/test-utils'
 import { defineComponent, h } from 'vue'
 import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { createImage } from '@nuxt/image/runtime'
@@ -46,6 +47,50 @@ describe('ProseImg', () => {
   afterEach(() => {
     image.component = 'img'
     image.useImage = undefined
+  })
+
+  it.each([false, true])('queues Escape only while mounted (unmount: %s)', async (unmount) => {
+    const previous = Object.getOwnPropertyDescriptor(document, 'startViewTransition')
+    const finishes: (() => void)[] = []
+    const start = vi.fn((update: () => Promise<void>) => ({
+      finished: update().then(() => new Promise<void>((resolve) => { finishes.push(resolve) }))
+    }))
+    const wrapper = await mountSuspended(Img, { props: { src: '/image.png', alt: 'Image' } })
+    try {
+      Object.defineProperty(document, 'startViewTransition', { configurable: true, value: start })
+      await wrapper.get('img').trigger('click')
+      await vi.waitFor(() => expect(finishes).toHaveLength(1))
+      expect(document.querySelector('[data-slot="zoomedImage"]')).toBeTruthy()
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      expect(start).toHaveBeenCalledTimes(1)
+      if (unmount) wrapper.unmount()
+      finishes[0]!()
+      if (unmount) {
+        await flushPromises()
+        expect(start).toHaveBeenCalledTimes(1)
+        return
+      }
+      await vi.waitFor(() => expect(finishes).toHaveLength(2))
+      finishes[1]!()
+      await vi.waitFor(() => expect(wrapper.get('img').attributes('style') || '').not.toContain('b24-prose-img'))
+      expect(document.querySelector('[data-slot="zoomedImage"]')).toBeNull()
+    } finally {
+      if (previous) Object.defineProperty(document, 'startViewTransition', previous)
+      else Reflect.deleteProperty(document, 'startViewTransition')
+      if (wrapper.exists()) wrapper.unmount()
+    }
+  })
+
+  it('zooms and closes on Escape without a view transition', async () => {
+    const wrapper = await mountSuspended(Img, { props: { src: '/image.png', alt: 'Image' } })
+    try {
+      await wrapper.get('img').trigger('click')
+      await vi.waitFor(() => expect(document.querySelector('[data-slot="zoomedImage"]')).toBeTruthy())
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      await vi.waitFor(() => expect(document.querySelector('[data-slot="zoomedImage"]')).toBeNull())
+    } finally {
+      wrapper.unmount()
+    }
   })
 
   it('prepends app.baseURL to the src of a native img', async () => {

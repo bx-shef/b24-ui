@@ -32,10 +32,18 @@ describe('ChangelogVersions', () => {
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: 'absolute' } }],
     ['with b24ui', { props: { ...props, b24ui: { indicator: 'bg-(--ui-color-design-filled-bg)' } } }],
+    ['without beam', { props: { ...props, indicatorMotion: false } }],
     // Slots
     ['with default slot', { props, slots: { default: () => 'Default slot' } }],
     ['with indicator slot', { props, slots: { indicator: () => 'Indicator slot' } }]
   ])
+
+  it('tracks the nearest scroll container when provided', async () => {
+    const wrapper = await mountSuspended(ChangelogVersions, { props: { indicator: { container: document.createElement('div') } } })
+    expect(wrapper.get('[data-slot="indicator"]').attributes('style')).toContain('scroll(nearest block)')
+    await wrapper.setProps({ indicator: true })
+    expect(wrapper.get('[data-slot="indicator"]').attributes('style')).toContain('scroll(root block)')
+  })
 
   it('passes accessibility tests', async () => {
     const wrapper = await mountSuspended(ChangelogVersions, {

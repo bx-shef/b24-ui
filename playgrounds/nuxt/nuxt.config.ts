@@ -70,7 +70,6 @@ export default defineNuxtConfig({
         '@tanstack/charts/vue',
         '@vueuse/shared',
         'colortranslator',
-        'motion-v',
         'zod'
       ]
     }

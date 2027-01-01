@@ -21,9 +21,8 @@ export interface ProseImgProps {
 </script>
 
 <script setup lang="ts">
-import { ref, computed, useAttrs, useId } from 'vue'
+import { ref, computed, nextTick, onBeforeUnmount, useAttrs, useId } from 'vue'
 import { DialogRoot, DialogPortal, DialogTrigger } from 'reka-ui'
-import { AnimatePresence, Motion } from 'motion-v'
 import { useEventListener, createReusableTemplate } from '@vueuse/core'
 import { useRuntimeConfig } from '#imports'
 import ImageComponent, { useImage } from '#build/b24ui-image-component'
@@ -62,16 +61,67 @@ const refinedSrc = computed(() => {
   return provider === 'ipx' || provider === 'ipxStatic' ? props.src : resolveBaseURL(props.src, useRuntimeConfig().app.baseURL)
 })
 
-const layoutId = computed(() => `${refinedSrc.value}::${useId()}`)
+// The name is only set while the zoom transition runs, so the image doesn't take part in page view transitions
+const transitionName = `b24-prose-img-${useId().replace(/[^\w-]/g, '')}`
+const transitioning = ref(false)
+
+const transitionStyle = computed(() => transitioning.value ? { viewTransitionName: transitionName, viewTransitionClass: 'b24-prose-img' } : undefined)
+
+// A request made while the zoom runs is applied once it ends, another transition would clear the name under it
+let pending: boolean | undefined
+let disposed = false
+
+onBeforeUnmount(() => {
+  disposed = true
+  pending = undefined
+})
+
+async function setOpen(value: boolean) {
+  if (disposed) return
+  if (transitioning.value) {
+    pending = value
+    return
+  }
+
+  if (value === open.value) {
+    return
+  }
+
+  if (!document.startViewTransition || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    open.value = value
+    return
+  }
+
+  const reset = () => {
+    if (disposed) return
+    transitioning.value = false
+
+    if (pending !== undefined) {
+      const next = pending
+      pending = undefined
+      setOpen(next)
+    }
+  }
+
+  transitioning.value = true
+  await nextTick()
+
+  if (disposed) return
+  document.startViewTransition(async () => {
+    if (disposed) return
+    open.value = value
+    await nextTick()
+  }).finished.then(reset, reset)
+}
 
 if (props.zoom) {
   useEventListener(window, 'scroll', () => {
-    open.value = false
-  })
+    setOpen(false)
+  }, { passive: true })
 
   useEventListener(window, 'keydown', (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && open.value) {
-      open.value = false
+    if (e.key === 'Escape' && (open.value || transitioning.value)) {
+      setOpen(false)
     }
   })
 }
@@ -86,6 +136,7 @@ if (props.zoom) {
       :width="props.width"
       :height="props.height"
       v-bind="$attrs"
+      :style="open ? undefined : transitionStyle"
       data-slot="base"
       :class="b24ui.base({ class: [props.b24ui?.base, props.class] })"
     />
@@ -97,45 +148,25 @@ if (props.zoom) {
       :src="refinedSrc"
       :alt="props.alt"
       v-bind="$attrs"
+      :style="transitionStyle"
       data-slot="zoomedImage"
       :class="b24ui.zoomedImage({ class: [props.b24ui?.zoomedImage] })"
     />
   </DefineZoomedImageTemplate>
 
-  <DialogRoot
-    v-if="props.zoom"
-    v-slot="{ close }"
-    v-model:open="open"
-    :modal="false"
-  >
+  <DialogRoot v-if="props.zoom" v-slot="{ close }" :open="open" :modal="false" @update:open="setOpen">
     <DialogTrigger as-child>
-      <Motion :layout-id="layoutId" as-child :transition="{ type: 'spring', bounce: 0.15, duration: 0.5, ease: 'easeInOut' }">
-        <ReuseImageTemplate />
-      </Motion>
+      <ReuseImageTemplate />
     </DialogTrigger>
 
     <DialogPortal>
-      <AnimatePresence>
-        <Motion
-          v-if="open"
-          :initial="{ opacity: 0 }"
-          :animate="{ opacity: 1 }"
-          :exit="{ opacity: 0 }"
-          data-slot="overlay"
-          :class="b24ui.overlay({ class: [props.b24ui?.overlay] })"
-        />
+      <template v-if="open">
+        <div data-slot="overlay" :class="b24ui.overlay({ class: [props.b24ui?.overlay] })" />
 
-        <div
-          v-if="open"
-          data-slot="content"
-          :class="b24ui.content({ class: [props.b24ui?.content] })"
-          @click="close"
-        >
-          <Motion as-child :layout-id="layoutId" :transition="{ type: 'spring', bounce: 0.15, duration: 0.5, ease: 'easeInOut' }">
-            <ReuseZoomedImageTemplate />
-          </Motion>
+        <div data-slot="content" :class="b24ui.content({ class: [props.b24ui?.content] })" @click="close">
+          <ReuseZoomedImageTemplate />
         </div>
-      </AnimatePresence>
+      </template>
     </DialogPortal>
   </DialogRoot>
 
