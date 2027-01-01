@@ -841,14 +841,14 @@
     "file": "components/__snapshots__/Drawer-vue.spec.ts.snap",
     "names": [
       "Drawer > renders with description correctly 1",
-      "Drawer > renders with direction bottom correctly 1"
+      "Drawer > renders with side bottom correctly 1"
     ]
   },
   {
     "file": "components/__snapshots__/Drawer.spec.ts.snap",
     "names": [
       "Drawer > renders with description correctly 1",
-      "Drawer > renders with direction bottom correctly 1"
+      "Drawer > renders with side bottom correctly 1"
     ]
   },
   {

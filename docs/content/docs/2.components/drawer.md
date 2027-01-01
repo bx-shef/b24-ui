@@ -19,35 +19,19 @@ links:
   - label: Drawer
     avatar:
       src: /b24ui/avatar/rekaui.svg
-    to: https://github.com/unovue/vaul-vue
+    to: https://reka-ui.com/docs/components/drawer
 ---
 
 ## Использование {#usage}
 
-Поместите в слот по умолчанию Drawer компонент [Button](/docs/components/button/) или любой другой.
+Поместите кнопку открытия в слот по умолчанию. В `title` передайте доступное название шторки, в `description` — краткое описание. Содержимое добавьте через `#body`, действия под ним — через `#footer`, а действия рядом с заголовком — через `#actions`. Слот `#content` заменяет всю внутреннюю разметку.
 
-Затем слот `#content` добавляет содержимое, которое показывается при открытом Drawer.
-
-::component-code
+::component-example
 ---
 prettier: true
-slots:
-  default: |
-
-    <B24Button label="Открыть" />
-
-  content: |
-
-    <Placeholder class="h-48 m-4" />
+name: 'drawer-example'
 ---
-
-:b24-button{label="Открыть"}
-
-#content
-:placeholder{class="h-48 m-4"}
 ::
-
-Слоты `#header`{lang="ts-type"}, `#body`{lang="ts-type"} и `#footer`{lang="ts-type"} настраивают содержимое Drawer.
 
 ### Заголовок {#title}
 
@@ -85,7 +69,7 @@ ignore:
   - title
 props:
   title: 'Drawer с описанием'
-  description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'
+  description: 'Проверьте адрес перед отправкой.'
 slots:
   default: |
     
@@ -102,105 +86,115 @@ slots:
 :placeholder{class="h-48"}
 ::
 
-### Направление {#direction}
+### Кнопка закрытия {#close}
 
-Пропс `direction` задаёт направление Drawer. По умолчанию `bottom`.
+Передайте `close`, чтобы показать кнопку закрытия в шапке. По умолчанию кнопка скрыта. Настройте её пропсами [Button](/docs/components/button/) в объекте `close` или замените через `#close`. `close-icon` меняет иконку. Слот `#actions` расположен рядом с кнопкой.
 
 ::component-code
 ---
 prettier: true
 props:
-  direction: 'right'
+  title: 'Настройки уведомлений'
+  close: true
+  closeIcon: 'i-bx24-actions-cross-50'
 slots:
   default: |
-
     <B24Button label="Открыть" />
-
-  content: |
-
-    <Placeholder class="min-w-96 min-h-96 size-full m-4" />
+  body: |
+    <Placeholder class="h-48" />
 ---
 
-:B24-button{label="Открыть"}
+:b24-button{label="Открыть"}
 
-#content
-:placeholder{class="min-w-96 min-h-96 size-full m-4"}
+#body
+:placeholder{class="h-48"}
+::
+
+### Сторона {#side}
+
+Пропс `side` задаёт край, у которого открывается Drawer и в сторону которого его можно смахнуть. Доступны `bottom`, `top`, `left` и `right`. По умолчанию шторка появляется снизу (`bottom`).
+
+::component-code
+---
+prettier: true
+props:
+  side: 'right'
+  title: 'Детали заказа'
+  close: true
+slots:
+  default: |
+    <B24Button label="Открыть" />
+  body: |
+    <Placeholder class="min-h-64 w-72 max-w-full" />
+---
+
+:b24-button{label="Открыть"}
+
+#body
+:placeholder{class="min-h-64 w-72 max-w-full"}
 ::
 
 ### Отступ от краёв {#inset}
 
-Пропс `inset` отодвигает Drawer от краёв.
+По умолчанию `inset` включён и шторка отступает от краёв. Передайте `:inset="false"`, чтобы убрать отступы.
 
 ::component-code
 ---
 prettier: true
 props:
-  direction: 'right'
-  inset: true
+  title: 'Детали заказа'
+  close: true
+  inset: false
 slots:
   default: |
-
     <B24Button label="Открыть" />
-
-  content: |
-
-    <Placeholder class="min-w-96 min-h-96 size-full m-4" />
+  body: |
+    <Placeholder class="h-48" />
 ---
 
 :b24-button{label="Открыть"}
 
-#content
-:placeholder{class="min-w-96 min-h-96 size-full m-4"}
+#body
+:placeholder{class="h-48"}
 ::
 
 ### Ручка {#handle}
 
-Пропс `handle` определяет, есть ли у Drawer ручка. По умолчанию `true`.
-
-::component-code
----
-prettier: true
-props:
-  handle: false
-slots:
-  default: |
-
-    <B24Button label="Открыть" />
-
-  content: |
-
-    <Placeholder class="h-48 m-4" />
----
-
-:b24-button{label="Открыть"}
-
-#content
-:placeholder{class="h-48 m-4"}
-::
+Передайте `handle`, чтобы показать ручку. По умолчанию она скрыта. Ручка подсказывает, что шторку можно перетаскивать. Жест доступен и без ручки.
 
 ### Только ручка {#handle-only}
 
-Пропс `handle-only` разрешает перетаскивать Drawer только за ручку.
+В Bitrix24 UI пропс `handle-only` ограничивает перетаскивание ручкой и автоматически её показывает. Если вы заменили внутреннюю разметку через `#content`, добавьте `data-reka-swipe-ignore` к своему блоку, чтобы перетаскивание с него не начиналось.
 
 ::component-code
 ---
 prettier: true
 props:
+  title: 'Перетаскивание за ручку'
   handleOnly: true
+  close: true
 slots:
   default: |
-
     <B24Button label="Открыть" />
-
-  content: |
-
-    <Placeholder class="h-48 m-4" />
+  body: |
+    <Placeholder class="h-48" />
 ---
 
 :b24-button{label="Открыть"}
 
-#content
-:placeholder{class="h-48 m-4"}
+#body
+:placeholder{class="h-48"}
+::
+
+### Положения при перетаскивании {#snap-points}
+
+Пропс `snap-points` задаёт положения шторки. Точки остановки работают только для `side="top"` и `side="bottom"`. Боковые шторки открываются полностью и игнорируют эти параметры. Числа от 0 до 1 задают долю доступного размера, числа больше 1 — пиксели, строки вроде `'320px'` или `'20rem'` — размер в единицах CSS. Передайте точки от меньшей к большей. Для управления текущим положением используйте `v-model:snap-point`. `default-snap-point` задаёт начальное положение. Если оно не указано и модель не привязана, шторка открывается полностью.
+
+::component-example
+---
+prettier: true
+name: 'drawer-snap-points-example'
+---
 ::
 
 ### Оверлей {#overlay}
@@ -233,7 +227,7 @@ slots:
 Пропс `modal` определяет, блокирует ли Drawer взаимодействие с контентом вне него. По умолчанию `true`.
 
 ::note
-Если `modal` равен `false`, оверлей отключается автоматически, и контент вне Drawer остаётся доступным.
+Когда `modal` равен `false`, оверлей скрывается и контент вне Drawer остаётся доступным. Для удержания фокуса внутри шторки при доступном для щелчков фоне задайте `modal="trap-focus"` и `:overlay="false"`.
 ::
 
 ::component-code
@@ -259,10 +253,10 @@ slots:
 
 ### Закрытие вне Drawer {#dismissible}
 
-Пропс `dismissible` определяет, закрывается ли Drawer по щелчку вне его или по клавише Esc. По умолчанию `true`.
+Пропс `dismissible` определяет, закрывается ли Drawer по щелчку вне него, по клавише Escape или при смахивании. По умолчанию `true`.
 
 ::note
-Когда пользователь пытается закрыть Drawer, срабатывает событие `close:prevent`.
+При заблокированной попытке закрытия срабатывает `close:prevent`. Кнопка `close` по-прежнему закрывает шторку.
 ::
 
 ::tip
@@ -274,90 +268,6 @@ slots:
 prettier: true
 name: 'drawer-dismissible-example'
 ---
-::
-
-### Масштабирование фона {#scale-background}
-
-Пропс `should-scale-background` масштабирует фон при открытом Drawer и создаёт эффект глубины. Пропс `set-background-color-on-scale` со значением `false` запрещает менять цвет фона.
-
-::component-code
----
-prettier: true
-props:
-  shouldScaleBackground: true
-  setBackgroundColorOnScale: true
-slots:
-  default: |
-
-    <B24Button label="Открыть" />
-
-  content: |
-
-    <Placeholder class="h-48 m-4" />
----
-
-:b24-button{label="Открыть"}
-
-#content
-:placeholder{class="h-screen m-4"}
-::
-
-::warning
-Чтобы это работало, добавьте директиву `data-vaul-drawer-wrapper` родительскому элементу приложения.
-
-```vue [app.vue]
-<template>
-  <B24App>
-    <div class="bg-default" data-vaul-drawer-wrapper>
-      <NuxtLayout>
-        <NuxtPage />
-      </NuxtLayout>
-    </div>
-  </B24App>
-</template>
-```
-
-```ts [nuxt.config.ts]
-export default defineNuxtConfig({
-  app: {
-    rootAttrs: {
-      'data-vaul-drawer-wrapper': '',
-      'class': 'bg-default'
-    }
-  }
-})
-```
-
-::
-
-### Без стилей для body :badge{label="2.15+" class="align-text-top"} {#no-body-styles}
-
-Пропс `no-body-styles` запрещает Drawer применять стили к элементу `<body>`: например, `pointer-events: none`, который блокирует взаимодействие со страницей, пока Drawer открыт.
-
-::note
-При включённом `overlay` прокрутка body всё равно блокируется. Чтобы страница оставалась интерактивной, объедините `no-body-styles` и `overlay: false`.
-::
-
-::component-code
----
-prettier: true
-props:
-  noBodyStyles: true
-  overlay: false
-slots:
-  default: |
-
-    <B24Button label="Открыть" />
-
-  content: |
-
-    <Placeholder class="h-48 m-4" />
----
-
-:b24-button{label="Открыть"}
-
-#content
-:placeholder{class="h-48 m-4"}
 ::
 
 ## Примеры {#examples}
@@ -394,7 +304,7 @@ name: 'drawer-responsive-example'
 
 ### Вложенные Drawer {#nested-drawers}
 
-Drawer можно вкладывать друг в друга пропсом `nested`.
+Вложенные Drawer образуют стек автоматически. При закрытии верхней шторки пользователь возвращается к предыдущей.
 
 ::component-example
 ---
@@ -444,11 +354,9 @@ name: 'drawer-command-palette-example'
 
 :component-emits
 
-## Доступность :badge{label="2.14+" class="align-text-top"} {#accessibility}
+## Доступность {#accessibility}
 
-При открытии фокус на один такт уходит с триггера, и только потом его перехватывает ловушка фокуса диалога. Так обходится [ошибка тайминга в reka-ui](https://github.com/unovue/reka-ui/issues/1280), из-за которой браузер отказывается применять `aria-hidden` и пишет в консоль *«Blocked aria-hidden on an element because its descendant retained focus»*.
-
-Фокус возвращается туда, где он был до открытия, в том числе когда компонент открывают программно, а не через слот триггера. Скринридеры, которые сразу озвучивают смену фокуса (прежде всего VoiceOver), могут ненадолго озвучить заголовок страницы раньше заголовка диалога.
+Задайте `title` или слот `#title`, чтобы у шторки было доступное имя. Если меняете всю разметку через `#content`, сохраните заголовок и добавьте видимое действие закрытия. При `:dismissible="false"` оставьте кнопку закрытия в шапке или явное действие в подвале. Для программного открытия используйте `v-model:open`.
 
 ## Тема {#theme}
 

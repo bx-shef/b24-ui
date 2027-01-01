@@ -1,102 +1,106 @@
 <script setup lang="ts">
 const open = ref(false)
-const openDismissible = ref(false)
-const inset = ref(false)
+const inset = ref(true)
+const handle = ref(false)
+const handleOnly = ref(false)
+const snapPoints = [0.35, 0.65, 1]
+const snapPoint = ref<number | string | null>(0.35)
+const sides = [
+  { value: 'bottom', label: 'Снизу' },
+  { value: 'left', label: 'Слева' },
+  { value: 'top', label: 'Сверху' },
+  { value: 'right', label: 'Справа' }
+] as const
 </script>
 
 <template>
   <PlaygroundPage :b24ui="{ body: 'flex-col gap-2 max-w-100 mx-auto' }">
     <template #controls>
-      <B24Switch v-model="inset" label="Inset" size="xs" />
+      <B24Switch v-model="inset" label="Отступ от краёв" size="xs" />
+      <B24Switch v-model="handle" label="Ручка" size="xs" />
+      <B24Switch v-model="handleOnly" label="Тянуть только за ручку" size="xs" />
     </template>
 
-    <div class="flex flex-col gap-2 min-h-0">
-      <B24Drawer v-model:open="open" title="Drawer with v-model" description="This is useful to control the state yourself." :inset="inset">
-        <B24Button color="air-secondary-accent" label="Open with v-model" />
-
+    <div class="flex min-h-0 flex-col items-start gap-2">
+      <B24Button color="air-secondary-accent" label="Открыть программно" @click="open = true" />
+      <B24Drawer
+        v-model:open="open"
+        title="Управляемая шторка"
+        :inset="inset"
+        :handle="handle"
+        :handle-only="handleOnly"
+        close
+      >
         <template #body>
           <Placeholder class="h-48 w-full" />
         </template>
-
         <template #footer>
-          <B24Button label="Submit" color="air-primary-success" />
-          <B24Button label="Cancel" @click="open = false" />
+          <B24Button label="Отмена" color="air-tertiary-no-accent" @click="open = false" />
         </template>
       </B24Drawer>
 
-      <B24Drawer should-scale-background title="Drawer with `should-scale-background`" description="You need to add the `data-vaul-drawer-wrapper` directive to your content to make it work." :inset="inset">
-        <B24Button label="Open with scale" />
-
+      <B24Drawer title="Стек шторок" :inset="inset" :handle="handle" :handle-only="handleOnly" close>
+        <B24Button color="air-secondary-accent" label="Открыть стек" />
         <template #body>
-          <Placeholder class="h-screen w-full" />
+          <Placeholder class="h-48 w-full" />
         </template>
-      </B24Drawer>
-
-      <B24Drawer title="Drawer with nested" :inset="inset" :b24ui="{ content: 'h-full' }">
-        <B24Button color="air-secondary-accent" label="Open nested" />
-
         <template #footer>
-          <B24Drawer :inset="inset" nested :b24ui="{ content: 'h-full' }">
-            <B24Button color="air-primary" label="Open nested" />
-
-            <template #content>
-              <Placeholder class="flex-1 m-4" />
+          <B24Drawer title="Вложенная шторка" :inset="inset" :handle="handle" :handle-only="handleOnly" close>
+            <B24Button color="air-primary" label="Открыть вложенную шторку" />
+            <template #body>
+              <Placeholder class="h-48 w-full" />
             </template>
           </B24Drawer>
         </template>
       </B24Drawer>
 
       <B24Drawer
-        v-model:open="openDismissible"
+        title="Закрытие только кнопкой"
+        description="Фон остаётся доступным."
         :dismissible="false"
         :modal="false"
         :overlay="false"
         :inset="inset"
+        :handle="handle"
+        :handle-only="handleOnly"
+        close
       >
-        <B24Button label="Open unclosable" />
-
+        <B24Button label="Открыть без закрытия по Esc" />
         <template #body>
-          <div class="flex items-center justify-between gap-4 mb-4">
-            <ProseH2 class="mb-0">
-              Drawer non-dismissible
-            </ProseH2>
-
-            <B24Button color="air-tertiary" icon="i-bx24-actions-cross-50" @click="openDismissible = false" />
-          </div>
-
-          <Placeholder class="size-full min-h-48" />
+          <Placeholder class="h-48 w-full" />
         </template>
       </B24Drawer>
 
-      <B24Drawer title="Drawer with bottom direction" direction="bottom" :inset="inset">
-        <B24Button color="air-secondary-accent" label="Open on bottom" />
-
+      <B24Drawer
+        v-model:snap-point="snapPoint"
+        :snap-points="snapPoints"
+        title="Несколько положений шторки"
+        :inset="inset"
+        close
+        handle
+      >
+        <B24Button color="air-secondary-accent" label="Открыть шторку с положениями" />
+        <template #actions>
+          <B24Button color="air-secondary-no-accent" label="На весь экран" @click="snapPoint = 1" />
+        </template>
         <template #body>
-          <Placeholder class="h-96 w-full" />
+          <Placeholder class="h-64 w-full" />
         </template>
       </B24Drawer>
 
-      <B24Drawer title="Drawer with left direction" direction="left" :inset="inset">
-        <B24Button label="Open on left" />
-
+      <B24Drawer
+        v-for="side in sides"
+        :key="side.value"
+        :title="`Сторона: ${side.label.toLowerCase()}`"
+        :side="side.value"
+        :inset="inset"
+        :handle="handle"
+        :handle-only="handleOnly"
+        close
+      >
+        <B24Button color="air-secondary-accent" :label="`Открыть ${side.label.toLowerCase()}`" />
         <template #body>
-          <Placeholder class="w-96 h-full" />
-        </template>
-      </B24Drawer>
-
-      <B24Drawer title="Drawer with top direction" direction="top" :inset="inset">
-        <B24Button color="air-secondary-accent" label="Open on top" />
-
-        <template #body>
-          <Placeholder class="h-96 w-full" />
-        </template>
-      </B24Drawer>
-
-      <B24Drawer title="Drawer with right direction" direction="right" :inset="inset">
-        <B24Button label="Open on right" />
-
-        <template #body>
-          <Placeholder class="w-96 h-full" />
+          <Placeholder :class="side.value === 'top' || side.value === 'bottom' ? 'h-48 w-full' : 'h-48 w-64 max-w-full'" />
         </template>
       </B24Drawer>
     </div>

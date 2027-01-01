@@ -1,7 +1,6 @@
 <script lang="ts">
-import type { VNode } from 'vue'
-import type { DrawerRootProps, DrawerRootEmits } from 'vaul-vue'
-import type { DialogContentProps, DialogContentEmits } from 'reka-ui'
+import type { VNode, InjectionKey, ComputedRef } from 'vue'
+import type { DrawerRootProps, DrawerRootEmits, DrawerOpenChangeDetails, DrawerContentProps, DrawerContentEmits } from 'reka-ui'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/drawer'
 import type { ButtonProps } from './Button.vue'
@@ -12,7 +11,15 @@ import type { ComponentConfig } from '../types/tv'
 
 type Drawer = ComponentConfig<typeof theme, AppConfig, 'drawer'>
 
-export interface DrawerProps extends Pick<DrawerRootProps, 'activeSnapPoint' | 'closeThreshold' | 'shouldScaleBackground' | 'setBackgroundColorOnScale' | 'scrollLockTimeout' | 'fixed' | 'dismissible' | 'modal' | 'open' | 'defaultOpen' | 'nested' | 'direction' | 'noBodyStyles' | 'handleOnly' | 'preventScrollRestoration' | 'snapPoints'> {
+/** How many open drawers a nested drawer adds to the stack, and the size of the frontmost one. */
+interface DrawerStackEntry {
+  depth: number
+  width: number
+  height: number
+}
+const drawerStackInjectionKey: InjectionKey<Set<ComputedRef<DrawerStackEntry>>> = Symbol('bitrix24-ui.drawer-stack')
+
+export interface DrawerProps extends Pick<DrawerRootProps, 'modal' | 'open' | 'defaultOpen' | 'snapPoints' | 'snapPoint' | 'defaultSnapPoint' | 'snapToSequentialPoints'> {
   /**
    * The element or component this component should render as.
    * @defaultValue 'div'
@@ -21,42 +28,34 @@ export interface DrawerProps extends Pick<DrawerRootProps, 'activeSnapPoint' | '
   title?: string
   description?: string
   /**
+   * The side of the screen the drawer slides in from and is swiped back to.
+   * @defaultValue 'bottom'
+   */
+  side?: 'top' | 'right' | 'bottom' | 'left'
+  /**
    * Whether to inset the drawer from the edges.
-   * @defaultValue false
+   * @defaultValue true
    */
   inset?: boolean
   /** The content of the drawer. */
-  content?: Omit<DialogContentProps, 'as' | 'asChild' | 'forceMount'> & Partial<EmitsToProps<DialogContentEmits>>
+  content?: Omit<DrawerContentProps, 'as' | 'asChild' | 'forceMount'> & Partial<EmitsToProps<DrawerContentEmits>>
   /**
    * Render an overlay behind the drawer.
    * @defaultValue true
    */
   overlay?: boolean
   /**
-   * Render an overlay blur behind the modal.
-   * `auto` use `motion-safe`.
-   * @defaultValue 'auto'
-   */
-  overlayBlur?: Drawer['variants']['overlayBlur']
-  /**
    * Render a handle on the drawer.
-   * @defaultValue true
+   * @defaultValue false
    */
   handle?: boolean
+  /** Restrict swipe gestures to the handle when using the built-in container. */
+  handleOnly?: boolean
   /**
    * Render the drawer in a portal.
    * @defaultValue true
    */
   portal?: boolean | string | HTMLElement
-  /**
-   * Whether the drawer is nested in another drawer.
-   * @defaultValue false
-   */
-  nested?: boolean
-  /**
-   * @defaultValue true
-   */
-  scrollbarThin?: boolean
   /**
    * Display a close button to dismiss the drawer.
    * `{ size: 'md', color: 'air-tertiary-no-accent' }`{lang="ts-type"}
@@ -69,12 +68,23 @@ export interface DrawerProps extends Pick<DrawerRootProps, 'activeSnapPoint' | '
    * @IconComponent
    */
   closeIcon?: IconProp
+  /**
+   * When `false`, the drawer will not close when clicking outside, pressing escape, or swiping.
+   * @defaultValue true
+   */
+  dismissible?: boolean
+  /** Blur the backdrop, respecting reduced motion by default. */
+  overlayBlur?: Drawer['variants']['overlayBlur']
+  /** @defaultValue true */
+  scrollbarThin?: boolean
   class?: any
   b24ui?: Drawer['slots']
 }
 
 export interface DrawerEmits extends DrawerRootEmits {
-  (e: 'after:leave' | 'after:enter' | 'close:prevent'): void
+  'close:prevent': []
+  'after:enter': []
+  'after:leave': []
 }
 
 export interface DrawerSlots {
@@ -91,27 +101,26 @@ export interface DrawerSlots {
 </script>
 
 <script setup lang="ts">
-import { computed, ref, toRef } from 'vue'
-import { VisuallyHidden } from 'reka-ui'
-import { DrawerRoot, DrawerRootNested, DrawerTrigger, DrawerPortal, DrawerOverlay, DrawerContent, DrawerTitle, DrawerDescription, DrawerHandle, DrawerClose } from 'vaul-vue'
-import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
+import { computed, inject, onBeforeUnmount, provide, ref, shallowReactive, toRef, useTemplateRef, watch } from 'vue'
+import { DrawerRoot, DrawerTrigger, DrawerPortal, DrawerOverlay, DrawerContent, DrawerTitle, DrawerDescription, DrawerHandle, DrawerClose, VisuallyHidden } from 'reka-ui'
 import { useForwardProps } from '../composables/useForwardProps'
-import { useBlurOnOpen } from '../composables/useBlurOnOpen'
-import { useLocale } from '../composables/useLocale'
+import { useResizeObserver } from '@vueuse/core'
+import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import OverlayScope from '../utils/OverlayScope'
+import { useBlurOnOpen } from '../composables/useBlurOnOpen'
+import { useThemeIcons } from '../composables/useThemeIcons'
+import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
 import { tv } from '../utils/tv'
-import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
 
-const icons = useThemeIcons()
-
 const _props = withDefaults(defineProps<DrawerProps>(), {
-  direction: 'bottom',
+  open: undefined,
+  side: 'bottom',
+  inset: true,
   portal: true,
   overlay: true,
-  handle: true,
   modal: true,
   dismissible: true,
   scrollbarThin: true,
@@ -123,108 +132,139 @@ const slots = defineSlots<DrawerSlots>()
 const props = useComponentProps('drawer', _props, theme)
 
 const { t } = useLocale()
-
-const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Drawer['AppConfig']
+const componentTheme = useComponentTheme(() => theme)
+const icons = useThemeIcons()
 
-// `useBlurOnOpen` wraps the emits as a workaround for reka-ui#1280; drop it and
-// restore the bare `emits` argument when that is fixed upstream. See #159.
-const rootProps = useForwardProps(props, ['activeSnapPoint', 'closeThreshold', 'shouldScaleBackground', 'setBackgroundColorOnScale', 'scrollLockTimeout', 'fixed', 'dismissible', 'modal', 'open', 'defaultOpen', 'nested', 'direction', 'noBodyStyles', 'handleOnly', 'preventScrollRestoration', 'snapPoints'], useBlurOnOpen(() => props.open, emits))
-// Vaul fades its backdrop in at the last snap point. It emits the active point
-// for handle and drag changes even when the consumer leaves it uncontrolled.
-const internalSnapPoint = ref<DrawerProps['activeSnapPoint']>()
-const backdrop = computed(() => {
-  const active = props.activeSnapPoint === undefined ? internalSnapPoint.value : props.activeSnapPoint
-  return props.modal && props.overlay && (!props.snapPoints?.length || active === props.snapPoints.at(-1))
-})
-const portalProps = usePortal(toRef(() => props.portal))
-// reka-ui sets `pointer-events: none` on `<body>` for modal dialogs, so `noBodyStyles` must opt out of it too
-const contentProps = toRef(() => props.noBodyStyles ? { disableOutsidePointerEvents: false, ...props.content } : props.content)
-const contentRef = ref<{ $el?: HTMLElement } | null>(null)
+const SWIPE_DIRECTION = { top: 'up', bottom: 'down', left: 'left', right: 'right' } as const
+const swipeDirection = computed(() => SWIPE_DIRECTION[props.side])
 
-// vaul-vue cancels reka-ui's `openAutoFocus`, so nothing moves focus into the drawer
-// and the focus trap has no "last focused" element to pull back to: focus stayed on
-// `<body>` and Tab walked the page under the drawer (#296). Do what `Modal` gets
-// from reka-ui: focus the first tabbable element, else the content itself.
-const TABBABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-function focusContent() {
-  // `modal=false` drawers are not trapped, so leave focus where the user had it
-  if (!props.modal) return
-  // a `content.onOpenAutoFocus` handler is bound with the content props and runs first:
-  // if it put focus inside the drawer, keep it there
-  const el = contentRef.value?.$el
-  if (!el || el.contains(document.activeElement)) return
-  const target = Array.from(el.querySelectorAll<HTMLElement>(TABBABLE))
-    .find(node => !node.closest('[aria-hidden="true"]') && ((node as any).checkVisibility?.() ?? true)) || el
-  target.focus({ preventScroll: true })
+// reka-ui's `--nested-drawers` only counts one level and clears once the nested drawer
+// has left, so the stack is counted here and flips as soon as a nested drawer closes.
+const uncontrolledOpen = ref(props.defaultOpen ?? false)
+const isOpen = computed(() => props.open ?? uncontrolledOpen.value)
+// Only accepted changes move focus (reka-ui#1280). Canceled requests leave the trigger intact.
+useBlurOnOpen(isOpen, emits, () => props.content?.finalFocus == null || props.content.finalFocus === true)
+// A swipe closes without a DOM event, so `dismissible` is checked on the close reason.
+const ALLOWED_CLOSE_REASONS = new Set(['close-press', 'trigger-press'])
+function onOpenChange(value: boolean, details: DrawerOpenChangeDetails) {
+  if (!value && !props.dismissible && !ALLOWED_CLOSE_REASONS.has(details.reason ?? '')) {
+    details.cancel()
+    emits('close:prevent')
+    return
+  }
+
+  // eslint-disable-next-line vue/require-explicit-emits -- inherited from DrawerRootEmits
+  emits('update:open', value, details)
+  if (!details.isCanceled) {
+    uncontrolledOpen.value = value
+  }
 }
 
-// Without snap points Vaul otherwise closes a non-dismissible drawer on a handle tap.
-const preventHandleCycle = computed(() => !props.dismissible && !props.snapPoints?.length)
+const nestedStack = shallowReactive(new Set<ComputedRef<DrawerStackEntry>>())
+provide(drawerStackInjectionKey, nestedStack)
+const frontmost = computed(() => [...nestedStack].reduce<DrawerStackEntry>((deepest, entry) => entry.value.depth > deepest.depth ? entry.value : deepest, { depth: 0, width: 0, height: 0 }))
+const stack = computed(() => frontmost.value.depth)
 
-const contentEvents = computed(() => {
-  if (!props.dismissible) {
-    const events = ['interactOutside', 'escapeKeyDown']
-
-    return events.reduce((acc, curr) => {
-      acc[curr] = (e: Event) => {
-        e.preventDefault()
-        emits('close:prevent')
-      }
-      return acc
-    }, {} as Record<typeof events[number], (e: Event) => void>)
+// A stacked top or bottom drawer collapses to the frontmost height, so its own height is
+// only measured while nothing is open above it.
+const contentRef = useTemplateRef<InstanceType<typeof DrawerContent>>('contentRef')
+const size = ref({ width: 0, height: 0 })
+// `$el` isn't reactive and is a comment node while closed, so `isOpen` re-runs the target.
+useResizeObserver(() => isOpen.value && contentRef.value?.$el?.nodeType === 1 ? contentRef.value.$el : undefined, ([entry]) => {
+  const el = entry?.target as HTMLElement | undefined
+  if (!el) {
+    return
   }
-
-  return {
-    pointerDownOutside
+  size.value = { width: el.offsetWidth, height: stack.value > 0 ? size.value.height : el.offsetHeight }
+}, { box: 'border-box' })
+// The observer doesn't fire if the drawer comes back to the same size it was stacked at.
+watch(stack, (value) => {
+  const el = contentRef.value?.$el
+  if (value === 0 && el?.nodeType === 1) {
+    size.value = { width: el.offsetWidth, height: el.offsetHeight }
   }
+}, { flush: 'post' })
+
+const parentStack = inject(drawerStackInjectionKey, undefined)
+const stackEntry = computed<DrawerStackEntry>(() => {
+  if (!isOpen.value) {
+    return { depth: 0, width: 0, height: 0 }
+  }
+  return { ...(stack.value > 0 ? frontmost.value : size.value), depth: stack.value + 1 }
 })
+parentStack?.add(stackEntry)
+onBeforeUnmount(() => parentStack?.delete(stackEntry))
 
-// vaul also fires `animationEnd(false)` when a closed drawer mounts, so only a real close emits `after:leave`
-let entered = false
-function onAnimationEnd(open: boolean) {
-  if (open) {
-    entered = true
+const stackStyle = computed(() => stack.value > 0
+  ? { '--drawer-stack': stack.value, '--drawer-own-width': `${size.value.width}px`, '--drawer-stack-width': `${frontmost.value.width}px`, '--drawer-stack-height': `${frontmost.value.height}px` }
+  : undefined)
+
+// Reka 2 measures snap points vertically, including for side drawers.
+const vertical = computed(() => props.side === 'top' || props.side === 'bottom')
+const baseProps = useForwardProps(props, ['open', 'defaultOpen', 'modal'])
+const snapProps = useForwardProps(props, ['snapPoints', 'snapPoint', 'defaultSnapPoint', 'snapToSequentialPoints'])
+const rootProps = computed(() => vertical.value ? { ...baseProps.value, ...snapProps.value } : baseProps.value)
+
+function onSnapPointChange(value: NonNullable<DrawerRootProps['snapPoint']> | null) {
+  // eslint-disable-next-line vue/require-explicit-emits -- declared via `DrawerEmits extends DrawerRootEmits`, which the rule doesn't resolve through
+  emits('update:snapPoint', value)
+}
+
+// Reka waits for all popup animations and cancels interrupted transitions.
+function onOpenComplete(value: boolean) {
+  // eslint-disable-next-line vue/require-explicit-emits -- declared via `DrawerEmits extends DrawerRootEmits`, which the rule doesn't resolve through
+  emits('update:openComplete', value)
+  if (value) {
     emits('after:enter')
-  } else if (entered) {
-    entered = false
+  } else {
     emits('after:leave')
   }
 }
 
+const portalProps = usePortal(toRef(() => props.portal))
+const contentProps = toRef(() => props.content)
+const contentEvents = { pointerDownOutside }
+
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
-  direction: props.direction,
+  side: props.side,
   inset: props.inset,
-  snapPoints: props.snapPoints && props.snapPoints.length > 0,
-  overlayBlur: props.overlayBlur,
+  snapPoints: vertical.value && !!props.snapPoints?.length,
   overlay: props.overlay,
+  overlayBlur: props.overlayBlur,
   scrollbarThin: props.scrollbarThin
 }))
 </script>
 
 <template>
-  <component :is="props.nested ? DrawerRootNested : DrawerRoot" v-bind="rootProps" @update:active-snap-point="internalSnapPoint = $event" @animation-end="onAnimationEnd">
+  <DrawerRoot
+    v-bind="rootProps"
+    :swipe-direction="swipeDirection"
+    @update:open="onOpenChange"
+    @update:open-complete="onOpenComplete"
+    @update:snap-point="onSnapPointChange"
+  >
     <DrawerTrigger v-if="!!slots.default" as-child :class="props.class">
       <slot />
     </DrawerTrigger>
 
     <DrawerPortal v-bind="portalProps">
-      <OverlayScope v-slot="{ backdropStyle }" :backdrop="backdrop">
-        <DrawerOverlay v-if="props.overlay" data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
+      <OverlayScope v-slot="{ backdropStyle }" :backdrop="props.modal && props.overlay">
+        <DrawerOverlay v-if="props.overlay" force-render data-slot="overlay" :style="backdropStyle" :class="b24ui.overlay({ class: props.b24ui?.overlay })" />
 
         <DrawerContent
           ref="contentRef"
           data-slot="content"
+          :data-stacked="stack > 0 ? '' : undefined"
+          :style="stackStyle"
           :class="b24ui.content({ class: [!slots.default && props.class, props.b24ui?.content] })"
           v-bind="contentProps"
           v-on="contentEvents"
-          @open-auto-focus="focusContent"
         >
           <DrawerHandle
-            v-if="props.handle"
+            v-if="props.handle || props.handleOnly"
             data-slot="handle"
-            :prevent-cycle="preventHandleCycle"
             :class="b24ui.handle({ class: props.b24ui?.handle })"
           />
 
@@ -245,7 +285,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
           </VisuallyHidden>
 
           <slot name="content">
-            <div data-slot="container" :class="b24ui.container({ class: props.b24ui?.container })">
+            <div data-slot="container" :data-reka-swipe-ignore="props.handleOnly ? '' : undefined" :class="b24ui.container({ class: props.b24ui?.container })">
               <div v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.actions" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
                 <slot name="header">
                   <div v-if="props.title || !!slots.title || props.description || !!slots.description" data-slot="wrapper" :class="b24ui.wrapper({ class: props.b24ui?.wrapper })">
@@ -297,5 +337,5 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
         </DrawerContent>
       </OverlayScope>
     </DrawerPortal>
-  </component>
+  </DrawerRoot>
 </template>

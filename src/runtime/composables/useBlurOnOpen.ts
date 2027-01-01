@@ -4,8 +4,7 @@ import type { MaybeRefOrGetter } from 'vue'
 /**
  * Workaround for the reka-ui `useHideOthers` timing bug.
  *
- * When an overlay (Modal / Slideover / Drawer — the latter via vaul-vue, which
- * itself wraps reka-ui's `DialogContent`) opens, reka-ui synchronously sets
+ * When an overlay (Modal / Slideover / Drawer) opens, reka-ui synchronously sets
  * `aria-hidden="true"` on sibling landmarks (e.g. `#app` / `#__nuxt`). If the
  * user's focus is still on the trigger element at that moment, the browser logs:
  *
@@ -79,11 +78,13 @@ function activeElement(): HTMLElement | null {
  *
  * @param open The overlay's open state.
  * @param emits The component's `emit`, returned wrapped.
+ * @param restore Whether to restore the external trigger when the primitive has no target.
  * @returns The same `emit`, with the blur and restore attached.
  */
 export function useBlurOnOpen<E extends (event: any, ...args: any[]) => any>(
   open: MaybeRefOrGetter<boolean | undefined>,
-  emits: E
+  emits: E,
+  restore: MaybeRefOrGetter<boolean> = true
 ): E {
   // Whatever this composable blurred, so it can be handed back on close.
   // Per instance: two overlays open at once must not share one slot.
@@ -114,7 +115,7 @@ export function useBlurOnOpen<E extends (event: any, ...args: any[]) => any>(
     await nextTick()
     await new Promise(resolve => setTimeout(resolve, 0))
 
-    if (!target.isConnected) return
+    if (!target.isConnected || !toValue(restore)) return
 
     const holder = activeElement()
 

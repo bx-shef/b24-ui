@@ -29,7 +29,7 @@ export interface PromoModalProps extends Pick<ModalProps, 'open' | 'defaultOpen'
   /** Options for the desktop Modal. Override shared settings only in this mode. */
   modal?: Pick<ModalProps, 'overlay' | 'overlayBlur' | 'dismissible' | 'scrollbarThin' | 'closeIcon' | 'transition' | 'scrollable'>
   /** Options for the bottom Drawer. Override shared settings only in this mode. */
-  drawer?: Pick<DrawerProps, 'overlay' | 'overlayBlur' | 'dismissible' | 'scrollbarThin' | 'closeIcon' | 'handle' | 'handleOnly' | 'closeThreshold'>
+  drawer?: Pick<DrawerProps, 'overlay' | 'overlayBlur' | 'dismissible' | 'scrollbarThin' | 'closeIcon' | 'handle' | 'handleOnly'>
   /** Buttons displayed below the message. */
   actions?: (ButtonProps & {
     /** Stable identity when actions are reordered. */
@@ -100,7 +100,6 @@ const internalOpen = ref(props.defaultOpen ?? false)
 const open = computed({
   get: () => props.open ?? internalOpen.value,
   set(value: boolean) {
-    // Vaul echoes the initial open value when the drawer mounts.
     if (value === (props.open ?? internalOpen.value)) return
     internalOpen.value = value
     emits('update:open', value)
@@ -124,8 +123,8 @@ function updateWrapper() {
 // that choice for the whole opening so inputs retain their value and focus.
 const scrollable = ref(props.modal?.scrollable)
 
-// Vaul can report a cancelled close long after reopening. The body leaves
-// the DOM only when the active dialog has actually finished closing.
+// Wait for the body to leave the DOM before changing the underlying panel.
+// An interrupted close must preserve the current panel.
 let leaving = false
 watch(open, (value) => {
   if (value && !leaving) scrollable.value = props.modal?.scrollable
@@ -159,22 +158,31 @@ const panelProps = useForwardProps(computed(() => {
     overlayBlur: options?.overlayBlur ?? props.overlayBlur,
     ...pick(options ?? {}, ['overlay', 'scrollbarThin', 'closeIcon']),
     ...(isDrawer.value
-      ? pick(props.drawer ?? {}, ['handle', 'handleOnly', 'closeThreshold'])
+      ? {
+          side: 'bottom' as const,
+          inset: false,
+          handle: props.drawer?.handleOnly || (props.drawer?.handle ?? true),
+          handleOnly: props.drawer?.handleOnly
+        }
       : { transition: props.modal?.transition, scrollable: scrollable.value, unmountOnHide: true })
   }
 }))
 
-// Vaul can deliver an old timer after a rapid reopen. Observe only this
-// panel's entrance, never the animation of the flower or slot descendants.
+// Reka reports when the drawer settles. For Modal, watch the panel or its
+// scrollable parent, excluding animations inside the content.
+function afterPanelEnter() {
+  if (isDrawer.value && open.value) emits('after:enter')
+}
+
 const root = useTemplateRef('root')
 watch([open, root], async ([visible, element], _, onCleanup) => {
-  if (!visible || !element) return
+  if (isDrawer.value || !visible || !element) return
   let cancelled = false
   onCleanup(() => {
     cancelled = true
   })
   const panel = element.closest('[role="dialog"]')
-  const target = !isDrawer.value && scrollable.value ? panel?.parentElement : panel
+  const target = scrollable.value ? panel?.parentElement : panel
   const animations = target?.getAnimations?.().filter(animation => animation.effect?.getTiming().iterations !== Infinity)
   await Promise.allSettled(animations?.map(animation => animation.finished) ?? [])
   if (!cancelled && open.value) emits('after:enter')
@@ -230,6 +238,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.promoModa
     }"
     @update:open="open = $event"
     @close:prevent="emits('close:prevent')"
+    @after:enter="afterPanelEnter"
   >
     <template v-if="slots.default" #default>
       <Primitive ref="trigger" as-child>
@@ -302,7 +311,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.promoModa
             <p v-if="props.subtitle || slots.subtitle" data-slot="subtitle" :class="b24ui.subtitle({ class: props.b24ui?.subtitle })">
               <slot name="subtitle" :subtitle="props.subtitle">{{ props.subtitle }}</slot>
             </p>
-            <div v-if="props.description || slots.body" ref="body" data-slot="body" :data-vaul-no-drag="isDrawer ? '' : undefined" :class="b24ui.body({ class: props.b24ui?.body })">
+            <div v-if="props.description || slots.body" ref="body" data-slot="body" :data-reka-swipe-ignore="isDrawer ? '' : undefined" :class="b24ui.body({ class: props.b24ui?.body })">
               <div ref="message" data-slot="message">
                 <slot name="body">
                   <p aria-hidden="true">{{ props.description }}</p>
@@ -315,7 +324,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.promoModa
     </template>
 
     <template v-if="hasFooter()" #footer>
-      <div data-slot="actions" :data-vaul-no-drag="isDrawer ? '' : undefined" :class="b24ui.actions({ class: props.b24ui?.actions })">
+      <div data-slot="actions" :data-reka-swipe-ignore="isDrawer ? '' : undefined" :class="b24ui.actions({ class: props.b24ui?.actions })">
         <slot name="actions" :close="close">
           <B24Button
             v-for="({ key, closeOnClick, ...action }, index) in props.actions"
