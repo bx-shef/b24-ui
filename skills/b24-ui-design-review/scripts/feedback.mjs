@@ -307,3 +307,31 @@ export function checkRegression(record, result) {
   const added = result.failures.filter(id => !record.checks.includes(id))
   return { pass: result.failures.length === 0 && ['review', 'audit'].includes(result.reason), remaining, added }
 }
+
+// Compare local observations only. Do not trade a lost edit for fewer actions.
+export function compareJourneys(variants) {
+  const widths = [320, 390, 768, 1280]
+  const checks = ['saved', 'cancelled', 'draft', 'context', 'keyboard', 'accessible', 'fits']
+  if (!Array.isArray(variants) || variants.length < 3 || new Set(variants.map(v => v?.id)).size !== variants.length
+    || Array.from(variants).some(v => !/^[a-z][a-z0-9-]{0,39}$/.test(v?.id ?? '') || typeof v.id !== 'string'
+      || typeof v.scenario !== 'string' || !/^[a-f0-9]{64}$/.test(v.scenario ?? '') || v.scenario !== variants[0].scenario
+      || !Array.isArray(v.runs) || v.runs.length !== widths.length)) throw new Error('Incomparable journeys')
+  const scores = variants.map(({ id, runs }) => {
+    const failures = []
+    const actions = []
+    for (const width of widths) {
+      const row = runs.find(r => r?.width === width)
+      if (!row || !Number.isSafeInteger(row.actions) || row.actions < 1) throw new Error('Missing observation')
+      for (const key of checks) {
+        if (typeof row[key] !== 'boolean') throw new Error('Missing check')
+        if (!row[key]) failures.push({ width, key })
+      }
+      actions.push(row.actions)
+    }
+    return { id, actions, failures }
+  })
+  const safe = scores.filter(s => !s.failures.length)
+  const best = safe.filter(a => !safe.some(b =>
+    b.actions.every((n, i) => n <= a.actions[i]) && b.actions.some((n, i) => n < a.actions[i])))
+  return { widths, scores, shortlist: best.map(s => s.id), winner: best.length === 1 ? best[0].id : null }
+}
