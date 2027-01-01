@@ -82,3 +82,20 @@ it('aligns the filter action at the end of a token row without adding a search i
   await wrapper.get('[data-clear-button]').trigger('click')
   expect(wrapper.emitted('clear')).toHaveLength(1)
 })
+
+it('keeps dialog hints on search and expansion state on toggle buttons', async () => {
+  const wrapper = mount(FilterTrigger, { props: { open: false, summary: { tokens: [] }, search: '' } })
+  expect(wrapper.get('[data-compact] button').attributes('aria-expanded')).toBe('false')
+  for (const open of [false, true]) {
+    await wrapper.setProps({ open })
+    const input = wrapper.get('input')
+    expect(input.attributes('aria-haspopup')).toBe('dialog')
+    expect(input.attributes('aria-expanded')).toBeUndefined()
+    expect(input.attributes('aria-label')).toBe('Фильтр и поиск')
+  }
+  await wrapper.setProps({ searchable: false })
+  expect(wrapper.get('[data-filter-only]').attributes('aria-expanded')).toBe('true')
+  await wrapper.setProps({ open: false })
+  expect(wrapper.get('[data-filter-only]').attributes('aria-expanded')).toBe('false')
+  wrapper.unmount()
+})

@@ -172,7 +172,6 @@ function onKey(event: KeyboardEvent) {
           :placeholder="remaining.length && props.label === 'Фильтр и поиск' ? 'Поиск' : props.label"
           :aria-label="props.label"
           aria-haspopup="dialog"
-          :aria-expanded="props.open"
           :disabled="busy"
           @click="emit('update:open', true)"
           @keydown.enter="onKey"
