@@ -18,7 +18,7 @@ export default defineTheme({
     ].join(' '),
     icon: 'size-6 mb-2 block text-(--b24ui-icon)',
     title: 'b24ui-heading text-(--b24ui-color) font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-semi-bold))]',
-    description: 'text-[15px] text-(--b24ui-color) [&_p]:text-(--b24ui-color) *:first:mt-0 *:last:mb-0 *:my-1',
+    description: 'text-[0.9375rem] text-(--b24ui-color) [&_p]:text-(--b24ui-color) *:first:mt-0 *:last:mb-0 *:my-1',
     externalIcon: [
       'size-4',
       'align-top',
