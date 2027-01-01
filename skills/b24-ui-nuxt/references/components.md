@@ -262,5 +262,6 @@ Bitrix24 UI также регистрирует краткие псевдони�
 | `B24ColorModeButton` | Кнопка-переключатель (светлая/тёмная) | [color-mode-button.md](https://b24-ui.bx-shef.by/raw/docs/components/color-mode-button.md) |
 | `B24ColorModeSwitch` | Переключатель (светлая/тёмная) | [color-mode-switch.md](https://b24-ui.bx-shef.by/raw/docs/components/color-mode-switch.md) |
 | `B24ColorModeSelect` | Выпадающий список (светлая/тёмная/системная) | [color-mode-select.md](https://b24-ui.bx-shef.by/raw/docs/components/color-mode-select.md) |
+| `B24ColorModeTabs` | Три вкладки выбора темы | [color-mode-tabs.md](https://b24-ui.bx-shef.by/raw/docs/components/color-mode-tabs.md) |
 | `B24ColorModeAvatar` | Аватар, меняющийся вместе с цветовой схемой | [color-mode-avatar.md](https://b24-ui.bx-shef.by/raw/docs/components/color-mode-avatar.md) |
 | `B24ColorModeImage` | Изображение, меняющееся вместе с цветовой схемой | [color-mode-image.md](https://b24-ui.bx-shef.by/raw/docs/components/color-mode-image.md) |

@@ -16,7 +16,7 @@ import * as themeContent from './runtime/theme/content'
 
 // The classes components pass to `usePrefix`, which only adds the prefix at
 // runtime, so Tailwind never sees them prefixed
-export const prefixedClasses = ['absolute', 'dark:block', 'dark:hidden', 'dark:inline-block', 'focus:outline-none', 'hidden', 'in-[.ui-macos]:hidden', 'in-[.ui-macos]:inline', 'inset-0', 'lg:block', 'lg:flex', 'lg:hidden', 'peer', 'sm:block']
+export const prefixedClasses = ['absolute', 'dark:block', 'dark:hidden', 'dark:inline-block', 'focus:outline-none', 'hidden', 'in-[.ui-macos]:hidden', 'in-[.ui-macos]:inline', 'inset-0', 'lg:block', 'lg:flex', 'lg:hidden', 'peer', 'sm:block', 'sr-only']
 
 /**
  * Name of the generated CSS template. The registration site and the tests read

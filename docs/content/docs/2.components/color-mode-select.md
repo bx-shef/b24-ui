@@ -24,6 +24,8 @@ links:
 
 :component-code{prefix="color-mode"}
 
+Для выбора без раскрытия списка используйте [ColorModeTabs](/docs/components/color-mode-tabs/).
+
 ## API
 
 ### Пропсы {#props}

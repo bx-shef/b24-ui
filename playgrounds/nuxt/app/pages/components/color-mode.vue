@@ -5,6 +5,7 @@
         <B24ColorModeSwitch />
         <B24ColorModeSelect />
         <B24ColorModeButton />
+        <B24ColorModeTabs />
       </div>
 
       <div class="flex items-center gap-2">
