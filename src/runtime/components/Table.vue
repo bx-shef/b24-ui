@@ -202,7 +202,7 @@ export type TableSlots<T extends TableData = TableData> = {
 </script>
 
 <script setup lang="ts" generic="T extends TableData">
-import { computed, useTemplateRef, watch, toRef, onBeforeUnmount, h, isVNode, nextTick, useId } from 'vue'
+import { computed, shallowRef, useTemplateRef, watch, toRef, onBeforeUnmount, h, isVNode, nextTick, useId } from 'vue'
 import { Primitive } from 'reka-ui'
 import { upperFirst } from 'scule'
 import { defu } from 'defu'
@@ -408,7 +408,7 @@ const hasCellSelection = 'cellSelectionFeature' in registeredFeatures
 const isCellSelectionEnabled = computed(() => hasCellSelection && tableApi.options.enableCellSelection !== false)
 const hasCellSpanning = 'cellSpanningFeature' in registeredFeatures
 // `spanRows` can't reach a row the virtualizer doesn't render, so virtualized tables only apply `spanColumns`.
-const hasRowSpanning = hasCellSpanning && !props.virtualize
+const hasRowSpanning = computed(() => hasCellSpanning && !props.virtualize)
 
 // Each model is a state slice, so supporting a new slice only takes a `defineModel` and an entry here.
 const models: { [K in keyof TableState<TableFeatures>]-?: Ref<TableState<TableFeatures>[K] | undefined> } = {
@@ -477,6 +477,28 @@ const tableApi: VueTable<TableFeatures, T> = useTable<TableFeatures, T>(new Prox
   ownKeys: () => Reflect.ownKeys(tableOptions.value),
   getOwnPropertyDescriptor: (_, key) => Reflect.has(tableOptions.value, key) ? { configurable: true, enumerable: true, value: Reflect.get(tableOptions.value, key) } : undefined
 }))
+
+// The Vue adapter merges new options into the last set. Restore feature defaults for
+// removed keys as well, without resetting state or replacing the controlled atoms.
+watch(() => ({ ...props.options }), (current, previous) => {
+  const removed = Object.keys(previous).filter(key => Reflect.get(previous, key) !== undefined && Reflect.get(tableOptions.value, key) === undefined)
+  if (!removed.length) return
+
+  const defaults: Record<string, unknown> = {}
+  for (const feature of Object.values(tableApi._features)) {
+    if (feature && 'getDefaultTableOptions' in feature && typeof feature.getDefaultTableOptions === 'function') {
+      Object.assign(defaults, feature.getDefaultTableOptions(tableApi))
+    }
+  }
+  tableApi.optionsStore?.set((options) => {
+    const next = { ...options }
+    for (const key of removed) {
+      if (Object.hasOwn(defaults, key)) Reflect.set(next, key, defaults[key])
+      else Reflect.deleteProperty(next, key)
+    }
+    return next
+  })
+})
 
 // TanStack gives a placeholder heading a chain of its column's headers the `rowSpan` of the chain, and the headers below it a `rowSpan` of 0.
 // The leaf at the end of the chain is rendered in the placeholder's cell, so slots, sorting and `aria-sort` get the real header.
@@ -676,7 +698,7 @@ function isRowSelectable(row: TableRow<T>) {
 }
 
 function isCellCovered(cell: Cell<TableFeatures, T, unknown>) {
-  return hasRowSpanning ? cell.getIsCovered() : hasCellSpanning && cell.getColSpan() === 0
+  return hasRowSpanning.value ? cell.getIsCovered() : hasCellSpanning && cell.getColSpan() === 0
 }
 
 function getCellSpan(span: number) {
@@ -710,7 +732,32 @@ const cellSelectionKeys: Record<string, CellSelectionDirection> = {
   ArrowRight: 'right'
 }
 
-function onCellKeydown(e: KeyboardEvent) {
+// Select-all anchors the range at the first cell. Keep the keyboard tab stop
+// on the originating cell until that range changes.
+const selectAllOrigin = shallowRef<{ id: string, range: CellSelectionState }>()
+const selectAllTabStop = computed(() => {
+  const origin = selectAllOrigin.value
+  return origin && origin.range === tableApi.atoms.cellSelection.get() ? origin.id : undefined
+})
+
+// TanStack steps over disabled columns but not individual cells rejected by a predicate.
+function movePastDisabledCells(cell: Cell<TableFeatures, T, unknown>, direction: CellSelectionDirection) {
+  const rows = tableApi.getRowsInDisplayOrder()
+  const vertical = direction === 'up' || direction === 'down'
+  const step = direction === 'up' || direction === 'left' ? -1 : 1
+  const cells = cell.row.getVisibleCells()
+  const start = vertical ? rows.findIndex(row => row.id === cell.row.id) : cells.findIndex(entry => entry.id === cell.id)
+  const limit = vertical ? rows.length : cells.length
+  for (let i = start + step; i >= 0 && i < limit; i += step) {
+    const target = vertical ? rows[i]?.getVisibleCells().find(entry => entry.column.id === cell.column.id) : cells[i]
+    if (target && target.getCanSelect() && !isCellCovered(target)) {
+      tableApi.setFocusedCell(target.row.id, target.column.id)
+      return
+    }
+  }
+}
+
+function onCellKeydown(e: KeyboardEvent, cell: Cell<TableFeatures, T, unknown>) {
   if (isInteractive(e.target)) {
     return
   }
@@ -718,13 +765,13 @@ function onCellKeydown(e: KeyboardEvent) {
   if (e.key.toLowerCase() === 'a' && (e.metaKey || e.ctrlKey)) {
     e.preventDefault()
     tableApi.selectAllCells()
+    selectAllOrigin.value = { id: cell.id, range: tableApi.atoms.cellSelection.get() }
     return
   }
   // Escape collapses the selection to the active cell, so the keyboard keeps its place.
-  const focused = tableApi.getFocusedCell()
-  if (e.key === 'Escape' && focused && tableApi.getSelectedCellCount() > 1) {
+  if (e.key === 'Escape' && (selectAllTabStop.value || tableApi.getSelectedCellCount() > 1)) {
     e.preventDefault()
-    tableApi.setFocusedCell(focused.row.id, focused.column.id)
+    tableApi.setFocusedCell(cell.row.id, cell.column.id)
     return
   }
   let direction = cellSelectionKeys[e.key]
@@ -737,8 +784,11 @@ function onCellKeydown(e: KeyboardEvent) {
     direction = direction === 'left' ? 'right' : 'left'
   }
   e.preventDefault()
+  if (selectAllTabStop.value) tableApi.setFocusedCell(cell.row.id, cell.column.id)
   if (e.shiftKey) {
     tableApi.extendCellSelection(direction)
+  } else if (typeof tableApi.options.enableCellSelection === 'function') {
+    movePastDisabledCells(cell, direction)
   } else {
     tableApi.moveCellSelection(direction)
   }
@@ -766,7 +816,7 @@ function getCellSelectionListeners(cell: Cell<TableFeatures, T, unknown>) {
   return {
     mousedown: (e: MouseEvent) => onCellMousedown(e, cell),
     mouseenter: cell.getSelectionExtendHandler(),
-    keydown: onCellKeydown,
+    keydown: (e: KeyboardEvent) => onCellKeydown(e, cell),
     focus: () => onCellFocus(cell)
   }
 }
@@ -790,20 +840,24 @@ const entryCell = computed(() => {
 // The active cell can be off the page, scrolled out of a virtualized table or in a hidden column, the entry cell then takes the tab stop.
 const isFocusedCellRendered = computed(() => {
   const focused = tableApi.getFocusedCell()
-  return !!focused && focused.column.getIsVisible() && renderedRows.value.some(row => row.id === focused.row.id)
+  if (selectAllTabStop.value) {
+    return renderedRows.value.some(row => row.getVisibleCells().some(cell => cell.id === selectAllTabStop.value && cell.getCanSelect()))
+  }
+  return !!focused && focused.getCanSelect() && focused.column.getIsVisible() && renderedRows.value.some(row => row.id === focused.row.id)
 })
 
 function getCellTabIndex(cell: Cell<TableFeatures, T, unknown>) {
   if (!isFocusedCellRendered.value) {
     return cell.id === entryCell.value ? 0 : -1
   }
+  if (selectAllTabStop.value) return cell.id === selectAllTabStop.value ? 0 : -1
   return cell.getTabIndex()
 }
 
 // A cell focused with the keyboard or from code becomes the active cell, so the arrow keys start from it.
 // The pointer and the arrow keys focus the active cell themselves, so their ranges are kept.
 function onCellFocus(cell: Cell<TableFeatures, T, unknown>) {
-  if (!isPointerFocus && !cell.getIsFocused()) {
+  if (!isPointerFocus && (selectAllTabStop.value ? selectAllTabStop.value !== cell.id : !cell.getIsFocused())) {
     tableApi.setFocusedCell(cell.row.id, cell.column.id)
   }
 }
@@ -846,15 +900,26 @@ function getHeaderSizeLimit(header: Header<TableFeatures, T, unknown>, key: 'min
   return limits.reduce((sum, limit) => sum + limit, 0)
 }
 
+// Metadata can come from application data. Only pass inert table and
+// accessibility attributes, never DOM properties or event handlers.
+const allowedAttrs = new Set(['id', 'title', 'scope', 'headers', 'abbr', 'role', 'tabindex', 'lang', 'dir'])
+function tableAttrs(value: unknown) {
+  if (!value || typeof value !== 'object') return {}
+  return Object.fromEntries(Object.entries(value).filter(([key, attr]) =>
+    (allowedAttrs.has(key) || /^(?:aria|data)-[a-z0-9_-]+$/.test(key))
+    && (typeof attr === 'string' || typeof attr === 'number' || typeof attr === 'boolean')
+  ))
+}
+
 // The footer cells share `meta.attrs.th`, without its `id` so it stays on the header.
 function getFooterAttrs(header: Header<TableFeatures, T, unknown>) {
-  const { id: _id, ...attrs } = (resolveValue(header.column.columnDef.meta?.attrs?.th, header) ?? {}) as Record<string, unknown>
+  const { id: _id, ...attrs } = tableAttrs(resolveValue(header.column.columnDef.meta?.attrs?.th, header))
   return attrs
 }
 
 // The resize handle is labelled by its header, through the `id` set with `meta.attrs.th` when there is one.
 function getHeaderId(header: Header<TableFeatures, T, unknown>) {
-  const attrs = resolveValue(header.column.columnDef.meta?.attrs?.th, header) as Record<string, unknown> | undefined
+  const attrs = tableAttrs(resolveValue(header.column.columnDef.meta?.attrs?.th, header)) as Record<string, unknown>
   // `aria-labelledby` is a list of ids, so whitespace in the generated one is percent-encoded, `%` first to keep ids distinct.
   return (attrs?.id as string | undefined) ?? `${id}-${header.id.replace(/%/g, '%25').replace(/\s/g, encodeURIComponent)}`
 }
@@ -875,7 +940,7 @@ function isResizable(header: Header<TableFeatures, T, unknown>) {
 }
 
 // Once a column can be resized, every header and the table take their TanStack size.
-const hasResizableColumns = computed(() => tableApi.getAllLeafColumns().some(isColumnResizable))
+const hasResizableColumns = computed(() => tableApi.getAllFlatColumns().some(isColumnResizable))
 
 // A group header reports the side of any pinned leaf, so it is pinned only when all its leaves are, at the offset of its outer leaf.
 function getHeaderPinned(header: Header<TableFeatures, T, unknown>) {
@@ -992,7 +1057,7 @@ defineExpose({
         ]
       })"
       :style="resolveValue(tableApi.options.meta?.style?.tr, row)"
-      v-bind="resolveValue(tableApi.options.meta?.attrs?.tr, row)"
+      v-bind="tableAttrs(resolveValue(tableApi.options.meta?.attrs?.tr, row))"
       @click="onRowSelect($event, row)"
       @keydown.self.exact.enter.space="onRowSelect($event, row)"
       @pointerenter="onRowHover($event, row)"
@@ -1020,7 +1085,7 @@ defineExpose({
             getColumnStyles(cell.column),
             resolveValue(cell.column.columnDef.meta?.style?.td, cell)
           ]"
-          v-bind="resolveValue(cell.column.columnDef.meta?.attrs?.td, cell)"
+          v-bind="tableAttrs(resolveValue(cell.column.columnDef.meta?.attrs?.td, cell))"
           v-on="getCellSelectionListeners(cell)"
         >
           <slot :name="`${cell.column.id}-cell`" v-bind="cell.getContext()">
@@ -1082,7 +1147,7 @@ defineExpose({
               getHeaderStyles(header),
               resolveValue(header.column.columnDef.meta?.style?.th, header)
             ]"
-            v-bind="resolveValue(header.column.columnDef.meta?.attrs?.th, header)"
+            v-bind="tableAttrs(resolveValue(header.column.columnDef.meta?.attrs?.th, header))"
           >
             <slot :name="`${header.id}-header`" v-bind="header.getContext()">
               <FlexRender v-if="!header.isPlaceholder && header.column.columnDef.header !== ''" :render="header.column.columnDef.header" :props="header.getContext()" />

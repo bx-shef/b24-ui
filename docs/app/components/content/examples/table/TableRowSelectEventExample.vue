@@ -116,9 +116,8 @@ const table = useTemplateRef('table')
 
 const rowSelection = ref<RowSelectionState>({})
 
-function onSelect(e: Event, row: TableRow<Payment>) {
-  /* Если нужно выбирать и столбец, можно сделать так  */
-  row.toggleSelected(!row.getIsSelected())
+function onSelect(_event: Event, row: TableRow<Payment>) {
+  row.toggleSelected()
 }
 </script>
 

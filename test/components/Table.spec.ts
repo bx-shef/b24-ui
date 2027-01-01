@@ -1013,9 +1013,38 @@ describe('Table', () => {
     await cells()[0]!.trigger('keydown', { key: 'Escape' })
     expect(cells().map(td => td.attributes('aria-selected'))).toEqual(['true', 'false', 'false', 'false'])
 
+    await cells()[3]!.trigger('mousedown', { button: 0 })
+    await cells()[3]!.trigger('keydown', { key: 'a', metaKey: true })
+    expect(cells()[3]!.attributes('tabindex')).toBe('0')
+    await cells()[3]!.trigger('keydown', { key: 'Escape' })
+    expect(cells().map(td => td.attributes('aria-selected'))).toEqual(['false', 'false', 'false', 'true'])
+    await cells()[3]!.trigger('keydown', { key: 'a', ctrlKey: true })
+    await cells()[3]!.trigger('keydown', { key: 'ArrowLeft' })
+    expect(cells()[2]!.attributes('tabindex')).toBe('0')
+
+    await cells()[0]!.trigger('mousedown', { button: 0 })
     await cells()[0]!.trigger('keydown', { key: 'ArrowDown', altKey: true })
     expect(cells()[0]!.attributes('aria-selected')).toBe('true')
 
+    wrapper.unmount()
+  })
+
+  it('skips cells disabled by a selection predicate in both directions', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data: data.slice(0, 3),
+        columns: [{ accessorKey: 'id' }],
+        features: { cellSelectionFeature },
+        options: { enableCellSelection: cell => cell.row.index !== 1 }
+      },
+      attachTo: document.body
+    })
+    const cells = wrapper.findAll('tbody td')
+    await cells[0]!.trigger('mousedown', { button: 0 })
+    await cells[0]!.trigger('keydown', { key: 'ArrowDown' })
+    await vi.waitFor(() => expect(document.activeElement).toBe(cells[2]!.element))
+    await cells[2]!.trigger('keydown', { key: 'ArrowUp' })
+    await vi.waitFor(() => expect(document.activeElement).toBe(cells[0]!.element))
     wrapper.unmount()
   })
 
@@ -1038,6 +1067,18 @@ describe('Table', () => {
     expect(wrapper.find('thead th').attributes('style')).toContain('width: 160px')
 
     wrapper.unmount()
+  })
+
+  it('applies widths when only the column group enables resizing', async () => {
+    const wrapper = await mountSuspended(Table, {
+      props: { data, columns: [{ header: 'Group', enableResizing: true, columns: [{ accessorKey: 'id' }, { accessorKey: 'email' }] }] }
+    })
+    const width = () => wrapper.get('table').element.style.width
+    const before = width()
+    expect(before).toMatch(/^\d+px$/)
+    await wrapper.get('[data-slot="resizer"]').trigger('keydown', { key: 'ArrowRight' })
+    expect(Number.parseFloat(width())).toBeGreaterThan(Number.parseFloat(before))
+    expect(wrapper.get('thead th').attributes('style')).toContain('width:')
   })
 
   it('resizes a column with the keyboard', async () => {
@@ -1263,6 +1304,24 @@ describe('Table', () => {
     expect(emailTh!.find('[data-slot="resizer"]').exists()).toBe(false)
   })
 
+  it('only forwards inert metadata to table elements', async () => {
+    const attrs = { 'title': 'Details', 'aria-label': 'Value', 'innerHTML': '<b>unexpected</b>', 'onclick': 'unexpected', 'textContent': 'unexpected' }
+    const wrapper = await mountSuspended(Table, {
+      props: {
+        data: data.slice(0, 1),
+        columns: [{ accessorKey: 'id', header: 'Id', footer: 'Total', meta: { attrs: { th: attrs, td: attrs } } }],
+        meta: { attrs: { tr: attrs } }
+      }
+    })
+    for (const selector of ['thead th', 'tbody tr', 'tbody td', 'tfoot th']) {
+      const el = wrapper.get(selector)
+      expect(el.attributes('title')).toBe('Details')
+      expect(el.attributes('aria-label')).toBe('Value')
+      expect(el.attributes('onclick')).toBeUndefined()
+      expect(el.text()).not.toContain('unexpected')
+    }
+  })
+
   it('binds meta attrs on rows and cells', async () => {
     const wrapper = await mountSuspended(Table, {
       props: {
@@ -1318,6 +1377,12 @@ describe('Table', () => {
 
     expect(wrapper.findAll('tbody tr').map(tr => tr.attributes('tabindex'))).toEqual(['0', '0'])
     expect(tableApi.options.rowCount).toBe(42)
+
+    await wrapper.setProps({ options: { enableRowSelection: false, enableSorting: false } })
+    expect(tableApi.options.rowCount).toBeUndefined()
+    await wrapper.setProps({ options: {} })
+    expect(tableApi.getColumn('id').getCanSort()).toBe(true)
+    expect(wrapper.findAll('tbody tr').map(tr => tr.attributes('tabindex'))).toEqual(['0', '0'])
   })
 
   it('makes every row inert when enableRowSelection is false', async () => {

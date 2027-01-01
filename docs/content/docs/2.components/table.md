@@ -128,6 +128,8 @@ highlights:
 
 ### Метаданные {#meta}
 
+В `meta.attrs.tr`, `meta.attrs.th` и `meta.attrs.td` можно передать `data-*`, `aria-*`, `id`, `title`, `scope`, `headers`, `abbr`, `role`, `tabindex`, `lang` и `dir`. Поддерживаются строки, числа и логические значения. Для разметки используйте слоты.
+
 Пропс `meta` — объект ([TableMeta](https://tanstack.com/table/v9/docs/reference/index/interfaces/TableMeta)) со свойствами, например:
 
 - `class`:

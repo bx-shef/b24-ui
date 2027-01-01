@@ -358,7 +358,7 @@ async function sleepAction(timeout: number = 1000): Promise<void> {
             type: 'checkbox' as const,
             checked: column.getIsVisible(),
             onUpdateChecked(checked: boolean) {
-              table?.tableApi?.getColumn(column.id)?.toggleVisibility(!!checked)
+              column.toggleVisibility(checked)
             },
             onSelect(e: Event) {
               e.preventDefault()
@@ -381,6 +381,7 @@ async function sleepAction(timeout: number = 1000): Promise<void> {
       ref="table"
       :data="data"
       :columns="columns"
+      :get-row-id="(row: Payment) => row.id"
       :loading="isLoading"
       sticky
       class="h-[380px]"
