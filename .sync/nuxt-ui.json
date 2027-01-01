@@ -5262,14 +5262,14 @@
       "summary": "feat(components)!: match the line of a control to a smaller icon (#7361)"
     },
     "9946b8017db0b120efa613918be342578d8cce28": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 918,
+      "b24ui_sha": "bbf9a5d108eb5d6be9f6ad343d9fe3b6de100983",
       "decision": "no-op",
       "summary": "chore: re-apply v5 slot conventions after v4 sync"
     },
     "915fd1a884a3cfda0b2fb8af563c3db45ee936d5": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 918,
+      "b24ui_sha": "bbf9a5d108eb5d6be9f6ad343d9fe3b6de100983",
       "decision": "no-op",
       "summary": "chore: re-apply v5 slot conventions after v4 sync"
     }
