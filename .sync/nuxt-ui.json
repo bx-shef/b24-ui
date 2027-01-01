@@ -5178,8 +5178,8 @@
       "summary": "feat(theme): размер подписей и тегов от текста контрола"
     },
     "432665b638ad0b20911a715da44c5eb5d6430e28": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 905,
+      "b24ui_sha": "27ce8d7e2fa798ddceec3f7a6772601a1e8ee74e",
       "decision": "port",
       "summary": "refactor(theme): масштабируемый текст вложений и карточек"
     }
