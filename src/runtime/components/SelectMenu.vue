@@ -330,7 +330,7 @@ const virtualizerProps = toRef(() => {
   })
 })
 const filterField = computed(() => props.filter ?? props.searchInput)
-const filterProps = toRef(() => defu(typeof filterField.value === 'object' ? filterField.value : {}, { placeholder: t('selectMenu.search'), type: 'text', size: 'md', fixed: props.fixed }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
+const filterProps = toRef(() => defu(typeof filterField.value === 'object' ? filterField.value : {}, { placeholder: t('selectMenu.search'), type: 'text', fixed: props.fixed }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
 
 const { emitFormBlur, emitFormFocus, emitFormInput, emitFormChange, size: formFieldSize, color: formFieldColor, id, name, highlight: formFieldHighlight, disabled: formFieldDisabled, ariaAttrs } = useFormField<InputProps>(_props)
 const { orientation, size: fieldGroupSize } = useFieldGroup<InputProps>(_props)

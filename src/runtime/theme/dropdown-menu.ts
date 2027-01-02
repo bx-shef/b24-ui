@@ -28,7 +28,7 @@ export default defineTheme({
       'pointer-events-auto'
     ].join(' '),
     filter: '',
-    input: 'border-b border-default w-full',
+    input: 'mx-1 mt-1 min-w-0 shrink-0 self-stretch rounded-(--ui-border-radius-sm) bg-(--ui-color-design-tinted-na-bg) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-(--ui-color-design-outline-focused-stroke)',
     empty: [
       'px-4.5 pt-[calc(var(--ui-control-py-md,--spacing(2))*2)] pb-[var(--ui-control-py-md,--spacing(2))]',
       'select-none outline-none whitespace-nowrap',

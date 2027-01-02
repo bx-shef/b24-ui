@@ -86,6 +86,18 @@ describe('SelectMenu', () => {
 
   const props = { open: true, portal: false, items }
 
+  it('insets the filter and follows the trigger size unless overridden', async () => {
+    const wrapper = await mountSuspended(SelectMenu, {
+      props: { ...props, size: 'xs', filter: true }
+    })
+    const field = () => wrapper.get('input[data-slot="input"]')
+    expect(field().element.parentElement?.classList.contains('mx-1')).toBe(true)
+    expect(field().classes()).toContain('h-[24px]')
+    expect(field().attributes('variant')).toBeUndefined()
+    await wrapper.setProps({ filter: { size: 'sm' } })
+    expect(field().classes()).toContain('h-[28px]')
+  })
+
   it('prefers filter over searchInput and preserves the trigger placeholder', async () => {
     const wrapper = await mountSuspended(SelectMenu, {
       props: { items: ['One', 'Two'], portal: false, open: true, placeholder: 'Choose', searchInput: false, filter: { placeholder: 'Find', autofocus: false }, b24ui: { filter: 'custom-filter' } }

@@ -9,13 +9,13 @@ export default defineTheme({
   slots: {
     root: [
       'flex flex-col',
-      'min-h-0 min-w-0',
-      'divide-y divide-(--ui-color-divider-default)'
+      'min-h-0 min-w-0'
     ].join(' '),
     filter: '',
     // Air's square buttons are as tall as the field. Reserve their actual
     // width in the flex row, including when a custom button has a label.
     input: [
+      'mx-1 mt-1 min-w-0 shrink-0 self-stretch rounded-(--ui-border-radius-sm) bg-(--ui-color-design-tinted-na-bg) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-(--ui-color-design-outline-focused-stroke)',
       'has-[>[data-slot=leading]>button]:ps-0 has-[>[data-slot=trailing]>button]:pe-0',
       '[&>[data-slot=leading]:has(>button)]:static [&>[data-slot=leading]:has(>button)]:order-first [&>[data-slot=leading]:has(>button)]:ps-0',
       '[&>[data-slot=trailing]:has(>button)]:static [&>[data-slot=trailing]:has(>button)]:pe-0',
@@ -24,7 +24,7 @@ export default defineTheme({
     close: '',
     back: '',
     content: 'relative overflow-hidden flex flex-col focus:outline-none',
-    footer: 'p-1',
+    footer: 'p-1 border-t border-(--ui-color-divider-default)',
     viewport: [
       'relative',
       'scroll-py-1',

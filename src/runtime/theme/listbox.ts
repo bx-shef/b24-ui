@@ -14,7 +14,7 @@ export default defineTheme({
       `outline-(--b24ui-border-color) has-focus-visible:outline-[length:var(--b24ui-focus-width,3px)] has-focus-visible:ring-(--b24ui-border-color)`
     ].join(' '),
     filter: '',
-    input: 'border-b border-(--ui-color-design-outline-stroke) has-focus-visible:border-(--b24ui-border-color)',
+    input: 'mx-1 mt-1 min-w-0 shrink-0 self-stretch rounded-(--ui-border-radius-sm) bg-(--ui-color-design-tinted-na-bg) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-(--ui-color-design-outline-focused-stroke)',
     content: 'relative overflow-y-auto flex-1 max-h-60 scroll-py-1 focus:outline-none',
     group: 'isolate',
     label: [

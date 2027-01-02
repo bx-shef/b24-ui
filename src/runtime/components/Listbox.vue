@@ -96,7 +96,7 @@ export interface ListboxProps<T extends ArrayOrNested<ListboxItem> = ArrayOrNest
   /**
    * Whether to display a filter input or not.
    * Can be an object to pass additional props to the input.
-   * `{ placeholder: 'Search...', variant: 'none' }`{lang="ts-type"}
+   * `{ placeholder: 'Search...' }`{lang="ts-type"}
    * @defaultValue false
    */
   filter?: boolean | Omit<InputProps, 'modelValue' | 'defaultValue'>
@@ -215,7 +215,7 @@ const virtualizerProps = toRef(() => {
     estimateSize: getEstimateSize(filteredItems.value, size.value || 'md', props.descriptionKey as string, !!slots['item-description'])
   })
 })
-const inputProps = toRef(() => defu(typeof props.filter === 'object' ? props.filter : {}, { placeholder: t('listbox.search'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
+const inputProps = toRef(() => defu(typeof props.filter === 'object' ? props.filter : {}, { placeholder: t('listbox.search') }) as Omit<InputProps, 'modelValue' | 'defaultValue'>)
 
 // @todo error ts: fix this -> this for input ?? color
 const { emitFormChange, emitFormInput, name, size: formFieldSize, id, highlight: formFieldHighlight, disabled: formFieldDisabled, labelId, ariaAttrs } = useFormField<InputProps>(_props, { bind: false })
