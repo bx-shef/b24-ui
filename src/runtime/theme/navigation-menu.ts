@@ -20,7 +20,7 @@ export default defineTheme({
     list: 'isolate min-w-0',
     label: [
       'w-full h-5.5 overflow-hidden mt-2.5',
-      'opacity-70 text-legend text-(length:--ui-font-size-sm)'
+      'opacity-70 text-legend text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]'
     ].join(' '),
     item: 'min-w-0',
     link: [
@@ -29,8 +29,8 @@ export default defineTheme({
       'm-0',
       'group relative',
       'cursor-pointer',
-      'flex items-center gap-0.5',
-      'font-(--ui-font-weight-normal) text-(length:--ui-font-size-lg)',
+      'flex items-center gap-[var(--ui-control-gap-md,--spacing(0.5))]',
+      'font-(--ui-font-weight-normal) text-[length:var(--ui-control-text-md,var(--ui-font-size-lg))]',
       'focus:outline-none focus-visible:rounded-(--menu-item-border-radius) focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-[length:var(--b24ui-focus-width,1px)] focus-visible:ring-(--ui-color-base-4)',
       'rounded-(--menu-item-border-radius)',
       'text-(--menu-item-color)',
@@ -38,7 +38,7 @@ export default defineTheme({
       'hover:bg-(--menu-item-background-hover) data-[state=open]:bg-(--menu-item-background-hover)',
       'border-0'
     ].join(' '),
-    linkLeadingIcon: 'shrink-0 size-6.5',
+    linkLeadingIcon: 'shrink-0 size-[var(--ui-control-icon-size-md,--spacing(6.5))]',
     linkLeadingAvatar: 'shrink-0 size-5',
     linkLeadingAvatarSize: '2xs', // @memo this wrong
     linkLeadingChipSize: 'sm',
@@ -117,7 +117,7 @@ export default defineTheme({
         link: [
           'menu-item-horizontal',
           'h-8 min-h-8',
-          'px-2.5',
+          'px-[var(--ui-control-px-md,--spacing(2.5))]',
           'leading-7',
           'border border-(--menu-item-background) hover:border-(--ui-color-design-plain-na-focused-stroke) data-[state=open]:bg-(--ui-color-design-plain-na-focused-stroke)',
           'bitrix-mobile:px-3',
@@ -132,11 +132,11 @@ export default defineTheme({
         linkLabelWrapper: 'gap-1 truncate justify-between',
         childList: 'grid px-0 py-(--menu-popup-padding)',
         childLink: [
-          'px-4.5', // @memo 10 + 15 = 25 != 18px
+          'px-[var(--ui-control-px-md,--spacing(4.5))]', // @memo 10 + 15 = 25 != 18px
           'min-w-[195px]',
           'whitespace-nowrap',
           'font-[family-name:var(--ui-font-family-primary)]',
-          'text-(length:--ui-font-size-md)',
+          'text-[length:var(--ui-control-text-md,var(--ui-font-size-md))]',
           'text-(--ui-color-base-1)',
           'hover:text-(--ui-color-base-1)',
           'data-highlighted:text-(--ui-color-base-1) data-[state=open]:text-(--ui-color-base-1)',
@@ -171,11 +171,11 @@ export default defineTheme({
         linkLabelWrapper: 'relative h-5.5 w-full',
         childList: '',
         childLink: [
-          'px-4.5', // @memo 10 + 15 = 25 != 18
+          'px-[var(--ui-control-px-md,--spacing(4.5))]', // @memo 10 + 15 = 25 != 18
           'min-w-[195px]',
           'whitespace-nowrap',
           'font-[family-name:var(--ui-font-family-primary)]',
-          'text-(length:--ui-font-size-md)',
+          'text-[length:var(--ui-control-text-md,var(--ui-font-size-md))]',
           'text-(--ui-color-base-1)',
           'hover:text-(--ui-color-base-1)',
           'data-highlighted:text-(--ui-color-base-1) data-[state=open]:text-(--ui-color-base-1)',

@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`FormField > renders with as correctly 1`] = `
-"<section data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<section data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <!--v-if-->
     <!--v-if-->
@@ -13,7 +13,7 @@ exports[`FormField > renders with as correctly 1`] = `
 `;
 
 exports[`FormField > renders with b24ui correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <!--v-if-->
     <!--v-if-->
@@ -25,7 +25,7 @@ exports[`FormField > renders with b24ui correctly 1`] = `
 `;
 
 exports[`FormField > renders with class correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm) relative">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))] relative">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <!--v-if-->
     <!--v-if-->
@@ -37,7 +37,7 @@ exports[`FormField > renders with class correctly 1`] = `
 `;
 
 exports[`FormField > renders with default slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <!--v-if-->
     <!--v-if-->
@@ -49,7 +49,7 @@ exports[`FormField > renders with default slot correctly 1`] = `
 `;
 
 exports[`FormField > renders with description slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[6px]">
     <!--v-if-->
     <p id="v-0-0-description" data-slot="description" class="leading-(--ui-font-line-height-2xs) text-description mt-[2px]">Description slot</p>
@@ -61,7 +61,7 @@ exports[`FormField > renders with description slot correctly 1`] = `
 `;
 
 exports[`FormField > renders with disabled and error correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,75%)]">Username</label>
       <!--v-if-->
@@ -79,7 +79,7 @@ exports[`FormField > renders with disabled and error correctly 1`] = `
 `;
 
 exports[`FormField > renders with disabled correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[6px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label cursor-not-allowed opacity-[var(--b24ui-disabled-opacity,75%)]">Username</label><span id="v-0-0-hint" data-slot="hint" class="text-description opacity-[var(--b24ui-disabled-opacity,75%)]">Optional</span></div>
     <p id="v-0-0-description" data-slot="description" class="leading-(--ui-font-line-height-2xs) text-description opacity-[var(--b24ui-disabled-opacity,75%)] mt-[2px]">Enter your username</p>
@@ -91,7 +91,7 @@ exports[`FormField > renders with disabled correctly 1`] = `
 `;
 
 exports[`FormField > renders with error correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <!--v-if-->
     <!--v-if-->
@@ -107,7 +107,7 @@ exports[`FormField > renders with error correctly 1`] = `
 `;
 
 exports[`FormField > renders with error slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <!--v-if-->
     <!--v-if-->
@@ -119,7 +119,7 @@ exports[`FormField > renders with error slot correctly 1`] = `
 `;
 
 exports[`FormField > renders with help correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <!--v-if-->
     <!--v-if-->
@@ -131,7 +131,7 @@ exports[`FormField > renders with help correctly 1`] = `
 `;
 
 exports[`FormField > renders with help slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <!--v-if-->
     <!--v-if-->
@@ -143,7 +143,7 @@ exports[`FormField > renders with help slot correctly 1`] = `
 `;
 
 exports[`FormField > renders with hint correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label><span id="v-0-0-hint" data-slot="hint" class="text-description">Use letters, numbers, and special characters</span></div>
     <!--v-if-->
@@ -155,7 +155,7 @@ exports[`FormField > renders with hint correctly 1`] = `
 `;
 
 exports[`FormField > renders with hint slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label><span id="v-0-0-hint" data-slot="hint" class="text-description">Hint slot</span></div>
     <!--v-if-->
@@ -167,7 +167,7 @@ exports[`FormField > renders with hint slot correctly 1`] = `
 `;
 
 exports[`FormField > renders with label and description correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[6px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label>
       <!--v-if-->
@@ -181,7 +181,7 @@ exports[`FormField > renders with label and description correctly 1`] = `
 `;
 
 exports[`FormField > renders with label slot correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Label slot</label>
       <!--v-if-->
@@ -195,7 +195,7 @@ exports[`FormField > renders with label slot correctly 1`] = `
 `;
 
 exports[`FormField > renders with orientation horizontal correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm) flex justify-between place-items-baseline gap-2">
+"<div data-orientation="horizontal" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))] flex justify-between place-items-baseline gap-2">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset)">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label>
       <!--v-if-->
@@ -209,7 +209,7 @@ exports[`FormField > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`FormField > renders with orientation vertical correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[6px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label>
       <!--v-if-->
@@ -223,7 +223,7 @@ exports[`FormField > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`FormField > renders with required correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label after:content-['*'] after:ms-0.5 after:text-(--ui-color-accent-main-alert)">Username</label>
       <!--v-if-->
@@ -237,7 +237,7 @@ exports[`FormField > renders with required correctly 1`] = `
 `;
 
 exports[`FormField > renders with size lg correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-md)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-lg,var(--ui-font-size-md))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[6px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label>
       <!--v-if-->
@@ -251,7 +251,7 @@ exports[`FormField > renders with size lg correctly 1`] = `
 `;
 
 exports[`FormField > renders with size md correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[6px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label>
       <!--v-if-->
@@ -265,7 +265,7 @@ exports[`FormField > renders with size md correctly 1`] = `
 `;
 
 exports[`FormField > renders with size sm correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-xs)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-sm,var(--ui-font-size-xs))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[6px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label>
       <!--v-if-->
@@ -279,7 +279,7 @@ exports[`FormField > renders with size sm correctly 1`] = `
 `;
 
 exports[`FormField > renders with size xs correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-xs)">
+"<div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-xs,var(--ui-font-size-xs))]">
   <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[6px]">
     <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0" id="v-0-0-label" data-slot="label" class="block text-label">Username</label>
       <!--v-if-->

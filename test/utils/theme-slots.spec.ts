@@ -219,7 +219,7 @@ it.each([
     const group = tv({ extend: components.progressGroup })({ size, orientation })
     const separator = tv({ extend: components.separator })({ size, orientation })
     for (const theme of [range, progress, group, separator]) {
-      const token = `[--ui-control-thickness:${px}px]`
+      const token = `[--ui-control-thickness:var(--ui-control-thickness-${size},${px}px)]`
       expect(theme.root()).toContain(token)
       const custom = theme.root({ class: '[--ui-control-thickness:11px]' })
       expect(custom).not.toContain(token)

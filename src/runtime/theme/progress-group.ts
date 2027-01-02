@@ -67,28 +67,28 @@ export default defineTheme({
     },
     size: {
       xs: {
-        root: '[--ui-control-thickness:1px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xs,1px)]',
         status: 'text-(length:--ui-font-size-xs)/(--ui-font-line-height-sm)',
         list: 'text-(length:--ui-font-size-xs)/(--ui-font-line-height-sm)',
         itemLeadingIcon: 'size-3',
         itemLeadingDot: 'size-1.5'
       },
       sm: {
-        root: '[--ui-control-thickness:2px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-sm,2px)]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         list: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
       md: {
-        root: '[--ui-control-thickness:4px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-md,4px)]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         list: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
       lg: {
-        root: '[--ui-control-thickness:6px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-lg,6px)]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         list: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         itemLeadingIcon: 'size-5',

@@ -102,7 +102,7 @@ exports[`Separator > renders with position start correctly 1`] = `
 `;
 
 exports[`Separator > renders with size lg correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:6px]">
+"<div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-lg,6px)]">
   <!--v-if-->
   <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -111,7 +111,7 @@ exports[`Separator > renders with size lg correctly 1`] = `
 `;
 
 exports[`Separator > renders with size md correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:4px]">
+"<div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-md,4px)]">
   <!--v-if-->
   <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -120,7 +120,7 @@ exports[`Separator > renders with size md correctly 1`] = `
 `;
 
 exports[`Separator > renders with size sm correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:2px]">
+"<div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-sm,2px)]">
   <!--v-if-->
   <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->
@@ -147,7 +147,7 @@ exports[`Separator > renders with size thin correctly 1`] = `
 `;
 
 exports[`Separator > renders with size xs correctly 1`] = `
-"<div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:1px]">
+"<div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:var(--ui-control-thickness-xs,1px)]">
   <!--v-if-->
   <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-t-(length:--ui-control-thickness) border-solid"></div>
   <!--v-if-->

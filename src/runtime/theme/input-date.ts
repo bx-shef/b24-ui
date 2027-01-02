@@ -48,27 +48,27 @@ export default () => {
     variants: {
       size: {
         xss: {
-          base: (prev: string) => [prev, 'gap-0.20', 'px-1'].join(' '),
+          base: (prev: string) => [prev, 'gap-0.20', 'px-[var(--ui-control-px-xss,--spacing(1))]'].join(' '),
           segment: 'data-[segment=day]:w-8 data-[segment=month]:w-8 data-[segment=year]:w-10'
         },
         xs: {
-          base: (prev: string) => [prev, 'gap-0.25', 'px-2'].join(' '),
+          base: (prev: string) => [prev, 'gap-0.25', 'px-[var(--ui-control-px-xs,--spacing(2))]'].join(' '),
           segment: 'data-[segment=day]:w-8 data-[segment=month]:w-8 data-[segment=year]:w-10'
         },
         sm: {
-          base: (prev: string) => [prev, 'gap-0.5', 'px-2'].join(' '),
+          base: (prev: string) => [prev, 'gap-0.5', 'px-[var(--ui-control-px-sm,--spacing(2))]'].join(' '),
           segment: 'data-[segment=day]:w-8 data-[segment=month]:w-8 data-[segment=year]:w-10'
         },
         md: {
-          base: (prev: string) => [prev, 'gap-0.5', 'px-3'].join(' '),
+          base: (prev: string) => [prev, 'gap-0.5', 'px-[var(--ui-control-px-md,--spacing(3))]'].join(' '),
           segment: 'data-[segment=day]:w-9 data-[segment=month]:w-9 data-[segment=year]:w-11'
         },
         lg: {
-          base: (prev: string) => [prev, 'gap-0.75', 'px-3'].join(' '),
+          base: (prev: string) => [prev, 'gap-0.75', 'px-[var(--ui-control-px-lg,--spacing(3))]'].join(' '),
           segment: 'data-[segment=day]:w-10 data-[segment=month]:w-10 data-[segment=year]:w-12'
         },
         xl: {
-          base: (prev: string) => [prev, 'gap-0.75', 'px-3'].join(' '),
+          base: (prev: string) => [prev, 'gap-0.75', 'px-[var(--ui-control-px-xl,--spacing(3))]'].join(' '),
           segment: 'data-[segment=day]:w-10 data-[segment=month]:w-10 data-[segment=year]:w-12'
         }
       }

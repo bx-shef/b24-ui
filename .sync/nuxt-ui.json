@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "05bd32da485aa6bfdfe46e45e9cc2f405c8e0e73",
+  "cursor": "c984226c2124911a82a087a981da88685836209e",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5500,6 +5500,12 @@
       "b24ui_sha": "a604d91650dc3d2165a87580d3a74a99a6f22225",
       "decision": "port",
       "summary": "feat(theme)!: replace the opacity modifiers with color roles (#7563)"
+    },
+    "c984226c2124911a82a087a981da88685836209e": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "feat(components)!: read the control scale in every control (#7562)"
     }
   }
 }

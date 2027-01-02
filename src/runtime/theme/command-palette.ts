@@ -157,7 +157,7 @@ export default defineTheme({
         itemTrailing: 'gap-2',
         itemTrailingIcon: 'size-5',
         itemTrailingHighlightedIcon: 'size-5',
-        itemTrailingKbds: 'gap-0.5',
+        itemTrailingKbds: 'gap-1',
         itemTrailingKbdsSize: 'md'
       },
       xl: {
@@ -172,7 +172,7 @@ export default defineTheme({
         itemTrailing: 'gap-2',
         itemTrailingIcon: 'size-6',
         itemTrailingHighlightedIcon: 'size-6',
-        itemTrailingKbds: 'gap-0.5',
+        itemTrailingKbds: 'gap-1',
         itemTrailingKbdsSize: 'lg'
       }
     },

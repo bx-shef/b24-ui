@@ -60,22 +60,22 @@ export default defineTheme({
     },
     size: {
       xs: {
-        root: '[--ui-control-thickness:1px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-xs,1px)]',
         status: 'text-(length:--ui-font-size-xs)/(--ui-font-line-height-sm)',
         steps: 'text-(length:--ui-font-size-xs)/(--ui-font-line-height-sm)'
       },
       sm: {
-        root: '[--ui-control-thickness:2px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-sm,2px)]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         steps: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)'
       },
       md: {
-        root: '[--ui-control-thickness:4px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-md,4px)]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         steps: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)'
       },
       lg: {
-        root: '[--ui-control-thickness:6px]',
+        root: '[--ui-control-thickness:var(--ui-control-thickness-lg,6px)]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         steps: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)'
       }
