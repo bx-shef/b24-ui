@@ -17,6 +17,21 @@ describe('Tabs', () => {
     expect(wrapper.findAll('[role="tab"]')).toHaveLength(2)
   })
 
+  it.each(['xss', 'xs', 'sm'] as const)('sizes compact badges and preserves overrides at %s', async (size) => {
+    const wrapper = await mountSuspended(Tabs, {
+      props: { size, items: [
+        { label: 'Zero', badge: 0 },
+        { label: 'Override', badge: { label: '1', size: 'md' as const } },
+        { label: 'Slot', badge: 2, b24ui: { trailingBadgeSize: 'sm' } }
+      ] }
+    })
+    const badges = wrapper.findAll('[data-slot="trailingBadge"]')
+    expect(badges[0]?.text()).toBe('0')
+    expect(badges[0]?.classes()).toContain('ui-label-xs')
+    expect(badges[1]?.classes()).toContain('ui-label-md')
+    expect(badges[2]?.classes()).toContain('ui-label-sm')
+  })
+
   it('keeps adjacent actions outside the tablist', async () => {
     const wrapper = await mountSuspended(Tabs, {
       attrs: { id: 'settings' },

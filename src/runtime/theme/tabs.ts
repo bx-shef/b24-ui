@@ -73,18 +73,21 @@ export default defineTheme({
     },
     size: {
       xss: {
-        trigger: 'px-2 py-1 text-(length:--ui-font-size-4xs)/[normal] gap-1',
-        leadingIcon: 'size-4',
+        trigger: 'px-2 py-1 text-(length:--ui-font-size-4xs)/[1rem] gap-1',
+        leadingIcon: 'size-[var(--ui-control-icon-size-xss,--spacing(3.5))]',
+        trailingBadgeSize: 'xs',
         leadingAvatarSize: '3xs'
       },
       xs: {
-        trigger: 'px-2 py-1 text-(length:--ui-font-size-xs)/[normal] gap-1',
-        leadingIcon: 'size-4',
+        trigger: 'px-2 py-1 text-(length:--ui-font-size-xs)/[1rem] gap-1',
+        leadingIcon: 'size-[var(--ui-control-icon-size-xs,--spacing(3.5))]',
+        trailingBadgeSize: 'xs',
         leadingAvatarSize: '3xs'
       },
       sm: {
-        trigger: 'px-2.5 py-1.5 text-(length:--ui-font-size-sm)/[normal] gap-1.5',
-        leadingIcon: 'size-4',
+        trigger: 'px-2.5 py-1.5 text-(length:--ui-font-size-sm)/[1rem] gap-1.5',
+        leadingIcon: 'size-[var(--ui-control-icon-size-sm,--spacing(3.5))]',
+        trailingBadgeSize: 'xs',
         leadingAvatarSize: '3xs'
       },
       md: {
