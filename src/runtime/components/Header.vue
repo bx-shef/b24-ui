@@ -40,7 +40,7 @@ export interface HeaderProps<T extends HeaderMode = HeaderMode> {
    * The side to render the toggle button on.
    * @defaultValue 'left'
    */
-  toggleSide?: 'left' | 'right'
+  toggleSide?: 'left' | 'right' | 'start' | 'end'
   /**
    * Automatically close when route changes.
    * @defaultValue true
@@ -52,8 +52,10 @@ export interface HeaderProps<T extends HeaderMode = HeaderMode> {
 
 export interface HeaderSlots {
   title?(props?: {}): VNode[]
+  start?(props?: {}): VNode[]
   left?(props?: {}): VNode[]
   default?(props?: {}): VNode[]
+  end?(props?: {}): VNode[]
   right?(props?: {}): VNode[]
   toggle?(props: { open: boolean, toggle: () => void, b24ui: Header['b24ui'] }): VNode[]
   top?(props?: {}): VNode[]
@@ -74,6 +76,7 @@ import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { getSlotChildrenText } from '../utils'
+import { resolveSide } from '../utils/sides'
 import { tv } from '../utils/tv'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
@@ -145,7 +148,7 @@ const menuProps = toRef(() => {
   const modeSettings: any = props.mode === 'modal'
     ? { fullscreen: true, transition: false }
     : props.mode === 'slideover'
-      ? { side: 'left', close: false }
+      ? { side: props.toggleSide === 'end' || props.toggleSide === 'start' ? props.toggleSide : 'left', close: false }
       : {}
 
   // @memo fix componentMeta
@@ -195,17 +198,17 @@ function toggleOpen() {
         :icon="open ? icons.close : icons.menu"
         v-bind="(typeof props.toggle === 'object' ? props.toggle : {})"
         data-slot="toggle"
-        :class="b24ui.toggle({ class: props.b24ui?.toggle, toggleSide: props.toggleSide })"
+        :class="b24ui.toggle({ class: props.b24ui?.toggle, toggleSide: resolveSide(props.toggleSide) })"
         @click="toggleOpen"
       />
     </slot>
   </DefineToggleTemplate>
 
   <DefineLeftTemplate>
-    <div data-slot="left" :class="b24ui.left({ class: props.b24ui?.left })">
-      <ReuseToggleTemplate v-if="props.toggleSide === 'left'" />
+    <div data-slot="left" :class="b24ui.left({ class: [props.b24ui?.left, b24ui.start({ class: props.b24ui?.start })] })">
+      <ReuseToggleTemplate v-if="resolveSide(props.toggleSide) === 'left'" />
 
-      <slot name="left">
+      <slot :name="slots.start ? 'start' : 'left'">
         <B24Link :to="props.to" :aria-label="ariaLabel" data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
           <slot name="title">
             {{ props.title }}
@@ -216,10 +219,10 @@ function toggleOpen() {
   </DefineLeftTemplate>
 
   <DefineRightTemplate>
-    <div data-slot="right" :class="b24ui.right({ class: props.b24ui?.right })">
-      <slot name="right" />
+    <div data-slot="right" :class="b24ui.right({ class: [props.b24ui?.right, b24ui.end({ class: props.b24ui?.end })] })">
+      <slot :name="slots.end ? 'end' : 'right'" />
 
-      <ReuseToggleTemplate v-if="props.toggleSide === 'right'" />
+      <ReuseToggleTemplate v-if="resolveSide(props.toggleSide) === 'right'" />
     </div>
   </DefineRightTemplate>
 

@@ -17,8 +17,10 @@ export interface PageProps {
 }
 
 export interface PageSlots {
+  start?(props?: {}): VNode[]
   left?(props?: {}): VNode[]
   default?(props?: {}): VNode[]
+  end?(props?: {}): VNode[]
   right?(props?: {}): VNode[]
 }
 </script>
@@ -37,12 +39,12 @@ const props = useComponentProps('page', _props, theme)
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Page['AppConfig']
 
-const hasLeft = shallowRef(!!slots.left)
-const hasRight = shallowRef(!!slots.right)
+const hasLeft = shallowRef(!!(slots.start || slots.left))
+const hasRight = shallowRef(!!(slots.end || slots.right))
 
 onBeforeUpdate(() => {
-  hasLeft.value = !!slots.left
-  hasRight.value = !!slots.right
+  hasLeft.value = !!(slots.start || slots.left)
+  hasRight.value = !!(slots.end || slots.right)
 })
 
 // eslint-disable-next-line vue/no-dupe-keys
@@ -54,16 +56,16 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.page)({
 
 <template>
   <Primitive :as="props.as" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
-    <Slot v-if="!!slots.left" data-slot="left" :class="b24ui.left({ class: props.b24ui?.left })">
-      <slot name="left" />
+    <Slot v-if="!!(slots.start || slots.left)" data-slot="left" :class="b24ui.left({ class: [props.b24ui?.left, b24ui.start({ class: props.b24ui?.start })] })">
+      <slot :name="slots.start ? 'start' : 'left'" />
     </Slot>
 
     <div data-slot="center" :class="b24ui.center({ class: props.b24ui?.center })">
       <slot />
     </div>
 
-    <Slot v-if="!!slots.right" data-slot="right" :class="b24ui.right({ class: props.b24ui?.right })">
-      <slot name="right" />
+    <Slot v-if="!!(slots.end || slots.right)" data-slot="right" :class="b24ui.right({ class: [props.b24ui?.right, b24ui.end({ class: props.b24ui?.end })] })">
+      <slot :name="slots.end ? 'end' : 'right'" />
     </Slot>
   </Primitive>
 </template>

@@ -31,7 +31,7 @@ export interface DrawerProps extends Pick<DrawerRootProps, 'modal' | 'open' | 'd
    * The side of the screen the drawer slides in from and is swiped back to.
    * @defaultValue 'bottom'
    */
-  side?: 'top' | 'right' | 'bottom' | 'left'
+  side?: 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end'
   /**
    * Whether to inset the drawer from the edges.
    * @defaultValue true
@@ -112,6 +112,7 @@ import { useThemeIcons } from '../composables/useThemeIcons'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
+import { resolveSide, useSideDirection } from '../utils/sides'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 
@@ -132,12 +133,14 @@ const slots = defineSlots<DrawerSlots>()
 const props = useComponentProps('drawer', _props, theme)
 
 const { t } = useLocale()
+const dir = useSideDirection()
+const physicalSide = computed(() => resolveSide(props.side, dir.value))
 const appConfig = useThemeConfig() as Drawer['AppConfig']
 const componentTheme = useComponentTheme(() => theme)
 const icons = useThemeIcons()
 
 const SWIPE_DIRECTION = { top: 'up', bottom: 'down', left: 'left', right: 'right' } as const
-const swipeDirection = computed(() => SWIPE_DIRECTION[props.side])
+const swipeDirection = computed(() => SWIPE_DIRECTION[physicalSide.value])
 
 // reka-ui's `--nested-drawers` only counts one level and clears once the nested drawer
 // has left, so the stack is counted here and flips as soon as a nested drawer closes.
@@ -201,7 +204,7 @@ const stackStyle = computed(() => stack.value > 0
   : undefined)
 
 // Reka 2 measures snap points vertically, including for side drawers.
-const vertical = computed(() => props.side === 'top' || props.side === 'bottom')
+const vertical = computed(() => physicalSide.value === 'top' || physicalSide.value === 'bottom')
 const baseProps = useForwardProps(props, ['open', 'defaultOpen', 'modal'])
 const snapProps = useForwardProps(props, ['snapPoints', 'snapPoint', 'defaultSnapPoint', 'snapToSequentialPoints'])
 const rootProps = computed(() => vertical.value ? { ...baseProps.value, ...snapProps.value } : baseProps.value)
@@ -228,7 +231,7 @@ const contentEvents = { pointerDownOutside }
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
-  side: props.side,
+  side: physicalSide.value,
   inset: props.inset,
   snapPoints: stack.value === 0 && vertical.value && !!props.snapPoints?.length,
   overlay: props.overlay,
@@ -255,6 +258,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
 
         <DrawerContent
           ref="contentRef"
+          :dir="props.side === 'start' || props.side === 'end' ? dir : undefined"
           data-slot="content"
           :data-stacked="stack > 0 ? '' : undefined"
           :style="stackStyle"

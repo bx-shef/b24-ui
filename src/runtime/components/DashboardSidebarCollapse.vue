@@ -16,7 +16,7 @@ export interface DashboardSidebarCollapseProps extends Omit<ButtonProps, LinkPro
    * The side of the sidebar to collapse.
    * @defaultValue 'left'
    */
-  side?: 'left' | 'right'
+  side?: 'left' | 'right' | 'start' | 'end'
   b24ui?: { base?: any }
 }
 </script>
@@ -28,6 +28,7 @@ import { useLocale } from '../composables/useLocale'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
 import { useDashboard } from '../utils/dashboard'
+import { resolveSide } from '../utils/sides'
 import { tv } from '../utils/tv'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
@@ -61,7 +62,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboard
       'aria-expanded': !sidebarCollapsed,
       ...$attrs
     }"
-    :class="b24ui().base({ class: [props.b24ui?.base, props.class], side: props.side })"
+    :class="b24ui().base({ class: [props.b24ui?.base, props.class], side: resolveSide(props.side) })"
     @click="collapseSidebar?.(!sidebarCollapsed)"
   />
 </template>

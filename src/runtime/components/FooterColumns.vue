@@ -37,8 +37,10 @@ export interface FooterColumnsProps<T extends FooterColumnLink = FooterColumnLin
 type SlotProps<T> = (props: { link: T, active: boolean, b24ui: FooterColumns['b24ui'] }) => VNode[]
 
 export interface FooterColumnsSlots<T extends FooterColumnLink = FooterColumnLink> {
+  'start'?(props?: {}): VNode[]
   'left'?(props?: {}): VNode[]
   'default'?(props?: {}): VNode[]
+  'end'?(props?: {}): VNode[]
   'right'?(props?: {}): VNode[]
   'column-label'?: (props: { column: FooterColumn<T> }) => VNode[]
   'link'?: SlotProps<T>
@@ -78,8 +80,8 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.footerCol
 
 <template>
   <Primitive :as="as.root" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
-    <div v-if="!!slots.left" data-slot="left" :class="b24ui.left({ class: props.b24ui?.left })">
-      <slot name="left" />
+    <div v-if="!!(slots.start || slots.left)" data-slot="left" :class="b24ui.left({ class: [props.b24ui?.left, b24ui.start({ class: props.b24ui?.start })] })">
+      <slot :name="slots.start ? 'start' : 'left'" />
     </div>
 
     <div v-if="!!slots.default || props.columns?.length" data-slot="center" :class="b24ui.center({ class: props.b24ui?.center })">
@@ -128,8 +130,8 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.footerCol
       </slot>
     </div>
 
-    <div v-if="!!slots.right" data-slot="right" :class="b24ui.right({ class: props.b24ui?.right })">
-      <slot name="right" />
+    <div v-if="!!(slots.end || slots.right)" data-slot="right" :class="b24ui.right({ class: [props.b24ui?.right, b24ui.end({ class: props.b24ui?.end })] })">
+      <slot :name="slots.end ? 'end' : 'right'" />
     </div>
   </Primitive>
 </template>

@@ -2,7 +2,7 @@ import { ref, computed, unref, isRef, watch } from 'vue'
 import type { Ref } from 'vue'
 import { useStorage } from '@vueuse/core'
 import { useCookie } from '#imports'
-import { useLocale } from './useLocale'
+import { resolveSide, useSideDirection } from '../utils/sides'
 
 export type UseResizableProps = {
   /**
@@ -14,7 +14,7 @@ export type UseResizableProps = {
    * The side to render the panel on.
    * @defaultValue 'left'
    */
-  side?: 'left' | 'right'
+  side?: 'left' | 'right' | 'start' | 'end'
   /**
    * The minimum size of the panel.
    * @defaultValue 0
@@ -155,7 +155,7 @@ export function useResizable(key: string, options: Ref<UseResizableProps> | UseR
     }
   })
 
-  const { dir } = useLocale()
+  const dir = useSideDirection()
 
   type StorageType = {
     size: number
@@ -232,15 +232,9 @@ export function useResizable(key: string, options: Ref<UseResizableProps> | UseR
     }
 
     const parentSize = el.value.parentElement?.offsetWidth || 1
-    const isRtl = dir.value === 'rtl'
-
-    // In RTL mode, we need to invert the delta calculation
-    let delta: number
-    if (isRtl) {
-      delta = opts.value.side === 'left' ? initialPos - clientX : clientX - initialPos
-    } else {
-      delta = opts.value.side === 'left' ? clientX - initialPos : initialPos - clientX
-    }
+    // The legacy left/right variants also follow the inline direction.
+    const atStart = resolveSide(opts.value.side) === 'left'
+    const delta = atStart === (dir.value === 'rtl') ? initialPos - clientX : clientX - initialPos
 
     const newSize = initialSize + delta
 

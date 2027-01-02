@@ -17,8 +17,10 @@ export interface FooterProps {
 }
 
 export interface FooterSlots {
+  start?(props?: {}): VNode[]
   left?(props?: {}): VNode[]
   default?(props?: {}): VNode[]
+  end?(props?: {}): VNode[]
   right?(props?: {}): VNode[]
   top?(props?: {}): VNode[]
   bottom?(props?: {}): VNode[]
@@ -53,16 +55,16 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.footer)()
     </div>
 
     <B24Container data-slot="container" :class="b24ui.container({ class: props.b24ui?.container })">
-      <div data-slot="right" :class="b24ui.right({ class: props.b24ui?.right })">
-        <slot name="right" />
+      <div data-slot="right" :class="b24ui.right({ class: [props.b24ui?.right, b24ui.end({ class: props.b24ui?.end })] })">
+        <slot :name="slots.end ? 'end' : 'right'" />
       </div>
 
       <div data-slot="center" :class="b24ui.center({ class: props.b24ui?.center })">
         <slot />
       </div>
 
-      <div data-slot="left" :class="b24ui.left({ class: props.b24ui?.left })">
-        <slot name="left" />
+      <div data-slot="left" :class="b24ui.left({ class: [props.b24ui?.left, b24ui.start({ class: props.b24ui?.start })] })">
+        <slot :name="slots.start ? 'start' : 'left'" />
       </div>
     </B24Container>
 

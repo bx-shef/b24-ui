@@ -35,7 +35,7 @@ export interface ChatMessageProps<TMetadata = unknown, TDataParts extends UIData
   /**
    * @defaultValue 'left'
    */
-  side?: ChatMessage['variants']['side']
+  side?: ChatMessage['variants']['side'] | 'start' | 'end'
   /**
    * Display a list of actions under the message.
    * The `label` will be used in a tooltip and as the button's `aria-label`.
@@ -72,6 +72,7 @@ import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { omit } from '../utils'
+import { resolveSide } from '../utils/sides'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 import B24Tooltip from './Tooltip.vue'
@@ -102,7 +103,7 @@ const messageProps = computed(() => omit(props, ['as', 'icon', 'avatar', 'varian
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chatMessage)({
   variant: props.variant,
   color: props.color,
-  side: props.side,
+  side: resolveSide(props.side),
   leading: !!props.icon || !!props.avatar || !!slots.leading,
   actions: !!props.actions || !!slots.actions,
   compact: props.compact

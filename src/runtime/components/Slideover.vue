@@ -36,7 +36,7 @@ export interface SlideoverProps extends DialogRootProps {
    * The side of the slideover.
    * @defaultValue 'bottom'
    */
-  side?: Slideover['variants']['side']
+  side?: Slideover['variants']['side'] | 'start' | 'end'
   /**
    * Whether to inset the slideover from the edges.
    * @defaultValue false
@@ -110,6 +110,7 @@ import OverlayScope from '../utils/OverlayScope'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
+import { resolveSide, useSideDirection } from '../utils/sides'
 import { tv } from '../utils/tv'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
@@ -133,6 +134,8 @@ const slots = defineSlots<SlideoverSlots>()
 const props = useComponentProps('slideover', _props, theme)
 
 const { t } = useLocale()
+const dir = useSideDirection()
+const physicalSide = computed(() => resolveSide(props.side, dir.value))
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Slideover['AppConfig']
 
@@ -162,7 +165,7 @@ const contentEvents = computed(() => {
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.slideover)({
   transition: props.transition,
-  side: props.side,
+  side: physicalSide.value,
   inset: props.inset,
   overlayBlur: props.overlayBlur,
   useFooter: !!slots.footer,
@@ -170,7 +173,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.slideover
   narrowSheet: props.sheet === 'narrow'
 }))
 
-const isBtnCloseExternal = computed(() => !props.inset && props.side !== 'top')
+const isBtnCloseExternal = computed(() => !props.inset && physicalSide.value !== 'top')
 
 // A browser may leave a partially visible tab stop clipped. Scroll only the
 // action group, both on Tab and when its orientation changes under focus.
@@ -226,7 +229,8 @@ watch(panel, (element, _, onCleanup) => {
         <DialogContent
           ref="panel"
           :style="viewportStyle"
-          :data-side="props.side"
+          :data-side="physicalSide"
+          :dir="props.side === 'start' || props.side === 'end' ? dir : undefined"
           data-slot="content"
           :class="b24ui.content({ class: [!slots.default && props.class, props.b24ui?.content] })"
           v-bind="contentProps"

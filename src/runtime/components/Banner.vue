@@ -176,7 +176,7 @@ function onClose() {
     </B24Link>
 
     <B24Container data-slot="container" :class="b24ui.container({ class: props.b24ui?.container })">
-      <div data-slot="left" :class="b24ui.left({ class: props.b24ui?.left })" />
+      <div data-slot="left" :class="b24ui.left({ class: [props.b24ui?.left, b24ui.start({ class: props.b24ui?.start })] })" />
 
       <div data-slot="center" :class="b24ui.center({ class: props.b24ui?.center })">
         <slot name="leading" :b24ui="b24ui">
@@ -202,7 +202,7 @@ function onClose() {
         </div>
       </div>
 
-      <div data-slot="right" :class="b24ui.right({ class: props.b24ui?.right })">
+      <div data-slot="right" :class="b24ui.right({ class: [props.b24ui?.right, b24ui.end({ class: props.b24ui?.end })] })">
         <slot name="close" :b24ui="b24ui">
           <B24Button
             v-if="props.close"

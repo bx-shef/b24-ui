@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "b43f499b56b516b9264841e4492c0a7b867c6b1e",
+  "cursor": "99472c1a952968b90dde2e3d66af1e3ef002ef8a",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5614,6 +5614,18 @@
       "b24ui_sha": "d6cda6457d46f41cdf1c2de9a0eb76297986a5dd",
       "decision": "port",
       "summary": "feat(components)!: pill controls follow radius (#7596)"
+    },
+    "621e08f9dbef229d21a382734a1c24a73e291426": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "feat(components)!: use start and end sides (#7591)"
+    },
+    "99472c1a952968b90dde2e3d66af1e3ef002ef8a": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "fix: carry the v4 changes over to the v5 conventions after sync"
     }
   }
 }

@@ -212,6 +212,8 @@ Bitrix24 UI предоставляет компонент **App**, которы�
 
 ### Глобальная позиция {#change-global-position}
 
+Позиция `top-end` по умолчанию соответствует верхнему правому углу в LTR и верхнему левому в RTL. Для нижних углов используйте `bottom-start` или `bottom-end`.
+
 Пропс `toaster.position` компонента [App](/docs/components/app/#props) меняет позицию уведомлений.
 
 ```vue [app.vue]
