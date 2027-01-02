@@ -168,7 +168,7 @@ export interface CarouselEmits {
 </script>
 
 <script setup lang="ts" generic="T extends CarouselItem">
-import { computed, defineComponent, shallowRef } from 'vue'
+import { computed, defineComponent, shallowRef, watch } from 'vue'
 import { CarouselRoot, CarouselViewport, CarouselContent, CarouselItem as RCarouselItem, CarouselPrevious, CarouselNext, CarouselIndicator, CarouselIndicatorGroup, injectCarouselRootContext } from 'reka-ui'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useForwardProps } from '../composables/useForwardProps'
@@ -203,7 +203,7 @@ const appConfig = useThemeConfig() as Carousel['AppConfig']
 const componentTheme = useComponentTheme(() => theme)
 const icons = useThemeIcons()
 
-const forwarded = useForwardProps(props, ['as', 'orientation', 'loop', 'align', 'containScroll', 'dragFree', 'skipSnaps', 'draggable', 'fade', 'autoHeight', 'inViewThreshold', 'autoplay', 'autoScroll', 'playing', 'defaultPlaying'], emits)
+const forwarded = useForwardProps(props, ['as', 'orientation', 'loop', 'align', 'containScroll', 'dragFree', 'skipSnaps', 'draggable', 'fade', 'autoHeight', 'inViewThreshold', 'playing', 'defaultPlaying'], emits)
 
 // Reka builds an array for a whole group before it can measure the viewport.
 const rootProps = computed(() => {
@@ -215,6 +215,8 @@ const rootProps = computed(() => {
 
   return {
     ...forwarded.value,
+    autoplay: count > 1 && props.autoplay,
+    autoScroll: count > 1 && props.autoScroll,
     slidesToScroll,
     defaultValue: clamp(props.defaultValue ?? 0),
     modelValue: props.modelValue === undefined ? undefined : clamp(props.modelValue)
@@ -246,7 +248,15 @@ function isCarouselItem(item: CarouselItem): item is Exclude<CarouselItem, Carou
 const rootContext = shallowRef<ReturnType<typeof injectCarouselRootContext>>()
 const RootContext = defineComponent({
   setup() {
-    rootContext.value = injectCarouselRootContext()
+    const context = injectCarouselRootContext()
+    rootContext.value = context
+
+    // Reka checks reduced motion on mount. Rotation may become available later with async items.
+    watch(context.rotationEnabled, (enabled) => {
+      if (enabled && context.reducedMotion.value && context.playing.value) {
+        context.setPlaying(false)
+      }
+    })
     return () => null
   }
 })

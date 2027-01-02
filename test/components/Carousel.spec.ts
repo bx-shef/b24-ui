@@ -191,6 +191,41 @@ describe('Carousel', () => {
     }
   })
 
+  it('waits for async slides before starting the autoplay timer', async () => {
+    const wrapper = await mountSuspended(Carousel, { props: { items: [], defaultValue: 2, dots: true } })
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      await wrapper.setProps({ autoplay: { delay: 100 } })
+      await vi.advanceTimersByTimeAsync(250)
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+      await wrapper.setProps({ items })
+      await flushPromises()
+      expect(wrapper.findAll('[role="tab"]')[2]!.attributes('aria-selected')).toBe('true')
+    } finally {
+      wrapper.unmount()
+      vi.useRealTimers()
+    }
+  })
+
+  it('honors reduced motion when rotation becomes available after mount', async () => {
+    const matchMedia = window.matchMedia.bind(window)
+    const media = vi.spyOn(window, 'matchMedia').mockImplementation(query =>
+      matchMedia(query.includes('prefers-reduced-motion') ? '(min-width: 0px)' : query)
+    )
+    try {
+      const wrapper = await mountSuspended(Carousel, { props: { items: [], autoScroll: true } })
+      try {
+        await wrapper.setProps({ items })
+        await flushPromises()
+        expect(wrapper.emitted('update:playing')).toEqual([[false]])
+      } finally {
+        wrapper.unmount()
+      }
+    } finally {
+      media.mockRestore()
+    }
+  })
+
   it('does not navigate without slides', async () => {
     const wrapper = await mountSuspended(Carousel, { props: { items: [] } })
     try {
