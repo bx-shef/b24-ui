@@ -24,6 +24,8 @@ describe('ScrollArea', () => {
     ['with virtualize scrollMargin', { props: { ...props, virtualize: { scrollMargin: 10 } } }],
     ['with virtualize external scroll element', { props: { ...props, virtualize: { getScrollElement: () => document.body, scrollMargin: 20 } } }],
     ['with shadow', { props: { ...props, shadow: true } }],
+    ['with horizontal shadow', { props: { ...props, orientation: 'horizontal', shadow: true } }],
+    ['with shadow size', { props: { ...props, shadow: { size: 12 } } }],
     ['with as', { props: { ...props, as: 'section' } }],
     ['with class', { props: { ...props, class: 'absolute' } }],
     ['with b24ui', { props: { ...props, b24ui: { viewport: 'gap-4' } } }],

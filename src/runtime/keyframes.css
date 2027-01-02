@@ -837,3 +837,50 @@
   30%, 65%, to { transform: none; filter: none; }
   78% { transform: scale(1.1); filter: brightness(1.45) saturate(1.2); }
 }
+
+/* `scroll-shadow-y` and `scroll-shadow-x`: each fade grows from 0 to 1 over the first or last `--b24ui-scroll-shadow-size` of the scroll, so an edge that is reached stays sharp. The keyframes hold numbers, not the size: a `var()` in a keyframe makes Firefox flip the value halfway instead of interpolating it. */
+@property --b24ui-scroll-shadow-start {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --b24ui-scroll-shadow-end {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes b24ui-scroll-shadow-start {
+  from {
+    --b24ui-scroll-shadow-start: 0;
+  }
+
+  to {
+    --b24ui-scroll-shadow-start: 1;
+  }
+}
+
+@keyframes b24ui-scroll-shadow-end {
+  from {
+    --b24ui-scroll-shadow-end: 1;
+  }
+
+  to {
+    --b24ui-scroll-shadow-end: 0;
+  }
+}
+
+/* A finished edge animation can retain its value after content shrinks.
+ * Gate both edges on a live timeline without forwards fill. */
+@property --b24ui-scroll-active {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes b24ui-scroll-active {
+  from, to {
+    --b24ui-scroll-active: 1;
+  }
+}

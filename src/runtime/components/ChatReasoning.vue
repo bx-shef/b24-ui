@@ -76,7 +76,6 @@ import { CollapsibleRoot, CollapsibleTrigger, CollapsibleContent } from 'reka-ui
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { omitUnsafeAttrs } from '../utils'
 import { useLocale } from '../composables/useLocale'
-import { useScrollShadow } from '../composables/useScrollShadow'
 import { tv } from '../utils/tv'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24ChatShimmer from './ChatShimmer.vue'
@@ -190,7 +189,6 @@ const hasContent = computed(() => !!props.text || props.streaming)
 const chevronIconName = computed(() => props.chevronIcon || icons.chevronDown)
 
 const bodyRef = useTemplateRef('bodyRef')
-const { style: scrollShadowStyle } = useScrollShadow(bodyRef)
 
 watch(() => props.text, () => {
   if (!props.streaming || !bodyRef.value) return
@@ -252,7 +250,7 @@ watch(() => props.text, () => {
     </CollapsibleTrigger>
 
     <CollapsibleContent data-slot="content" :class="b24ui.content({ class: props.b24ui?.content })">
-      <div ref="bodyRef" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body })" :style="scrollShadowStyle">
+      <div ref="bodyRef" data-slot="body" :class="b24ui.body({ class: props.b24ui?.body })">
         <slot :open="isOpen">
           {{ props.text }}
         </slot>
