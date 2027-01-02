@@ -81,6 +81,14 @@ export default defineTheme({
         actions: 'items-start mt-2'
       }
     },
+    // Air's size-6 icon is taller than the first line. Keep multiline content below that line.
+    titleIcon: {
+      true: {
+        icon: 'self-start',
+        wrapper: 'self-start',
+        title: 'pt-[max(0px,calc((--spacing(6)_-_1lh)/2))]'
+      }
+    },
     title: {
       true: {
         description: 'mt-1'

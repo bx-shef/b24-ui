@@ -124,7 +124,8 @@ const rootProps = useForwardProps(props, ['as', 'defaultOpen', 'open', 'duration
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.toast)({
   color: props.color,
   orientation: props.orientation,
-  title: !!props.title || !!slots.title
+  title: !!props.title || !!slots.title,
+  titleIcon: !!props.icon && !slots.leading && (!!props.title || !!slots.title)
 }))
 
 const rootRef = useTemplateRef('rootRef')

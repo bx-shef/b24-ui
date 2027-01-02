@@ -111,7 +111,8 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.alert)({
   inverted: Boolean(props.inverted),
   size: props.size,
   orientation: props.orientation,
-  title: !!props.title || !!slots.title
+  title: !!props.title || !!slots.title,
+  titleIcon: !!props.icon && !slots.leading && (!!props.title || !!slots.title)
 }))
 </script>
 
