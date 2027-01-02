@@ -105,11 +105,11 @@ export default defineTheme({
         image: 'opacity-50'
       },
       error: {
-        root: 'border-(--ui-color-accent-main-alert)/30',
+        root: 'border-(--ui-color-design-outline-alert-stroke)',
         leading: [
-          'bg-(--ui-color-accent-main-alert)/10',
-          'text-(--ui-color-accent-main-alert)',
-          'outline-(--ui-color-accent-main-alert)/30'
+          'bg-(--ui-color-design-tinted-alert-bg)',
+          'text-(--ui-color-tinted-alert-icon)',
+          'outline-(--ui-color-design-outline-alert-stroke)'
         ].join(' '),
         image: 'opacity-50',
         description: 'text-(--ui-color-accent-main-alert)'

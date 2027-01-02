@@ -1,0 +1,18 @@
+@layer theme {
+  /* Resolve at the nearest Air context, including light islands inside dark pages. */
+  :root,
+  :host,
+  .light,
+  .base-mode {
+    --ui-color-tinted-alert-label: var(--ui-color-accent-soft-element-red);
+    --ui-color-tinted-alert-icon: var(--ui-color-accent-soft-element-red);
+  }
+
+  .dark,
+  .dark .base-mode,
+  .edge-light,
+  .edge-dark {
+    --ui-color-tinted-alert-label: var(--ui-color-design-tinted-alert-content);
+    --ui-color-tinted-alert-icon: var(--ui-color-design-tinted-alert-content-icon);
+  }
+}
