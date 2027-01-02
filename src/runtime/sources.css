@@ -42,3 +42,41 @@
   --divide-color-accented: var(--ui-color-divider-accent);
   --divide-color-bg: var(--ui-color-bg-content-primary);
 }
+
+/* A fade on the edges of a scroll container that has more to scroll, read from
+   its own scroll timeline, so it is there on the first paint and needs no script.
+   An edge that is reached stays sharp, and an element that doesn't overflow has
+   no timeline, so no fade. It masks the content, so it works on any background.
+   Without scroll-driven animations the edges stay sharp. `--b24ui-scroll-shadow-size`
+   sets the depth, the keyframes and `@property` rules live in `keyframes.css`.
+   The duration is not left out: Lightning CSS writes the shorthand out with `0s`,
+   which makes each fade jump to its last keyframe. */
+@utility scroll-shadow-y {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(to bottom, transparent, #000 calc(var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-start) * var(--b24ui-scroll-active)), #000 calc(100% - var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-end) * var(--b24ui-scroll-active)), transparent);
+    animation: b24ui-scroll-shadow-start 1ms linear both, b24ui-scroll-shadow-end 1ms linear both, b24ui-scroll-active 1ms linear;
+    animation-timeline: scroll(self y);
+    animation-range: 0% var(--b24ui-scroll-shadow-size, 24px), calc(100% - var(--b24ui-scroll-shadow-size, 24px)) 100%, 0% 100%;
+  }
+}
+
+/* Inherit the nearest explicit direction. Lightning CSS can rewrite :dir()
+   to language selectors, which are unrelated to the direction of a nested UI. */
+@layer base {
+  :where([dir="rtl"]) {
+    --b24ui-scroll-direction: to left;
+  }
+
+  :where([dir="ltr"]) {
+    --b24ui-scroll-direction: to right;
+  }
+}
+
+@utility scroll-shadow-x {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(var(--b24ui-scroll-direction, to right), transparent, #000 calc(var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-start) * var(--b24ui-scroll-active)), #000 calc(100% - var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-end) * var(--b24ui-scroll-active)), transparent);
+    animation: b24ui-scroll-shadow-start 1ms linear both, b24ui-scroll-shadow-end 1ms linear both, b24ui-scroll-active 1ms linear;
+    animation-timeline: scroll(self inline);
+    animation-range: 0% var(--b24ui-scroll-shadow-size, 24px), calc(100% - var(--b24ui-scroll-shadow-size, 24px)) 100%, 0% 100%;
+  }
+}

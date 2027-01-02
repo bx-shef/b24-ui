@@ -24,6 +24,11 @@ export default defineTheme({
         item: ''
       }
     },
+    shadow: {
+      true: {
+        root: 'data-[orientation=vertical]:scroll-shadow-y data-[orientation=horizontal]:scroll-shadow-x'
+      }
+    },
     externalScroll: {
       true: {
         root: 'overflow-visible'

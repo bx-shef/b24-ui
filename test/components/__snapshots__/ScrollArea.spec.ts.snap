@@ -36,6 +36,16 @@ exports[`ScrollArea > renders with default slot correctly 1`] = `
 </div>"
 `;
 
+exports[`ScrollArea > renders with horizontal shadow correctly 1`] = `
+"<div data-slot="root" data-orientation="horizontal" class="relative overflow-x-auto overflow-y-hidden data-[orientation=vertical]:scroll-shadow-y data-[orientation=horizontal]:scroll-shadow-x">
+  <div data-slot="viewport" class="relative flex flex-row">
+    <div data-slot="item" class=""></div>
+    <div data-slot="item" class=""></div>
+    <div data-slot="item" class=""></div>
+  </div>
+</div>"
+`;
+
 exports[`ScrollArea > renders with items correctly 1`] = `
 "<div data-slot="root" data-orientation="vertical" class="relative overflow-y-auto overflow-x-hidden">
   <div data-slot="viewport" class="relative flex flex-col">
@@ -67,7 +77,17 @@ exports[`ScrollArea > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`ScrollArea > renders with shadow correctly 1`] = `
-"<div data-slot="root" data-orientation="vertical" class="relative overflow-y-auto overflow-x-hidden">
+"<div data-slot="root" data-orientation="vertical" class="relative overflow-y-auto overflow-x-hidden data-[orientation=vertical]:scroll-shadow-y data-[orientation=horizontal]:scroll-shadow-x">
+  <div data-slot="viewport" class="relative flex flex-col">
+    <div data-slot="item" class=""></div>
+    <div data-slot="item" class=""></div>
+    <div data-slot="item" class=""></div>
+  </div>
+</div>"
+`;
+
+exports[`ScrollArea > renders with shadow size correctly 1`] = `
+"<div data-slot="root" data-orientation="vertical" class="relative overflow-y-auto overflow-x-hidden data-[orientation=vertical]:scroll-shadow-y data-[orientation=horizontal]:scroll-shadow-x" style="--b24ui-scroll-shadow-size: 12px;">
   <div data-slot="viewport" class="relative flex flex-col">
     <div data-slot="item" class=""></div>
     <div data-slot="item" class=""></div>

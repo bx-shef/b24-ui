@@ -26,7 +26,7 @@ export default defineTheme({
     label: 'truncate motion-reduce:text-label motion-reduce:group-disabled:text-muted [--ui-color-design-plain-na-content-secondary:color-mix(in_srgb,var(--b24ui-typography-label-color)_90%,transparent)]',
     trailingIcon: 'size-4 shrink-0 group-data-[state=open]:rotate-180 transition-transform duration-200 motion-reduce:transition-none',
     content: 'motion-safe:data-[state=open]:animate-[collapsible-down_200ms_var(--ease-out)] motion-safe:data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)] overflow-hidden',
-    body: 'max-h-50 pt-2 overflow-y-auto text-sm text-dimmed whitespace-pre-wrap'
+    body: 'max-h-50 pt-2 overflow-y-auto scroll-shadow-y text-sm text-dimmed whitespace-pre-wrap'
   },
   variants: {
     chevron: {

@@ -44,7 +44,7 @@ export default defineTheme({
       'motion-safe:data-[state=closed]:animate-[collapsible-up_200ms_var(--ease-out)]',
       'overflow-hidden',
       'focus:outline-none',
-      'lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-thin lg:scrollbar-transparent'
+      'lg:min-h-[min(var(--list-height,8rem),16rem)] lg:overflow-y-auto lg:scrollbar-thin lg:scrollbar-transparent lg:scroll-shadow-y'
     ].join(' '),
     list: 'min-w-0',
     listWithChildren: 'ms-[12px]',

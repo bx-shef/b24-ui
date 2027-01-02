@@ -32,8 +32,8 @@ class: 'h-[252px]'
 ---
 ::
 
-::note{to="/docs/composables/use-scroll-shadow/"}
-Тело блока использует композабл `useScrollShadow`: при переполнении по краям появляются затухающие тени.
+::note{to="/docs/getting-started/theme/design-system/#scroll-shadow"}
+Когда содержимое не помещается, класс `scroll-shadow-y` добавляет затухание со стороны скрытого текста.
 ::
 
 ### Текст {#text}
