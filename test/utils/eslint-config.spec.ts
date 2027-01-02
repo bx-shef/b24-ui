@@ -118,6 +118,12 @@ describe('@bxshefby/b24ui-nuxt/eslint', { timeout: 120_000 }, () => {
       expect(messages).toEqual([expect.stringContaining('Use `text-muted` or `text-description` or `text-label` instead')])
     })
 
+    it('distinguishes numeric utilities and font sizes from Air shades', async () => {
+      const messages = restricted(await lint(vue('<div class="bg-cover bg-linear-50 hover:bg-linear-50/oklab bg-conic-50 outline-offset-50 md:-outline-offset-50! ring-offset-50 border-spacing-50 border-spacing-x-50 border-x-50 divide-x-50 text-base bg-base-50" />'), 'a.vue'))
+
+      expect(messages).toEqual([expect.stringContaining('Use `bg-muted` instead')])
+    })
+
     it('catches the air `base` palette like `gray`, but not the `text-base` font size', async () => {
       const messages = restricted(await lint(vue('<div class="bg-base-50 text-base text-base-900 bg-base-700" />'), 'a.vue'))
 
