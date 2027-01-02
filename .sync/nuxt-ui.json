@@ -5592,26 +5592,26 @@
       "summary": "feat(theme)!: replace `useScrollShadow` with `scroll-shadow` utilities (#7546)"
     },
     "9a4e6ea778a04073107de030a2f99fd18bad7873": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 959,
+      "b24ui_sha": "d6cda6457d46f41cdf1c2de9a0eb76297986a5dd",
       "decision": "no-op",
       "summary": "chore: re-apply v5 slot conventions after v4 sync"
     },
     "60ea889a3babab917c8adcf70e665e434266fc94": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 959,
+      "b24ui_sha": "d6cda6457d46f41cdf1c2de9a0eb76297986a5dd",
       "decision": "no-op",
       "summary": "fix: carry the v4 changes over to the v5 conventions after sync"
     },
     "38065a6578ec008e09a944b13585900f25545688": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 959,
+      "b24ui_sha": "d6cda6457d46f41cdf1c2de9a0eb76297986a5dd",
       "decision": "no-op",
       "summary": "test: carry the v4 specs over to the v5 slot names after sync"
     },
     "b43f499b56b516b9264841e4492c0a7b867c6b1e": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 959,
+      "b24ui_sha": "d6cda6457d46f41cdf1c2de9a0eb76297986a5dd",
       "decision": "port",
       "summary": "feat(components)!: pill controls follow radius (#7596)"
     }
