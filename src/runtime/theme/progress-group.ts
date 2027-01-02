@@ -11,7 +11,7 @@ export default defineTheme({
     root: 'gap-2',
     base: [
       'flex overflow-hidden',
-      'rounded-(--ui-border-radius-pill)',
+      'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]',
       'bg-(--ui-color-base-5)'
     ].join(' '),
     segment: 'duration-200 ease-out motion-reduce:transition-none',

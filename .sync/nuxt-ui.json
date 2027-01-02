@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "6071805811782fc1a23a22aa78f072781c203b60",
+  "cursor": "b43f499b56b516b9264841e4492c0a7b867c6b1e",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5586,10 +5586,34 @@
       "summary": "docs(theme): put the grid view on `bg-tint` (#7588)"
     },
     "6071805811782fc1a23a22aa78f072781c203b60": {
+      "pr": 958,
+      "b24ui_sha": "455dba1a54b04589f26dbd6044f2fe47aee6b505",
+      "decision": "port",
+      "summary": "feat(theme)!: replace `useScrollShadow` with `scroll-shadow` utilities (#7546)"
+    },
+    "9a4e6ea778a04073107de030a2f99fd18bad7873": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "chore: re-apply v5 slot conventions after v4 sync"
+    },
+    "60ea889a3babab917c8adcf70e665e434266fc94": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "fix: carry the v4 changes over to the v5 conventions after sync"
+    },
+    "38065a6578ec008e09a944b13585900f25545688": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "test: carry the v4 specs over to the v5 slot names after sync"
+    },
+    "b43f499b56b516b9264841e4492c0a7b867c6b1e": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "feat(theme)!: replace `useScrollShadow` with `scroll-shadow` utilities (#7546)"
+      "summary": "feat(components)!: pill controls follow radius (#7596)"
     }
   }
 }
