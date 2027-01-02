@@ -680,9 +680,20 @@ export function isUnsafeProseLink(value: unknown): boolean {
   return /^(?:javascript|vbscript):/i.test(normalized)
 }
 
+/**
+ * Keep primitive fallthrough attributes from Markdown and Vue's class, style
+ * and merged event handlers. Only declared props may carry structured data.
+ */
+export function omitObjectAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) =>
+    key === 'class' || key === 'style' || value == null || typeof value !== 'object'
+    || (/^on[^a-z]/.test(key) && Array.isArray(value) && value.length > 0 && value.every(item => typeof item === 'function'))
+  ))
+}
+
 /** Fallthrough attributes can also supply a URL, including HTML's case-insensitive href. */
 export function omitUnsafeProseLinkAttrs(attrs: Record<string, unknown>): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(attrs).filter(([key, value]) => !['href', 'to'].includes(key.toLowerCase()) || !isUnsafeProseLink(value)))
+  return Object.fromEntries(Object.entries(omitObjectAttrs(attrs)).filter(([key, value]) => !['href', 'to'].includes(key.toLowerCase()) || !isUnsafeProseLink(value)))
 }
 
 /** Markdown data cannot supply a render function or a Vue built-in symbol. */

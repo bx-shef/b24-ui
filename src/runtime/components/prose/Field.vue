@@ -41,8 +41,10 @@ export interface ProseFieldSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
-import { isUnsafeAs } from '../../utils'
+import { omitObjectAttrs, isUnsafeAs } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseFieldProps>()
 const slots = defineSlots<ProseFieldSlots>()
@@ -57,7 +59,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.fi
 </script>
 
 <template>
-  <Primitive :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+  <Primitive v-bind="omitObjectAttrs($attrs)" :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
     <div data-slot="container" :class="b24ui.container({ class: props.b24ui?.container })">
       <span v-if="props.name" data-slot="name" :class="b24ui.name({ class: props.b24ui?.name })">
         {{ props.name }}

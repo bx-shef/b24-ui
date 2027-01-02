@@ -46,7 +46,7 @@ import { VisuallyHidden } from 'reka-ui'
 import { useClipboard } from '@vueuse/core'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { extractPromptText, resolveIcon } from '../../utils'
+import { omitObjectAttrs, extractPromptText, resolveIcon } from '../../utils'
 import { tv } from '../../utils/tv'
 import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Button from '../Button.vue'
@@ -113,7 +113,7 @@ function openInClaude() {
 </script>
 
 <template>
-  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })" v-bind="$attrs">
+  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })" v-bind="omitObjectAttrs($attrs)">
     <Component
       :is="props.icon"
       v-if="props.icon"

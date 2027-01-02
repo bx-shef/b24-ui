@@ -25,8 +25,10 @@ export interface ProseFieldGroupSlots {
 import { computed } from 'vue'
 import { Primitive } from 'reka-ui'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
-import { isUnsafeAs } from '../../utils'
+import { omitObjectAttrs, isUnsafeAs } from '../../utils'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseFieldGroupProps>()
 
@@ -42,7 +44,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.fi
 </script>
 
 <template>
-  <Primitive :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
+  <Primitive v-bind="omitObjectAttrs($attrs)" :as="typeof props.as === 'string' && !isUnsafeAs(props.as) ? props.as : undefined" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot />
   </Primitive>
 </template>

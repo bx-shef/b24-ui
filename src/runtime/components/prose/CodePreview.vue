@@ -18,9 +18,12 @@ export interface ProseCodePreviewSlots {
 </script>
 
 <script setup lang="ts">
+import { omitObjectAttrs } from '../../utils'
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseCodePreviewProps>()
 const slots = defineSlots<ProseCodePreviewSlots>()
@@ -35,7 +38,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.co
 </script>
 
 <template>
-  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+  <div v-bind="omitObjectAttrs($attrs)" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
     <div data-slot="preview" :class="b24ui.preview({ class: [props.b24ui?.preview] })">
       <slot />
     </div>

@@ -17,10 +17,13 @@ export interface ProseIconProps {
 </script>
 
 <script setup lang="ts">
+import { omitObjectAttrs } from '../../utils'
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24Icon from '../Icon.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseIconProps>()
 
@@ -34,5 +37,5 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.ic
 </script>
 
 <template>
-  <B24Icon :name="props.name" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })" />
+  <B24Icon v-bind="omitObjectAttrs($attrs)" :name="props.name" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })" />
 </template>

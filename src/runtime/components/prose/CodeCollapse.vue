@@ -38,12 +38,15 @@ export interface ProseCodeCollapseSlots {
 </script>
 
 <script setup lang="ts">
+import { omitObjectAttrs } from '../../utils'
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
 import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Button from '../Button.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const icons = useThemeIcons()
 
@@ -66,7 +69,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.co
 </script>
 
 <template>
-  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+  <div v-bind="omitObjectAttrs($attrs)" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
     <slot />
 
     <div data-slot="footer" :class="b24ui.footer({ class: props.b24ui?.footer })">

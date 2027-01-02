@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { AvatarProps } from '../Avatar.vue'
 import type { VNode } from 'vue'
 import type { AppConfig } from '@nuxt/schema'
 import theme from '#build/b24ui/prose/badge'
@@ -6,7 +7,10 @@ import type { ComponentConfig } from '../../types/tv'
 
 type ProseBadge = ComponentConfig<typeof theme, AppConfig, 'badge', 'b24ui.prose'>
 
+const avatarKeys = ['src', 'alt', 'icon', 'text', 'size', 'color', 'class', 'b24ui'] as const satisfies readonly (keyof AvatarProps)[]
+
 export interface ProseBadgeProps {
+  avatar?: Pick<AvatarProps, typeof avatarKeys[number]>
   class?: any
   b24ui?: { base?: any }
 }
@@ -17,11 +21,11 @@ export interface ProseBadgeSlots {
 </script>
 
 <script setup lang="ts">
+import { omitObjectAttrs } from '../../utils'
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24Badge from '../Badge.vue'
-import type { AvatarProps } from '../Avatar.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -37,9 +41,9 @@ const appConfig = useThemeConfig() as ProseBadge['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.badge))
 
-const avatarKeys = ['src', 'alt', 'icon', 'text', 'size', 'color', 'class', 'b24ui'] as const satisfies readonly (keyof AvatarProps)[]
-
-function badgeAttrs({ avatar, ...attrs }: Record<string, unknown>) {
+function badgeAttrs(input: Record<string, unknown>) {
+  const attrs = omitObjectAttrs(input)
+  const avatar = props.avatar
   if (!avatar || typeof avatar !== 'object' || Array.isArray(avatar)) return attrs
 
   const values = avatar as AvatarProps

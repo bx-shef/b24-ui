@@ -12,9 +12,12 @@ export interface ProseHrProps {
 </script>
 
 <script setup lang="ts">
+import { omitObjectAttrs } from '../../utils'
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseHrProps>()
 
@@ -28,5 +31,5 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.hr
 </script>
 
 <template>
-  <hr data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
+  <hr v-bind="omitObjectAttrs($attrs)" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
 </template>

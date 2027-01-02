@@ -54,7 +54,7 @@ import { TreeRoot, TreeItem } from 'reka-ui'
 import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import { isAppComponent } from '../../utils'
+import { omitObjectAttrs, isAppComponent } from '../../utils'
 import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24CodeIcon from './CodeIcon.vue'
 
@@ -279,7 +279,7 @@ onBeforeUpdate(() => rerenderCount.value++)
     </li>
   </DefineTreeTemplate>
 
-  <div v-bind="$attrs" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
+  <div v-bind="omitObjectAttrs($attrs)" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
     <TreeRoot
       v-model="model"
       v-model:expanded="expanded"

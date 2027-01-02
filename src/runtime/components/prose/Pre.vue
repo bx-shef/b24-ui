@@ -46,7 +46,7 @@ import { useClipboard } from '@vueuse/core'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
 import { tv } from '../../utils/tv'
-import { omit } from '../../utils'
+import { omitObjectAttrs, omit } from '../../utils'
 import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24CodeIcon from './CodeIcon.vue'
 import B24Button from '../Button.vue'
@@ -102,7 +102,7 @@ async function copyCode() {
 </script>
 
 <template>
-  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root], filename: !!props.filename })" v-bind="$attrs.role === 'tabpanel' ? $attrs : omit($attrs, ['tabindex'])">
+  <div data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root], filename: !!props.filename })" v-bind="omitObjectAttrs($attrs.role === 'tabpanel' ? $attrs : omit($attrs, ['tabindex']))">
     <div v-if="props.filename && !props.hideHeader" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
       <B24CodeIcon :icon="props.icon" :filename="props.filename" data-slot="icon" :class="b24ui.icon({ class: props.b24ui?.icon })" />
 

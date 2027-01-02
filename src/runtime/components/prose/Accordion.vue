@@ -9,6 +9,7 @@ import type { ComponentConfig } from '../../types/tv'
 type ProseAccordion = ComponentConfig<typeof theme, AppConfig, 'accordion', 'b24ui.prose'>
 
 export interface ProseAccordionProps {
+  defaultValue?: string | string[]
   type?: 'single' | 'multiple'
   class?: any
   b24ui?: ProseAccordion['slots'] & AccordionProps['b24ui']
@@ -22,7 +23,7 @@ export interface ProseAccordionSlots {
 <script setup lang="ts">
 import { computed, ref, onBeforeUpdate } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
-import { omit, transformUI } from '../../utils'
+import { omitObjectAttrs, omit, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import B24Accordion from '../Accordion.vue'
 
@@ -31,6 +32,7 @@ defineOptions({ inheritAttrs: false })
 const _props = withDefaults(defineProps<ProseAccordionProps>(), {
   type: 'multiple'
 })
+const model = defineModel<string | string[]>()
 const slots = defineSlots<ProseAccordionSlots>()
 
 const props = useComponentProps('prose.accordion', _props, theme)
@@ -73,12 +75,14 @@ onBeforeUpdate(() => rerenderCount.value++)
 
 <template>
   <B24Accordion
+    v-model="model"
+    :default-value="props.defaultValue"
     :type="props.type"
     :items="items"
     :unmount-on-hide="false"
     :class="props.class"
     :b24ui="transformUI(b24ui(), props.b24ui)"
-    v-bind="omit($attrs, ['items'])"
+    v-bind="omitObjectAttrs(omit($attrs, ['items']))"
   >
     <template #content="{ item }">
       <component :is="item.component" />

@@ -33,7 +33,7 @@ export interface ProseCardSlots {
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
-import { isUnsafeProseLink, omitUnsafeProseLinkAttrs } from '../../utils'
+import { omitObjectAttrs, isUnsafeProseLink, omitUnsafeProseLinkAttrs } from '../../utils'
 import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Link from '../Link.vue'
 
@@ -81,7 +81,7 @@ const iconFromIconName = computed(() => {
 </script>
 
 <template>
-  <div v-bind="!linkTo ? $attrs : {}" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
+  <div v-bind="!linkTo ? omitObjectAttrs($attrs) : {}" data-slot="base" :class="b24ui.base({ class: [props.b24ui?.base, props.class] })">
     <B24Link
       v-if="linkTo"
       :aria-label="ariaLabel"
