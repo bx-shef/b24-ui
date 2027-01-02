@@ -37,7 +37,7 @@ export interface ToastProps extends Pick<ToastRootProps, 'defaultOpen' | 'open' 
   orientation?: Toast['variants']['orientation']
   /**
    * Display a close button to dismiss the toast.
-   * `{ size: 'sm', color: 'air-tertiary' }`{lang="ts"}
+   * `{ size: 'xs', color: 'air-tertiary-no-accent' }`{lang="ts"}
    * @defaultValue true
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
@@ -249,8 +249,8 @@ defineExpose({
           <B24Button
             v-if="props.close"
             :icon="props.closeIcon || icons.close"
-            size="sm"
-            color="air-tertiary"
+            size="xs"
+            color="air-tertiary-no-accent"
             :aria-label="t('toast.close')"
             v-bind="(typeof props.close === 'object' ? props.close : {})"
             data-slot="close"

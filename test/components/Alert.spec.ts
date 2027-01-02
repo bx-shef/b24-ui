@@ -21,6 +21,7 @@ describe('Alert', () => {
     ['with orientation vertical', { props: { ...props, icon: SignIcon, description: 'This is a description', actions: [{ label: 'Action' }], orientation: 'vertical' as const } }],
     ['with orientation horizontal', { props: { ...props, icon: SignIcon, description: 'This is a description', actions: [{ label: 'Action' }], orientation: 'horizontal' as const } }],
     ['with close', { props: { ...props, close: true } }],
+    ['with close size override', { props: { ...props, close: { size: 'md' as const } } }],
     ['with closeIcon', { props: { ...props, close: true, closeIcon: Cross30Icon } }],
     [`with success`, { props: { ...props, color: 'air-primary-success' as const } }],
     ['with as', { props: { ...props, as: 'article' } }],

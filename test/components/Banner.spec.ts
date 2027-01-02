@@ -15,6 +15,7 @@ describe('Banner', () => {
     ['with title', { props: { ...props, title: 'Title' } }],
     ['with icon', { props: { ...props, title: 'Title', icon: SignIcon } }],
     ['with close', { props: { ...props, close: true } }],
+    ['with close size override', { props: { ...props, close: { size: 'md' as const } } }],
     ['with actions', { props: { ...props, title: 'Title', icon: SignIcon, actions: [{ label: 'Learn more', icon: Cross30Icon }] } }],
     ['with to', { props: { ...props, to: '/getting-started' } }],
     ['with target', { props: { ...props, to: 'https://github.com/bitrix24/b24ui/', target: '_blank' } }],

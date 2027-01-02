@@ -121,6 +121,27 @@ exports[`Banner > renders with close correctly 1`] = `
       <!--v-if-->
       <!--v-if-->
     </div>
+    <div data-slot="right" class="lg:flex-1 flex items-center justify-end"><button type="button" data-slot="close" aria-label="Close" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-[var(--b24ui-disabled-opacity,30%)] aria-disabled:opacity-[var(--b24ui-disabled-opacity,30%)] transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-plain-no-accent ui-btn-xs rounded-(--ui-btn-radius) normal-case --air w-(--ui-btn-height) [--ui-btn-color:var(--b24ui-color)] hover:bg-(--ui-color-base-white-fixed)/10 focus-visible:bg-(--ui-color-base-white-fixed)/10 -me-1.5 lg:me-0">
+        <!--v-if-->
+        <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) h-(--ui-btn-height) ps-[4px] pe-[4px]"><span class="iconify i-bx24:outline-cross-m text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size)" aria-hidden="true" data-slot="leadingIcon"></span>
+          <!--v-if-->
+          <!--v-if-->
+        </div>
+      </button></div>
+  </div>
+</div>"
+`;
+
+exports[`Banner > renders with close size override correctly 1`] = `
+"<div class="banner relative z-50 w-full bg-(--b24ui-background) transition-colors style-filled-alert" data-banner-id="banner-banner" data-slot="root">
+  <!--v-if-->
+  <div class="w-full max-w-(--b24ui-container-width) mx-auto px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] lg:px-[var(--b24ui-gutter,calc(var(--spacing)*8))] flex items-center justify-between gap-3 h-12" data-slot="container">
+    <div data-slot="left" class="hidden lg:flex-1 lg:flex lg:items-center"></div>
+    <div data-slot="center" class="flex items-center gap-1.5 min-w-0">
+      <!--v-if-->
+      <!--v-if-->
+      <!--v-if-->
+    </div>
     <div data-slot="right" class="lg:flex-1 flex items-center justify-end"><button type="button" data-slot="close" aria-label="Close" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-[var(--b24ui-disabled-opacity,30%)] aria-disabled:opacity-[var(--b24ui-disabled-opacity,30%)] transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-plain-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air w-(--ui-btn-height) [--ui-btn-color:var(--b24ui-color)] hover:bg-(--ui-color-base-white-fixed)/10 focus-visible:bg-(--ui-color-base-white-fixed)/10 -me-1.5 lg:me-0">
         <!--v-if-->
         <div data-slot="baseLine" class="w-full inline-flex items-center justify-center gap-(--ui-btn-icon-space) h-(--ui-btn-height) ps-[4px] pe-[4px]"><span class="iconify i-bx24:outline-cross-m text-(--ui-btn-color) shrink-0 size-(--ui-btn-icon-size)" aria-hidden="true" data-slot="leadingIcon"></span>

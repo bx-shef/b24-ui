@@ -52,7 +52,7 @@ export interface AlertProps {
   actions?: ButtonProps[]
   /**
    * Display a close button to dismiss the alert.
-   * `{ size: 'md', color: 'air-tertiary-no-accent' }`{lang="ts"}
+   * `{ size: 'xs', color: 'air-tertiary-no-accent' }`{lang="ts"}
    * @emits 'update:open'
    * @defaultValue false
    */
@@ -157,7 +157,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.alert)({
         <B24Button
           v-if="props.close"
           :icon="props.closeIcon || icons.close"
-          size="md"
+          size="xs"
           color="air-tertiary-no-accent"
           :aria-label="t('alert.close')"
           v-bind="(typeof props.close === 'object' ? props.close : {})"
