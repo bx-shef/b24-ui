@@ -5,7 +5,7 @@ import { localeContextInjectionKey } from '../composables/useLocale'
 // Read the same reactive provider during SSR and hydration, including portals.
 export function useSideDirection() {
   const locale = inject(localeContextInjectionKey, undefined)
-  return computed(() => locale?.value?.dir ?? 'ltr')
+  return computed(() => locale?.value?.dir)
 }
 
 // Air's older flex/grid variants already mirror with the document direction.
@@ -18,7 +18,7 @@ export function resolveSide<T>(side: T, dir: 'ltr' | 'rtl' = 'ltr'): Exclude<T, 
 
 type Corner = `${'top' | 'bottom'}-${'start' | 'end'}`
 
-export function resolveCorner<T>(position: T, dir: 'ltr' | 'rtl'): Exclude<T, Corner> | `${'top' | 'bottom'}-${'left' | 'right'}` {
+export function resolveCorner<T>(position: T, dir: 'ltr' | 'rtl' = 'ltr'): Exclude<T, Corner> | `${'top' | 'bottom'}-${'left' | 'right'}` {
   switch (position) {
     case 'top-start': return dir === 'rtl' ? 'top-right' : 'top-left'
     case 'top-end': return dir === 'rtl' ? 'top-left' : 'top-right'

@@ -67,6 +67,12 @@ describe('logical sides', () => {
     wrapper.unmount()
   })
 
+  it('inherits the document direction without an app locale', async () => {
+    const wrapper = await mountSuspended(Toaster, { props: { position: 'top-right', portal: false } })
+    expect(wrapper.get('[data-slot="viewport"]').attributes('dir')).toBeUndefined()
+    wrapper.unmount()
+  })
+
   it.each([en, ar])('aligns overlay and swipe direction in $dir', async (locale) => {
     const global = { provide: { [localeContextInjectionKey]: ref(locale) } }
     const start = locale.dir === 'rtl' ? 'right' : 'left'
