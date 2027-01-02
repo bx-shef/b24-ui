@@ -60,17 +60,23 @@
   }
 }
 
-/* The inline axis, so the start fade moves to the right in RTL. Include the explicit
-   direction attribute: Lightning CSS rewrites a lone `:dir(rtl)` to a list of `:lang()`. */
+/* Inherit the nearest explicit direction. Lightning CSS can rewrite :dir()
+   to language selectors, which are unrelated to the direction of a nested UI. */
+@layer base {
+  :where([dir="rtl"]) {
+    --b24ui-scroll-direction: to left;
+  }
+
+  :where([dir="ltr"]) {
+    --b24ui-scroll-direction: to right;
+  }
+}
+
 @utility scroll-shadow-x {
   @supports (animation-timeline: scroll()) {
-    mask-image: linear-gradient(to right, transparent, #000 calc(var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-start) * var(--b24ui-scroll-active)), #000 calc(100% - var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-end) * var(--b24ui-scroll-active)), transparent);
+    mask-image: linear-gradient(var(--b24ui-scroll-direction, to right), transparent, #000 calc(var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-start) * var(--b24ui-scroll-active)), #000 calc(100% - var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-end) * var(--b24ui-scroll-active)), transparent);
     animation: b24ui-scroll-shadow-start 1ms linear both, b24ui-scroll-shadow-end 1ms linear both, b24ui-scroll-active 1ms linear;
     animation-timeline: scroll(self inline);
     animation-range: 0% var(--b24ui-scroll-shadow-size, 24px), calc(100% - var(--b24ui-scroll-shadow-size, 24px)) 100%, 0% 100%;
-
-    &:where(:dir(rtl), [dir='rtl']) {
-      mask-image: linear-gradient(to left, transparent, #000 calc(var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-start) * var(--b24ui-scroll-active)), #000 calc(100% - var(--b24ui-scroll-shadow-size, 24px) * var(--b24ui-scroll-shadow-end) * var(--b24ui-scroll-active)), transparent);
-    }
   }
 }
