@@ -100,7 +100,7 @@ describe('ToggleGroup', () => {
 
       expect(buttons[0]!.classes()).toContain(first)
       for (const button of buttons) {
-        expect(button.classes()).toEqual(expect.arrayContaining(['data-[state=on]:z-1', 'focus-visible:z-2']))
+        expect(button.classes()).toEqual(expect.arrayContaining(['data-[state=on]:z-[1]', 'focus-visible:z-[2]']))
       }
       expect(buttons[buttons.length - 1]!.classes()).toContain(last)
       expect(buttons.every(button => !button.classes().some(cls => /(?:^|:)(?:first|last):rounded/.test(cls)))).toBe(true)
