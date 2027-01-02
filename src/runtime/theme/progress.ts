@@ -60,18 +60,22 @@ export default defineTheme({
     },
     size: {
       xs: {
+        root: '[--ui-control-thickness:1px]',
         status: 'text-(length:--ui-font-size-xs)/(--ui-font-line-height-sm)',
         steps: 'text-(length:--ui-font-size-xs)/(--ui-font-line-height-sm)'
       },
       sm: {
+        root: '[--ui-control-thickness:2px]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         steps: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)'
       },
       md: {
+        root: '[--ui-control-thickness:4px]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         steps: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)'
       },
       lg: {
+        root: '[--ui-control-thickness:6px]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         steps: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)'
       }
@@ -93,12 +97,12 @@ export default defineTheme({
     orientation: {
       horizontal: {
         root: 'w-full flex flex-col',
-        base: 'w-full',
+        base: 'w-full h-(--ui-control-thickness)',
         status: 'flex-row w-(--percent) transition-[width]'
       },
       vertical: {
         root: 'h-full flex flex-row-reverse',
-        base: 'h-full',
+        base: 'h-full w-(--ui-control-thickness)',
         status: 'flex-col min-w-[32px] h-(--percent) transition-[height]'
       }
     },
@@ -125,50 +129,6 @@ export default defineTheme({
         steps: 'items-start',
         status: 'flex-col-reverse'
       }
-    },
-    // endregion ////
-    // region horizontal ////
-    {
-      orientation: 'horizontal',
-      size: 'xs',
-      class: { base: 'h-[2px]' }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'sm',
-      class: { base: 'h-[4px]' }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'md',
-      class: { base: 'h-2' }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'lg',
-      class: { base: 'h-[12px]' }
-    },
-    // endregion ////
-    // region vertical ////
-    {
-      orientation: 'vertical',
-      size: 'xs',
-      class: { base: 'w-[2px]' }
-    },
-    {
-      orientation: 'vertical',
-      size: 'sm',
-      class: { base: 'w-[4px]' }
-    },
-    {
-      orientation: 'vertical',
-      size: 'md',
-      class: { base: 'w-2' }
-    },
-    {
-      orientation: 'vertical',
-      size: 'lg',
-      class: { base: 'w-[12px]' }
     },
     // endregion ////
     // region animation ////

@@ -31,9 +31,9 @@ exports[`Toast > renders with actions correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -71,9 +71,9 @@ exports[`Toast > renders with as correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -110,9 +110,9 @@ exports[`Toast > renders with avatar correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -150,9 +150,9 @@ exports[`Toast > renders with b24ui correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -190,9 +190,9 @@ exports[`Toast > renders with class correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -230,9 +230,9 @@ exports[`Toast > renders with close size override correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -264,9 +264,9 @@ exports[`Toast > renders with close slot correctly 1`] = `
       <div data-slot="actions" class="flex gap-1.5 shrink-0 items-center">
         <!--v-if-->Close slot
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -306,9 +306,9 @@ exports[`Toast > renders with closeIcon correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -346,9 +346,9 @@ exports[`Toast > renders with color success correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled-success w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled-success [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -386,9 +386,9 @@ exports[`Toast > renders with description correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -426,9 +426,9 @@ exports[`Toast > renders with description slot correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -467,9 +467,9 @@ exports[`Toast > renders with icon correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -505,9 +505,9 @@ exports[`Toast > renders with leading slot correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -550,9 +550,9 @@ exports[`Toast > renders with orientation horizontal correctly 1`] = `
             <!--v-if-->
           </div>
         </button></div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -597,9 +597,9 @@ exports[`Toast > renders with orientation vertical correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -637,9 +637,9 @@ exports[`Toast > renders with title correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -677,9 +677,9 @@ exports[`Toast > renders with title slot correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -717,9 +717,9 @@ exports[`Toast > renders with type correctly 1`] = `
           </div>
         </button>
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->
@@ -752,9 +752,9 @@ exports[`Toast > renders without close correctly 1`] = `
         <!--v-if-->
         <!--v-if-->
       </div>
-      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled w-full flex flex-col absolute inset-x-0 bottom-0">
+      <div data-orientation="horizontal" data-slot="progress" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col absolute inset-x-0 bottom-0">
         <!--v-if-->
-        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+        <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="100" aria-label="100%" role="progressbar" data-state="complete" data-value="100" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
           <div data-state="complete" data-value="100" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-0%);"></div>
         </div>
         <!--v-if-->

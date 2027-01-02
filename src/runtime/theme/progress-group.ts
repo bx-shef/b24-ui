@@ -67,24 +67,28 @@ export default defineTheme({
     },
     size: {
       xs: {
+        root: '[--ui-control-thickness:1px]',
         status: 'text-(length:--ui-font-size-xs)/(--ui-font-line-height-sm)',
         list: 'text-(length:--ui-font-size-xs)/(--ui-font-line-height-sm)',
         itemLeadingIcon: 'size-3',
         itemLeadingDot: 'size-1.5'
       },
       sm: {
+        root: '[--ui-control-thickness:2px]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         list: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
       md: {
+        root: '[--ui-control-thickness:4px]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         list: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         itemLeadingIcon: 'size-4',
         itemLeadingDot: 'size-2'
       },
       lg: {
+        root: '[--ui-control-thickness:6px]',
         status: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         list: 'text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)',
         itemLeadingIcon: 'size-5',
@@ -94,58 +98,16 @@ export default defineTheme({
     orientation: {
       horizontal: {
         root: 'w-full flex flex-col',
-        base: 'w-full flex-row',
+        base: 'w-full h-(--ui-control-thickness) flex-row',
         status: 'flex-row w-(--percent) transition-[width]'
       },
       vertical: {
         root: 'h-full flex flex-row-reverse',
-        base: 'h-full flex-col',
+        base: 'h-full w-(--ui-control-thickness) flex-col',
         status: 'flex-col min-w-[32px] h-(--percent) transition-[height]'
       }
     }
   },
-  compoundVariants: [
-    {
-      orientation: 'horizontal',
-      size: 'xs',
-      class: { base: 'h-[2px]' }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'sm',
-      class: { base: 'h-[4px]' }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'md',
-      class: { base: 'h-2' }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'lg',
-      class: { base: 'h-[12px]' }
-    },
-    {
-      orientation: 'vertical',
-      size: 'xs',
-      class: { base: 'w-[2px]' }
-    },
-    {
-      orientation: 'vertical',
-      size: 'sm',
-      class: { base: 'w-[4px]' }
-    },
-    {
-      orientation: 'vertical',
-      size: 'md',
-      class: { base: 'w-2' }
-    },
-    {
-      orientation: 'vertical',
-      size: 'lg',
-      class: { base: 'w-[12px]' }
-    }
-  ],
   defaultVariants: {
     color: 'air-primary',
     size: 'md'
