@@ -20,7 +20,7 @@ export default () => {
         'font-(--ui-font-weight-normal)'
       ].join(' '),
       filter: '',
-      input: 'mx-1 mt-1 min-w-0 shrink-0 self-stretch rounded-(--ui-border-radius-sm) bg-(--ui-color-design-tinted-na-bg) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-(--ui-color-design-outline-focused-stroke)',
+      input: '[&:not(:has(>[data-slot=leading]))>input]:ps-[max(0px,calc(var(--ui-control-px,0.75rem)-0.25rem))] mx-1 mt-1 min-w-0 shrink-0 self-stretch rounded-(--ui-border-radius-sm) bg-(--ui-color-design-tinted-na-bg) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-(--ui-color-design-outline-focused-stroke)',
       focusScope: 'flex flex-col min-h-0 flex-1 focus:outline-none',
       viewport: [
         'relative',

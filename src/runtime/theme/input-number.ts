@@ -12,7 +12,7 @@ export default () => {
 
   return {
     slots: {
-      root: 'isolate relative inline-flex items-center',
+      root: 'isolate relative inline-flex items-center [--b24ui-step:calc(var(--b24ui-number-height)-8px)]',
       base: [
         'w-full py-0 border-0 focus:outline-none',
         'disabled:cursor-not-allowed',
@@ -31,8 +31,8 @@ export default () => {
         'align-middle',
         'text-ellipsis whitespace-nowrap'
       ].join(' '),
-      increment: 'absolute flex items-center',
-      decrement: 'absolute flex items-center',
+      increment: 'absolute flex items-center end-[4px] [&>.ui-btn]:size-full [&>.ui-btn]:p-0 [&>.ui-btn>[data-slot=baseLine]]:px-0 [&>.ui-btn]:[--ui-btn-height:var(--b24ui-step)] [&>.ui-btn]:after:absolute [&>.ui-btn]:after:-inset-x-[4px]',
+      decrement: 'absolute flex items-center [&>.ui-btn]:size-full [&>.ui-btn]:p-0 [&>.ui-btn>[data-slot=baseLine]]:px-0 [&>.ui-btn]:[--ui-btn-height:var(--b24ui-step)] [&>.ui-btn]:after:absolute [&>.ui-btn]:after:-inset-x-[4px]',
       leading: 'absolute start-(--b24ui-number-start) inline-flex items-center pe-1.5 whitespace-nowrap',
       trailing: 'absolute end-(--b24ui-number-end) inline-flex items-center ps-1.5 whitespace-nowrap',
       tag: input.slots.tag
@@ -40,12 +40,12 @@ export default () => {
     variants: {
       ...fieldGroupVariantWithRoot,
       size: {
-        xss: { base: 'px-2 h-[20px] gap-1 text-(length:--ui-font-size-4xs)/[normal]' },
-        xs: { base: 'px-2 h-[24px] gap-1 text-(length:--ui-font-size-xs)/[normal]' },
-        sm: { base: 'px-2.5 h-[28px] gap-1.5 text-(length:--ui-font-size-sm)/[normal]' },
-        md: { base: 'px-2.5 h-[34px] gap-1.5 text-(length:--ui-font-size-lg)/[normal]' },
-        lg: { base: 'px-3 h-[38px] gap-2 text-(length:--ui-font-size-lg)/[normal]' },
-        xl: { base: 'px-3 h-[46px] gap-2 text-(length:--ui-font-size-2xl)/[normal]' }
+        xss: { root: '[--b24ui-number-height:20px]', base: 'px-2 h-[20px] gap-1 text-(length:--ui-font-size-4xs)/[normal]' },
+        xs: { root: '[--b24ui-number-height:24px]', base: 'px-2 h-[24px] gap-1 text-(length:--ui-font-size-xs)/[normal]' },
+        sm: { root: '[--b24ui-number-height:28px]', base: 'px-2.5 h-[28px] gap-1.5 text-(length:--ui-font-size-sm)/[normal]' },
+        md: { root: '[--b24ui-number-height:34px]', base: 'px-2.5 h-[34px] gap-1.5 text-(length:--ui-font-size-lg)/[normal]' },
+        lg: { root: '[--b24ui-number-height:38px]', base: 'px-3 h-[38px] gap-2 text-(length:--ui-font-size-lg)/[normal]' },
+        xl: { root: '[--b24ui-number-height:46px]', base: 'px-3 h-[46px] gap-2 text-(length:--ui-font-size-2xl)/[normal]' }
       },
       color: {
         'air-primary': { base: 'style-filled' },
@@ -93,12 +93,12 @@ export default () => {
       orientation: {
         horizontal: {
           base: 'text-center',
-          increment: 'inset-y-0 end-0 py-0 pe-0 [&>button]:p-1',
-          decrement: 'inset-y-0 start-0 py-0 ps-0 [&>button]:p-1'
+          increment: 'top-[4px] size-(--b24ui-step) [&>.ui-btn]:after:-inset-y-[4px] [&>.ui-btn]:[--ui-btn-icon-size:min(1.25rem,var(--b24ui-step))]',
+          decrement: 'top-[4px] start-[4px] size-(--b24ui-step) [&>.ui-btn]:after:-inset-y-[4px] [&>.ui-btn]:[--ui-btn-icon-size:min(1.25rem,var(--b24ui-step))]'
         },
         vertical: {
-          increment: 'top-1 end-0 pe-1 [&>button]:p-0',
-          decrement: 'bottom-1 end-0 pe-1 [&>button]:p-0'
+          increment: 'top-[4px] [&>.ui-btn]:after:-top-[4px] [&>.ui-btn]:after:bottom-0 w-(--b24ui-step) h-[calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-height:calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-icon-size:calc(var(--b24ui-step)/2)]',
+          decrement: 'bottom-[4px] end-[4px] [&>.ui-btn]:after:-bottom-[4px] [&>.ui-btn]:after:top-0 w-(--b24ui-step) h-[calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-height:calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-icon-size:calc(var(--b24ui-step)/2)]'
         }
       },
       highlight: {
@@ -198,205 +198,13 @@ export default () => {
           base: 'text-start'
         }
       },
-      {
-        orientation: 'horizontal',
-        size: 'xss',
-        class: {
-          increment: '[&>button]:p-[2px] [&>button]:h-[24px] scale-70',
-          decrement: '[&>button]:p-[2px] [&>button]:h-[24px] scale-70'
-        }
-      },
-      {
-        orientation: 'horizontal',
-        size: 'xs',
-        class: {
-          increment: '[&>button]:p-[2px] [&>button]:h-[24px] scale-70',
-          decrement: '[&>button]:p-[2px] [&>button]:h-[24px] scale-70'
-        }
-      },
-      {
-        orientation: 'horizontal',
-        size: 'sm',
-        class: {
-          increment: '[&>button]:p-[2px] scale-70',
-          decrement: '[&>button]:p-[2px] scale-70'
-        }
-      },
-      {
-        orientation: 'horizontal',
-        size: 'md',
-        class: {
-          increment: '[&>button]:p-[2px] scale-60',
-          decrement: '[&>button]:p-[2px] scale-60'
-        }
-      },
-      {
-        orientation: 'horizontal',
-        size: 'lg',
-        class: {
-          increment: '[&>button]:p-[2px] scale-60',
-          decrement: '[&>button]:p-[2px] scale-60'
-        }
-      },
-      {
-        orientation: 'horizontal',
-        size: 'xl',
-        class: {
-          increment: '[&>button]:p-[4px] scale-60',
-          decrement: '[&>button]:p-[4px] scale-60'
-        }
-      },
-      // endregion ////
-      // region orientation:vertical ////
-      {
-        orientation: 'vertical',
-        size: 'xss',
-        class: {
-          increment: 'top-0 pe-0 [&>button]:h-[13px] scale-56',
-          decrement: 'bottom-0 pe-0 [&>button]:h-[13px] scale-56'
-        }
-      },
-      {
-        orientation: 'vertical',
-        size: 'xs',
-        class: {
-          increment: 'top-0 pe-0 [&>button]:h-[13px] scale-80',
-          decrement: 'bottom-0 pe-0 [&>button]:h-[13px] scale-80'
-        }
-      },
-      {
-        orientation: 'vertical',
-        size: 'sm',
-        class: {
-          increment: 'top-0 pe-0 [&>button]:h-[15px] scale-80',
-          decrement: 'bottom-0 pe-0 [&>button]:h-[15px] scale-80'
-        }
-      },
-      {
-        orientation: 'vertical',
-        size: 'md',
-        class: {
-          increment: 'top-0 pe-0 [&>button]:h-4.5 scale-80',
-          decrement: 'bottom-0 pe-0 [&>button]:h-4.5 scale-80'
-        }
-      },
-      {
-        orientation: 'vertical',
-        size: 'lg',
-        class: {
-          increment: '[&>button]:h-[16px] scale-80',
-          decrement: '[&>button]:h-[16px] scale-80'
-        }
-      },
-      {
-        orientation: 'vertical',
-        size: 'xl',
-        class: {
-          increment: '[&>button]:h-[20px] scale-80',
-          decrement: '[&>button]:h-[20px] scale-80'
-        }
-      },
-      // endregion ////
-      // region decrement:true ////
-      {
-        decrement: true,
-        size: 'xss',
-        class: {
-          base: 'ps-[24px]'
-        }
-      },
-      {
-        decrement: true,
-        size: 'xs',
-        class: {
-          base: 'ps-[24px]'
-        }
-      },
-      {
-        decrement: true,
-        size: 'sm',
-        class: {
-          base: 'ps-[28px]'
-        }
-      },
-      {
-        decrement: true,
-        size: 'md',
-        class: {
-          base: 'ps-[30px]'
-        }
-      },
-      {
-        decrement: true,
-        size: 'lg',
-        class: {
-          base: 'ps-[30px]'
-        }
-      },
-      {
-        decrement: true,
-        size: 'xl',
-        class: {
-          base: 'ps-[40px]'
-        }
-      },
-      // endregion ////
-      // region increment:true ////
-      {
-        increment: true,
-        size: 'xss',
-        class: {
-          base: 'pe-[24px]'
-        }
-      },
-      {
-        increment: true,
-        size: 'xs',
-        class: {
-          base: 'pe-[24px]'
-        }
-      },
-      {
-        increment: true,
-        size: 'sm',
-        class: {
-          base: 'pe-[30px]',
-          increment: 'top-0 pe-0 [&>button]:h-[15px] scale-80',
-          decrement: 'bottom-0 pe-0 [&>button]:h-[15px] scale-80'
-        }
-      },
-      {
-        increment: true,
-        size: 'md',
-        class: {
-          base: 'pe-[34px]'
-        }
-      },
-      {
-        increment: true,
-        size: 'lg',
-        class: {
-          base: 'pe-[38px]'
-        }
-      },
-      {
-        increment: true,
-        size: 'xl',
-        class: {
-          base: 'pe-[38px]'
-        }
-      },
+      // Reserve the same width for the buttons and any measured adornments.
+      { decrement: true, class: { base: 'ps-(--b24ui-number-height)' } },
+      { increment: true, class: { base: 'pe-(--b24ui-number-height)' } },
+      { leading: true, decrement: true, class: { root: '[--b24ui-number-start:var(--b24ui-number-height)]' } },
+      { trailing: true, increment: true, class: { root: '[--b24ui-number-end:var(--b24ui-number-height)]' } },
       // endregion ////
       // endregion ////
-      // Reserve the same space as the Air stepper buttons before each adornment.
-      { leading: true, decrement: true, size: ['xss', 'xs'], class: { root: '[--b24ui-number-start:24px]' } },
-      { leading: true, decrement: true, size: 'sm', class: { root: '[--b24ui-number-start:28px]' } },
-      { leading: true, decrement: true, size: ['md', 'lg'], class: { root: '[--b24ui-number-start:30px]' } },
-      { leading: true, decrement: true, size: 'xl', class: { root: '[--b24ui-number-start:40px]' } },
-      { trailing: true, increment: true, size: ['xss', 'xs'], class: { root: '[--b24ui-number-end:24px]' } },
-      { trailing: true, increment: true, size: 'sm', class: { root: '[--b24ui-number-end:30px]' } },
-      { trailing: true, increment: true, size: 'md', class: { root: '[--b24ui-number-end:34px]' } },
-      { trailing: true, increment: true, size: ['lg', 'xl'], class: { root: '[--b24ui-number-end:38px]' } },
       // region fieldGroup ////
       {
         fieldGroup: ['horizontal', 'vertical'],

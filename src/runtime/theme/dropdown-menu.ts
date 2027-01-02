@@ -30,7 +30,7 @@ export default defineTheme({
     filter: '',
     input: 'mx-1 mt-1 min-w-0 shrink-0 self-stretch rounded-(--ui-border-radius-sm) bg-(--ui-color-design-tinted-na-bg) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-(--ui-color-design-outline-focused-stroke)',
     empty: [
-      'px-4.5 pt-[calc(var(--ui-control-py-md,--spacing(2))*2)] pb-[var(--ui-control-py-md,--spacing(2))]',
+      'px-[var(--ui-control-px,1.125rem)] pt-[calc(var(--ui-control-py-md,--spacing(2))*2)] pb-[var(--ui-control-py-md,--spacing(2))]',
       'select-none outline-none whitespace-nowrap',
       'text-center',
       'text-[length:var(--ui-control-text-md,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg)',
@@ -47,7 +47,7 @@ export default defineTheme({
     label: [
       'w-full min-h-(--popup-window-delimiter-section-height)',
       'bitrix-mobile:min-h-[27px]',
-      'px-4.5 mt-(--menu-item-block-stack-space)',
+      'px-[var(--ui-control-px,1.125rem)] mt-(--menu-item-block-stack-space)',
       'bitrix-mobile:pe-0 bitrix-mobile:mt-0',
       'flex flex-row rtl:flex-row-reverse items-center',
       'select-none outline-none whitespace-nowrap',
@@ -67,7 +67,7 @@ export default defineTheme({
       'group',
       'w-full min-h-9',
       'bitrix-mobile:min-h-10.5',
-      'px-4.5 mt-(--menu-item-block-stack-space)',
+      'px-[var(--ui-control-px,1.125rem)] mt-(--menu-item-block-stack-space)',
       'bitrix-mobile:mt-0',
       'relative',
       'flex flex-row rtl:flex-row-reverse items-center gap-2',

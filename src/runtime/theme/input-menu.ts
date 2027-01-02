@@ -72,7 +72,7 @@ export default () => {
       ].join(' '),
       label: [
         'w-full min-w-[195px] h-(--popup-window-delimiter-section-height)',
-        'px-4.5 mt-(--menu-item-block-stack-space)',
+        'px-[var(--ui-control-px,0.75rem)] mt-(--menu-item-block-stack-space)',
         'flex flex-row rtl:flex-row-reverse items-center',
         'select-none outline-none whitespace-nowrap',
         'text-start',
@@ -81,11 +81,11 @@ export default () => {
         'font-(--ui-font-weight-normal)',
         'after:ms-[10px] after:block after:flex-1 after:min-w-[15px] after:h-px after:bg-(--ui-color-divider-vibrant-default)'
       ].join(' '),
-      separator: 'my-2 mx-4.5 h-[1px] bg-(--ui-color-divider-vibrant-default)',
+      separator: 'my-2 mx-[var(--ui-control-px,0.75rem)] h-[1px] bg-(--ui-color-divider-vibrant-default)',
       item: [
         'group',
         'w-full min-w-[195px] h-[36px]',
-        'px-4.5 mt-(--menu-item-block-stack-space)',
+        'px-[var(--ui-control-px,0.75rem)] mt-(--menu-item-block-stack-space)',
         'relative',
         'flex flex-row rtl:flex-row-reverse items-center',
         'select-none outline-none whitespace-nowrap',
@@ -220,7 +220,7 @@ export default () => {
         },
         false: {
           base: [
-            'px-3',
+            'px-[var(--ui-control-px,0.75rem)]',
             'placeholder:text-(--ui-color-design-plain-na-content-secondary)',
             'focus:outline-none',
             'disabled:cursor-not-allowed',

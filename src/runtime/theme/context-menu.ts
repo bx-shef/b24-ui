@@ -34,7 +34,7 @@ export default defineTheme({
     label: [
       'w-full h-(--popup-window-delimiter-section-height)',
       'bitrix-mobile:h-[27px]',
-      'px-4.5 mt-(--menu-item-block-stack-space)',
+      'px-[var(--ui-control-px,1.125rem)] mt-(--menu-item-block-stack-space)',
       'bitrix-mobile:pe-0 bitrix-mobile:mt-0 bitrix-mobile:-mb-[12px]',
       'flex flex-row rtl:flex-row-reverse items-center',
       'select-none outline-none whitespace-nowrap',
@@ -54,7 +54,7 @@ export default defineTheme({
       'group',
       'w-full h-9',
       'bitrix-mobile:h-10.5',
-      'px-4.5 mt-(--menu-item-block-stack-space)',
+      'px-[var(--ui-control-px,1.125rem)] mt-(--menu-item-block-stack-space)',
       'bitrix-mobile:mt-0',
       'relative',
       'flex flex-row rtl:flex-row-reverse items-center gap-2',

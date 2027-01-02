@@ -29,6 +29,7 @@ describe('InputNumber', () => {
     ['without decrement vertical', { props: { decrement: false, orientation: 'vertical' } }],
     ['without increment and decrement', { props: { increment: false, decrement: false } }],
     ['without increment and decrement vertical', { props: { increment: false, decrement: false, orientation: 'vertical' } }],
+    ...sizes.filter((size: string) => size !== 'md').map((size: string) => [`with vertical size ${size}`, { props: { size, orientation: 'vertical' } }]),
     ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
     ['with highlight', { props: { highlight: true } }],
     ['with highlight air-primary-success', { props: { color: 'air-primary-success', highlight: true } }],

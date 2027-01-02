@@ -70,40 +70,40 @@ export default defineTheme({
   variants: {
     size: {
       xss: {
-        label: 'px-[14px] text-[length:calc(var(--ui-control-text-xss,calc(var(--ui-font-size-4xs)+0.125rem))-0.125rem)]/[normal] gap-[14px]',
-        item: 'px-[14px] text-(length:--ui-font-size-4xs)/[normal] gap-[14px]',
+        label: 'px-[var(--ui-control-px-xss,var(--ui-control-px,14px))] text-[length:calc(var(--ui-control-text-xss,calc(var(--ui-font-size-4xs)+0.125rem))-0.125rem)]/[normal] gap-[14px]',
+        item: 'px-[var(--ui-control-px-xss,var(--ui-control-px,14px))] text-(length:--ui-font-size-4xs)/[normal] gap-[14px]',
         itemLeadingIcon: 'size-[var(--ui-control-icon-size-xss,--spacing(4))] text-(length:--ui-font-size-sm)/[normal]',
         itemLeadingAvatarSize: '3xs'
       },
       xs: {
-        label: 'px-[14px] text-[length:calc(var(--ui-control-text-xs,calc(var(--ui-font-size-4xs)+0.125rem))-0.125rem)]/[normal] gap-[14px]',
-        item: 'px-[14px] text-(length:--ui-font-size-xs)/[normal] gap-[14px]',
+        label: 'px-[var(--ui-control-px-xs,var(--ui-control-px,14px))] text-[length:calc(var(--ui-control-text-xs,calc(var(--ui-font-size-4xs)+0.125rem))-0.125rem)]/[normal] gap-[14px]',
+        item: 'px-[var(--ui-control-px-xs,var(--ui-control-px,14px))] text-(length:--ui-font-size-xs)/[normal] gap-[14px]',
         itemLeadingIcon: 'size-[var(--ui-control-icon-size-xs,--spacing(4))] text-(length:--ui-font-size-sm)/[normal]',
         itemLeadingAvatarSize: '3xs'
       },
       sm: {
-        label: 'px-4.5 text-[length:calc(var(--ui-control-text-sm,calc(var(--ui-font-size-xs)+0.125rem))-0.125rem)]/[normal] gap-4.5',
-        item: 'px-4.5 text-(length:--ui-font-size-xs)/[normal] gap-4.5',
+        label: 'px-[var(--ui-control-px-sm,var(--ui-control-px,1.125rem))] text-[length:calc(var(--ui-control-text-sm,calc(var(--ui-font-size-xs)+0.125rem))-0.125rem)]/[normal] gap-4.5',
+        item: 'px-[var(--ui-control-px-sm,var(--ui-control-px,1.125rem))] text-(length:--ui-font-size-xs)/[normal] gap-4.5',
         itemLeadingIcon: 'size-[var(--ui-control-icon-size-sm,--spacing(4))] text-(length:--ui-font-size-sm)/[normal]',
         itemLeadingAvatarSize: '3xs'
       },
       md: {
-        label: 'px-4.5 text-[length:calc(var(--ui-control-text-md,calc(var(--ui-font-size-sm)+0.125rem))-0.125rem)]/[normal] gap-4.5',
-        item: 'h-[36px] px-4.5 text-(length:--ui-font-size-sm)/[normal] gap-4.5',
+        label: 'px-[var(--ui-control-px-md,var(--ui-control-px,1.125rem))] text-[length:calc(var(--ui-control-text-md,calc(var(--ui-font-size-sm)+0.125rem))-0.125rem)]/[normal] gap-4.5',
+        item: 'h-[36px] px-[var(--ui-control-px-md,var(--ui-control-px,1.125rem))] text-(length:--ui-font-size-sm)/[normal] gap-4.5',
         itemLeadingIcon: 'size-[var(--ui-control-icon-size-md,--spacing(4.5))] text-(length:--ui-font-size-lg)/[normal]',
         itemLeadingAvatar: 'size-[16px] me-2', // @memo 18-2px
         itemLeadingAvatarSize: '2xs' // @memo this wrong
       },
       lg: {
-        label: 'px-[20px] text-[length:calc(var(--ui-control-text-lg,calc(var(--ui-font-size-sm)+0.125rem))-0.125rem)]/[normal] gap-[20px]',
-        item: 'px-[20px] text-(length:--ui-font-size-sm)/[normal] gap-[20px]',
+        label: 'px-[var(--ui-control-px-lg,var(--ui-control-px,20px))] text-[length:calc(var(--ui-control-text-lg,calc(var(--ui-font-size-sm)+0.125rem))-0.125rem)]/[normal] gap-[20px]',
+        item: 'px-[var(--ui-control-px-lg,var(--ui-control-px,20px))] text-(length:--ui-font-size-sm)/[normal] gap-[20px]',
         itemLeadingIcon: 'size-[var(--ui-control-icon-size-lg,--spacing(4.5))] text-(length:--ui-font-size-lg)/[normal]',
         itemLeadingAvatar: 'size-[16px] me-2', // @memo 18-2px
         itemLeadingAvatarSize: '2xs' // @memo this wrong
       },
       xl: {
-        label: 'px-[20px] text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-sm)+0.125rem))-0.125rem)]/[normal] gap-[20px]',
-        item: 'px-[20px] text-(length:--ui-font-size-lg)/[normal] gap-[20px]',
+        label: 'px-[var(--ui-control-px-xl,var(--ui-control-px,20px))] text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-sm)+0.125rem))-0.125rem)]/[normal] gap-[20px]',
+        item: 'px-[var(--ui-control-px-xl,var(--ui-control-px,20px))] text-(length:--ui-font-size-lg)/[normal] gap-[20px]',
         itemLeadingIcon: 'size-[var(--ui-control-icon-size-xl,20px)] text-(length:--ui-font-size-2xl)/[normal]',
         itemLeadingAvatar: 'size-[16px] me-2', // @memo 18-2px
         itemLeadingAvatarSize: 'xs' // @memo this wrong
