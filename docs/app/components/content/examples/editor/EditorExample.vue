@@ -668,6 +668,10 @@ const emojiItems: EditorEmojiMenuItem[] = gitHubEmojis.filter(emoji => !emoji.na
 html.dark .tiptap .shiki,
 html.dark .tiptap .shiki span {
   color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+}
+
+html.dark .tiptap .shiki {
   background-color: var(--ui-color-g-plastic-bluish-bg) !important;
 }
 </style>

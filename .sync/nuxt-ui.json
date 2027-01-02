@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "0850306c8b1f8b78556a5461a99a0b93e1951b81",
+  "cursor": "d03693da50697bf9ee455c3827e772553ca77875",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5460,10 +5460,40 @@
       "summary": "fix(components): keep the menu filter on its rest fill while focused (#7541)"
     },
     "0850306c8b1f8b78556a5461a99a0b93e1951b81": {
+      "pr": 941,
+      "b24ui_sha": "61318b651b842828229ffddfa1c6ec1d88f00ed9",
+      "decision": "port",
+      "summary": "feat(components)!: one track thickness scale and a white Slider thumb (#7548)"
+    },
+    "de6729dcab2ec66ea0083910da5b7549a92e0cb1": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "feat(components)!: one track thickness scale and a white Slider thumb (#7548)"
+      "summary": "feat(theme)!: make the neutral fills and borders translucent (#7543)"
+    },
+    "e156e9a3addda7d4f5aad2684500bbe0f966548c": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "feat(theme)!: darken the dark mode page to 950 and lighten the colored rings (#7544)"
+    },
+    "9811f44384191d3ee9dfcbc17fe8b53ee8f95e09": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "docs(theme): set the tint of the colors with sliders in the Surfaces panel (#7557)"
+    },
+    "065404e141d7f0e3991e1fe58bf8ae7f500e01e0": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "docs(theme): edit the reading line of the controls in the scale (#7558)"
+    },
+    "d03693da50697bf9ee455c3827e772553ca77875": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "feat(theme)!: mix the dark colored hover and strong ring to match the neutral ones (#7561)"
     }
   }
 }
