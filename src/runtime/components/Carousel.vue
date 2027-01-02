@@ -208,15 +208,15 @@ const forwarded = useForwardProps(props, ['as', 'orientation', 'loop', 'align', 
 // Reka builds an array for a whole group before it can measure the viewport.
 const rootProps = computed(() => {
   const count = props.items?.length || 1
-  const step = props.slidesToScroll
+  const step = props.slidesToScroll ?? 1
   const slidesToScroll = step === 'auto' ? step : Number.isFinite(step) ? Math.min(count, Math.max(1, Math.floor(step))) : 1
-  const last = Math.ceil(count / (slidesToScroll === 'auto' ? 1 : slidesToScroll)) - 1
+  const last = props.items?.length ? Math.ceil(count / (slidesToScroll === 'auto' ? 1 : slidesToScroll)) - 1 : Number.MAX_SAFE_INTEGER
   const clamp = (index: number) => Number.isFinite(index) ? Math.max(0, Math.min(last, Math.trunc(index))) : 0
 
   return {
     ...forwarded.value,
     slidesToScroll,
-    defaultValue: clamp(props.defaultValue),
+    defaultValue: clamp(props.defaultValue ?? 0),
     modelValue: props.modelValue === undefined ? undefined : clamp(props.modelValue)
   } as const
 })
@@ -266,7 +266,7 @@ defineExpose({
   /** Go to the next snap. */
   scrollNext: () => rootContext.value?.scrollNext() ?? false,
   /** Go to the snap at `index`. */
-  scrollTo: (index: number) => Number.isInteger(index) && (rootContext.value?.changeModelValue(index) ?? false),
+  scrollTo: (index: number) => Number.isInteger(index) && index >= 0 && index < (rootContext.value?.snapCount.value ?? 0) && (rootContext.value?.changeModelValue(index) ?? false),
   /** Start `autoplay` or `autoScroll`. */
   play: () => rootContext.value?.setPlaying(true) ?? false,
   /** Stop `autoplay` or `autoScroll`. */

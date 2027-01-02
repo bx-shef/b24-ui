@@ -180,6 +180,28 @@ describe('Carousel', () => {
     }
   })
 
+  it('retains the initial index when items arrive asynchronously', async () => {
+    const wrapper = await mountSuspended(Carousel, { props: { items: [], defaultValue: 2, dots: true } })
+    try {
+      await wrapper.setProps({ items })
+      await flushPromises()
+      expect(wrapper.findAll('[role="tab"]')[2]!.attributes('aria-selected')).toBe('true')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('does not navigate without slides', async () => {
+    const wrapper = await mountSuspended(Carousel, { props: { items: [] } })
+    try {
+      const vm = wrapper.vm as unknown as { scrollTo: (index: number) => boolean }
+      expect(vm.scrollTo(1)).toBe(false)
+      expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('normalizes non-finite group sizes before server rendering', async () => {
     const html = await renderToString(createSSRApp({ render: () => h(Carousel, { items, dots: true, slidesToScroll: Infinity }) }))
     expect(html.match(/role="tab"/g)).toHaveLength(items.length)
