@@ -5568,20 +5568,20 @@
       "summary": "fix(components): raise the highlighted item fill in menus and lists (#7585)"
     },
     "09cffd9b49e8e756499d19cd7bf24ef3f41e2e3e": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 956,
+      "b24ui_sha": "b8034452b46462abdfcda1d88ca2780a0cfcc432",
       "decision": "port",
       "summary": "docs(migration): note that `--ui-bg-overlay: initial` alone keeps the v4 layers (#7586)"
     },
     "0b585aad752d9049526173a8ce0e5da5c4af8978": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 956,
+      "b24ui_sha": "b8034452b46462abdfcda1d88ca2780a0cfcc432",
       "decision": "no-op",
       "summary": "docs(playground): turn off the ChatPrompt blur on its `::before` layer (#7587)"
     },
     "e629410c803fe70f167b0c1baa99ce64613d5ac6": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 956,
+      "b24ui_sha": "b8034452b46462abdfcda1d88ca2780a0cfcc432",
       "decision": "no-op",
       "summary": "docs(theme): put the grid view on `bg-tint` (#7588)"
     }
