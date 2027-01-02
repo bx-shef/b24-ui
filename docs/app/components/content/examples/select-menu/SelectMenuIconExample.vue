@@ -7,9 +7,6 @@ const value = ref('Реквизиты моей компании')
   <B24SelectMenu
     v-model="value"
     :items="items"
-    :b24ui="{
-      trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200'
-    }"
     class="w-48"
   />
 </template>

@@ -10,6 +10,7 @@ import { fieldGroupVariant, fieldGroupVariantWithRoot } from './field-group'
 export default () => {
   return defuFn({
     slots: {
+      trailingIcon: (icon: string) => [icon, 'data-chevron-open:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none'].join(' '),
       base: [
         'w-full py-0 border-0 focus:outline-none',
         'disabled:cursor-not-allowed',

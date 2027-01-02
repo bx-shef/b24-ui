@@ -13,6 +13,21 @@ import theme from '#build/b24ui/input'
 import SignIcon from '@bitrix24/b24icons-vue/main/SignIcon'
 
 describe('InputMenu', () => {
+  it('turns only its own open chevron', async () => {
+    const wrapper = await mountSuspended(InputMenu, {
+      props: { items: ['One', 'Two'], portal: false, open: false }
+    })
+    const icon = () => wrapper.get('[data-slot="trailing"] > :is([data-slot="trailingIcon"], [data-slot="icon"])')
+    expect(icon().attributes('data-chevron-open')).toBeUndefined()
+    expect(icon().classes()).toContain('data-chevron-open:rotate-180')
+    await wrapper.setProps({ open: true })
+    expect(icon().attributes('data-chevron-open')).toBeDefined()
+    await wrapper.setProps({ trailingIcon: SignIcon })
+    expect(icon().attributes('data-chevron-open')).toBeUndefined()
+    await wrapper.setProps({ trailingIcon: undefined, open: false })
+    expect(icon().attributes('data-chevron-open')).toBeUndefined()
+  })
+
   it('separates the trigger avatar from list item overrides', async () => {
     const wrapper = await mountSuspended(InputMenu, {
       props: { avatar: { alt: 'Sam' }, b24ui: { leadingAvatar: 'trigger-avatar', itemLeadingAvatar: 'item-avatar' } }

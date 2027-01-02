@@ -12,7 +12,7 @@ export default defineTheme({
       'flex items-center justify-center'
     ].join(' '),
     trigger: 'group',
-    triggerIcon: 'group-data-[state=open]:rotate-180'
+    triggerIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none'
   },
   variants: {
     open: {

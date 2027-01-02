@@ -12,6 +12,7 @@ export default () => {
   return defuFn(
     {
       slots: {
+        trailingIcon: (icon: string) => [icon, 'data-chevron-open:rotate-180 transition-transform duration-200 ease-out motion-reduce:transition-none'].join(' '),
         root: () => 'isolate relative inline-flex items-center',
         base: () => [
           'relative inline-flex items-center group',
