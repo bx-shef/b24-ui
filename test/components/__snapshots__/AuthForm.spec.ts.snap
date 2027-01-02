@@ -7,7 +7,7 @@ exports[`AuthForm > renders with as correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -27,7 +27,7 @@ exports[`AuthForm > renders with as correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -68,7 +68,7 @@ exports[`AuthForm > renders with as object correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -88,7 +88,7 @@ exports[`AuthForm > renders with as object correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -129,7 +129,7 @@ exports[`AuthForm > renders with b24ui correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -149,7 +149,7 @@ exports[`AuthForm > renders with b24ui correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -186,7 +186,7 @@ exports[`AuthForm > renders with class correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -206,7 +206,7 @@ exports[`AuthForm > renders with class correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -247,7 +247,7 @@ exports[`AuthForm > renders with description correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -267,7 +267,7 @@ exports[`AuthForm > renders with description correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -308,7 +308,7 @@ exports[`AuthForm > renders with description slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -328,7 +328,7 @@ exports[`AuthForm > renders with description slot correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -365,7 +365,7 @@ exports[`AuthForm > renders with disabled correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -385,7 +385,7 @@ exports[`AuthForm > renders with disabled correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -422,7 +422,7 @@ exports[`AuthForm > renders with fields correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -442,7 +442,7 @@ exports[`AuthForm > renders with fields correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -479,7 +479,7 @@ exports[`AuthForm > renders with footer slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -499,7 +499,7 @@ exports[`AuthForm > renders with footer slot correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -536,7 +536,7 @@ exports[`AuthForm > renders with header slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -556,7 +556,7 @@ exports[`AuthForm > renders with header slot correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -599,7 +599,7 @@ exports[`AuthForm > renders with icon correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -619,7 +619,7 @@ exports[`AuthForm > renders with icon correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -660,7 +660,7 @@ exports[`AuthForm > renders with leading slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -680,7 +680,7 @@ exports[`AuthForm > renders with leading slot correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -717,7 +717,7 @@ exports[`AuthForm > renders with loading correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -737,7 +737,7 @@ exports[`AuthForm > renders with loading correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -790,7 +790,7 @@ exports[`AuthForm > renders with providers correctly 1`] = `
       <!--v-if-->
     </div>
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -810,7 +810,7 @@ exports[`AuthForm > renders with providers correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -847,7 +847,7 @@ exports[`AuthForm > renders with providers slot correctly 1`] = `
     <div data-slot="providers" class="space-y-3">Providers</div>
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -867,7 +867,7 @@ exports[`AuthForm > renders with providers slot correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -917,7 +917,7 @@ exports[`AuthForm > renders with separator correctly 1`] = `
       <!--v-if-->
     </div>
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -937,7 +937,7 @@ exports[`AuthForm > renders with separator correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -974,7 +974,7 @@ exports[`AuthForm > renders with submit correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -994,7 +994,7 @@ exports[`AuthForm > renders with submit correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -1031,7 +1031,7 @@ exports[`AuthForm > renders with submit slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -1051,7 +1051,7 @@ exports[`AuthForm > renders with submit slot correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -1086,7 +1086,7 @@ exports[`AuthForm > renders with title correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -1106,7 +1106,7 @@ exports[`AuthForm > renders with title correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -1147,7 +1147,7 @@ exports[`AuthForm > renders with title slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -1167,7 +1167,7 @@ exports[`AuthForm > renders with title slot correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->
@@ -1204,7 +1204,7 @@ exports[`AuthForm > renders with validation slot correctly 1`] = `
     <!--v-if-->
     <!--v-if-->
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-1" id="v-0-0-1-label" data-slot="label" class="block text-label">Email</label>
             <!--v-if-->
@@ -1224,7 +1224,7 @@ exports[`AuthForm > renders with validation slot correctly 1`] = `
           </div>
         </div>
       </div>
-      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-(length:--ui-font-size-sm)">
+      <div data-orientation="vertical" data-slot="root" class="font-[family-name:var(--ui-font-family-system)] font-(--ui-font-weight-regular) text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]">
         <div data-slot="wrapper" class="leading-(--ui-font-line-height-reset) mb-[10px]">
           <div data-slot="root" class="flex content-center items-center justify-between gap-1"><label for="v-0-0-2" id="v-0-0-2-label" data-slot="label" class="block text-label">Password</label>
             <!--v-if-->

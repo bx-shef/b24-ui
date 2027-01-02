@@ -50,10 +50,10 @@ const theme = defineTheme({
       'ai': { root: 'style-old-ai' }
     },
     size: {
-      xs: { root: '[--ui-control-thickness:1px] [--ui-control-box:var(--ui-control-box-xs,12px)]', thumb: 'size-[var(--ui-control-box-xs,12px)]' },
-      sm: { root: '[--ui-control-thickness:2px] [--ui-control-box:var(--ui-control-box-sm,14px)]', thumb: 'size-[var(--ui-control-box-sm,14px)]' },
-      md: { root: '[--ui-control-thickness:4px] [--ui-control-box:var(--ui-control-box-md,16px)]', thumb: 'size-[var(--ui-control-box-md,16px)]' },
-      lg: { root: '[--ui-control-thickness:6px] [--ui-control-box:var(--ui-control-box-lg,20px)]', thumb: 'size-[var(--ui-control-box-lg,20px)]' }
+      xs: { root: '[--ui-control-thickness:var(--ui-control-thickness-xs,1px)] [--ui-control-box:var(--ui-control-box-xs,12px)]', thumb: 'size-[var(--ui-control-box-xs,12px)]' },
+      sm: { root: '[--ui-control-thickness:var(--ui-control-thickness-sm,2px)] [--ui-control-box:var(--ui-control-box-sm,14px)]', thumb: 'size-[var(--ui-control-box-sm,14px)]' },
+      md: { root: '[--ui-control-thickness:var(--ui-control-thickness-md,4px)] [--ui-control-box:var(--ui-control-box-md,16px)]', thumb: 'size-[var(--ui-control-box-md,16px)]' },
+      lg: { root: '[--ui-control-thickness:var(--ui-control-thickness-lg,6px)] [--ui-control-box:var(--ui-control-box-lg,20px)]', thumb: 'size-[var(--ui-control-box-lg,20px)]' }
     },
     orientation: {
       horizontal: {

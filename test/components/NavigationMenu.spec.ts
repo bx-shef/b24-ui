@@ -21,7 +21,7 @@ describe('NavigationMenu', () => {
     })
     const link = () => wrapper.get('[data-slot="link"]').classes()
     const original = link()
-    expect(original).toContain(orientation === 'horizontal' ? 'px-2.5' : 'p-1.5')
+    expect(original).toContain(orientation === 'horizontal' ? 'px-[var(--ui-control-px-md,--spacing(2.5))]' : 'p-1.5')
     await wrapper.setProps({ square: true })
     expect(link().filter(value => value.includes('--ui-control-py'))).toEqual([orientation === 'horizontal' ? '[&&]:p-[var(--ui-control-py,0px)]' : '[&&]:p-[var(--ui-control-py,6px)]'])
     await wrapper.setProps({ square: false })

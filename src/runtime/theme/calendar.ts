@@ -15,17 +15,17 @@ import { defineTheme } from '../utils/theme'
  * device.
  */
 const daySizes = {
-  xs: 'size-11 sm:size-6',
-  sm: 'size-11 sm:size-7',
-  md: 'size-11 sm:size-8',
-  lg: 'size-11 sm:size-9'
+  xs: 'size-11 sm:size-[var(--ui-control-size-xs,--spacing(6))]',
+  sm: 'size-11 sm:size-[var(--ui-control-size-sm,--spacing(7))]',
+  md: 'size-11 sm:size-[var(--ui-control-size-md,--spacing(8))]',
+  lg: 'size-11 sm:size-[var(--ui-control-size-lg,--spacing(9))]'
 }
 
 const pickerSizes = {
-  xs: 'h-11 sm:h-6 px-2',
-  sm: 'h-11 sm:h-7 px-2',
-  md: 'h-11 sm:h-8 px-3',
-  lg: 'h-11 sm:h-9 px-4'
+  xs: 'h-11 sm:h-[var(--ui-control-size-xs,--spacing(6))] px-[var(--ui-control-px-xs,--spacing(2))]',
+  sm: 'h-11 sm:h-[var(--ui-control-size-sm,--spacing(7))] px-[var(--ui-control-px-sm,--spacing(2))]',
+  md: 'h-11 sm:h-[var(--ui-control-size-md,--spacing(8))] px-[var(--ui-control-px-md,--spacing(3))]',
+  lg: 'h-11 sm:h-[var(--ui-control-size-lg,--spacing(9))] px-[var(--ui-control-px-lg,--spacing(4))]'
 }
 
 export default defineTheme({

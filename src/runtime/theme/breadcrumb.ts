@@ -8,23 +8,23 @@ import { defineTheme } from '../utils/theme'
 export default defineTheme({
   slots: {
     root: 'relative min-w-0',
-    list: 'flex items-center gap-[6px]',
+    list: 'flex items-center gap-[var(--ui-control-gap-md,6px)]',
     item: 'flex min-w-0',
     link: [
       'group',
       'relative',
-      'flex items-center gap-[6px]',
-      'text-(length:--ui-font-size-sm)',
+      'flex items-center gap-[var(--ui-control-gap-md,6px)]',
+      'text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]',
       'min-w-0',
       '-mt-px',
       'focus-visible:outline-(--b24ui-border-color)'// focus-visible:outline-(--ui-color-accent-main-primary)
     ].join(' '),
-    linkLeadingIcon: 'shrink-0 size-[20px]',
+    linkLeadingIcon: 'shrink-0 size-[var(--ui-control-icon-size-md,20px)]',
     linkLeadingAvatar: 'shrink-0',
     linkLeadingAvatarSize: '2xs',
     linkLabel: 'truncate',
     separator: 'flex',
-    separatorIcon: 'shrink-0 size-[20px] text-(--ui-color-base-6)'
+    separatorIcon: 'shrink-0 size-[var(--ui-control-icon-size-md,20px)] text-(--ui-color-base-6)'
   },
   variants: {
     active: {

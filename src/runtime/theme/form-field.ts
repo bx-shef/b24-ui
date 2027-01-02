@@ -29,10 +29,10 @@ export default defineTheme({
     },
     size: {
       // xss: { root: 'text-(length:--ui-font-size-3xs)', errorIcon: 'size-[16px]' },
-      xs: { root: 'text-(length:--ui-font-size-xs)', errorIcon: 'size-[16px]' },
-      sm: { root: 'text-(length:--ui-font-size-xs)', errorIcon: 'size-[16px]' },
-      md: { root: 'text-(length:--ui-font-size-sm)', errorIcon: 'size-4.5' },
-      lg: { root: 'text-(length:--ui-font-size-md)' }
+      xs: { root: 'text-[length:var(--ui-control-text-xs,var(--ui-font-size-xs))]', errorIcon: 'size-[16px]' },
+      sm: { root: 'text-[length:var(--ui-control-text-sm,var(--ui-font-size-xs))]', errorIcon: 'size-[16px]' },
+      md: { root: 'text-[length:var(--ui-control-text-md,var(--ui-font-size-sm))]', errorIcon: 'size-4.5' },
+      lg: { root: 'text-[length:var(--ui-control-text-lg,var(--ui-font-size-md))]' }
       // xl: { root: 'text-(length:--ui-font-size-md)' }
     },
     required: {

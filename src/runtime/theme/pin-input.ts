@@ -32,22 +32,22 @@ export default () => ({
   variants: {
     size: {
       xss: {
-        base: 'size-[20px] text-(length:--ui-font-size-4xs)/[normal]'
+        base: 'size-[var(--ui-control-size-xss,20px)] text-[length:var(--ui-control-text-xss,var(--ui-font-size-4xs))]/[normal]'
       },
       xs: {
-        base: 'size-[24px] text-(length:--ui-font-size-xs)/[normal]'
+        base: 'size-[var(--ui-control-size-xs,24px)] text-[length:var(--ui-control-text-xs,var(--ui-font-size-xs))]/[normal]'
       },
       sm: {
-        base: 'size-[28px] text-(length:--ui-font-size-sm)/[normal]'
+        base: 'size-[var(--ui-control-size-sm,28px)] text-[length:var(--ui-control-text-sm,var(--ui-font-size-sm))]/[normal]'
       },
       md: {
-        base: 'size-[34px] text-(length:--ui-font-size-lg)/[normal]'
+        base: 'size-[var(--ui-control-size-md,34px)] text-[length:var(--ui-control-text-md,var(--ui-font-size-lg))]/[normal]'
       },
       lg: {
-        base: 'size-[38px] text-(length:--ui-font-size-lg)/[normal]'
+        base: 'size-[var(--ui-control-size-lg,38px)] text-[length:var(--ui-control-text-lg,var(--ui-font-size-lg))]/[normal]'
       },
       xl: {
-        base: 'size-[46px] text-(length:--ui-font-size-2xl)/[normal]'
+        base: 'size-[var(--ui-control-size-xl,46px)] text-[length:var(--ui-control-text-xl,var(--ui-font-size-2xl))]/[normal]'
       }
     },
     color: {
