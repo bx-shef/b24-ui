@@ -5514,14 +5514,14 @@
       "summary": "fix(components): fix disabled states, menu clears and toggle offsets (#7565)"
     },
     "b6a6473152e78bba0c66b742711489e5f18b2687": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 947,
+      "b24ui_sha": "0db7f65b18cc2561d7aacebaeb9d5512b079797b",
       "decision": "port",
       "summary": "fix(components): set nested buttons and avatars through their props (#7564)"
     },
     "bba22ec90224139d230f12d100b0c95afde2c5fa": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 947,
+      "b24ui_sha": "0db7f65b18cc2561d7aacebaeb9d5512b079797b",
       "decision": "no-op",
       "summary": "docs(theme): fix the studio and the AI prompt against the tokens (#7569)"
     }
