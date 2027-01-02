@@ -253,7 +253,9 @@ const RootContext = defineComponent({
 
     // Reka checks reduced motion on mount. Rotation may become available later with async items.
     watch(context.rotationEnabled, (enabled) => {
-      if (enabled && context.reducedMotion.value && context.playing.value) {
+      if (!enabled || !context.playing.value) return
+      const root = context.rootElement.value
+      if (context.reducedMotion.value || root?.contains(root.ownerDocument.activeElement)) {
         context.setPlaying(false)
       }
     })

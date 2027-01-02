@@ -226,6 +226,20 @@ describe('Carousel', () => {
     }
   })
 
+  it('does not start rotating under focus when async slides arrive', async () => {
+    const wrapper = await mountSuspended(Carousel, { attachTo: document.body, props: { items: [], autoplay: true } })
+    try {
+      const viewport = wrapper.get('[data-slot="viewport"]').element as HTMLElement
+      viewport.focus()
+      expect(document.activeElement).toBe(viewport)
+      await wrapper.setProps({ items })
+      await flushPromises()
+      expect(wrapper.emitted('update:playing')).toEqual([[false]])
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('does not navigate without slides', async () => {
     const wrapper = await mountSuspended(Carousel, { props: { items: [] } })
     try {
