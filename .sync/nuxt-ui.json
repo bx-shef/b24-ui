@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "3e120fd76894fb61d000b9b711d074dab2b8e33d",
+  "cursor": "bba22ec90224139d230f12d100b0c95afde2c5fa",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5508,10 +5508,22 @@
       "summary": "feat(components)!: read the control scale in every control (#7562)"
     },
     "3e120fd76894fb61d000b9b711d074dab2b8e33d": {
+      "pr": 946,
+      "b24ui_sha": "4b8c8886eb9895aa392c9c78ab890c0eec019d0e",
+      "decision": "port",
+      "summary": "fix(components): fix disabled states, menu clears and toggle offsets (#7565)"
+    },
+    "b6a6473152e78bba0c66b742711489e5f18b2687": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "fix(components): fix disabled states, menu clears and toggle offsets (#7565)"
+      "summary": "fix(components): set nested buttons and avatars through their props (#7564)"
+    },
+    "bba22ec90224139d230f12d100b0c95afde2c5fa": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "docs(theme): fix the studio and the AI prompt against the tokens (#7569)"
     }
   }
 }

@@ -152,28 +152,28 @@ export default defineTheme({
       size: 'xs',
       layout: 'list',
       class: {
-        fileTrailingButton: '-me-[var(--ui-control-py-xs,--spacing(1))]'
+        fileTrailingButton: '-my-[var(--ui-control-py-xs,--spacing(1))] -me-[var(--ui-control-py-xs,--spacing(1))]'
       }
     },
     {
       size: 'sm',
       layout: 'list',
       class: {
-        fileTrailingButton: '-me-[var(--ui-control-py-sm,--spacing(1.5))]'
+        fileTrailingButton: '-my-[var(--ui-control-py-sm,--spacing(1.5))] -me-[var(--ui-control-py-sm,--spacing(1.5))]'
       }
     },
     {
       size: 'md',
       layout: 'list',
       class: {
-        fileTrailingButton: '-me-[var(--ui-control-py-md,--spacing(1.5))]'
+        fileTrailingButton: '-my-[var(--ui-control-py-md,--spacing(1.5))] -me-[var(--ui-control-py-md,--spacing(1.5))]'
       }
     },
     {
       size: 'lg',
       layout: 'list',
       class: {
-        fileTrailingButton: '-me-[var(--ui-control-py-lg,--spacing(2))]'
+        fileTrailingButton: '-my-[var(--ui-control-py-lg,--spacing(2))] -me-[var(--ui-control-py-lg,--spacing(2))]'
       }
     },
     {
