@@ -44,12 +44,16 @@ describe('ChatAttachment', () => {
     expect(wrapper.find('[data-slot="description"]').text()).toBe('TXT · 2KB')
   })
 
-  it('emits remove when the remove button is clicked', async () => {
+  it.each([
+    ['card', '--style-plain-no-accent'],
+    ['thumbnail', '--style-outline-no-accent']
+  ] as const)('uses the %s remove button style and emits once', async (variant, style) => {
     const wrapper = await mountSuspended(ChatAttachment, {
-      props: { ...props, removable: true }
+      props: { ...props, variant, removable: true }
     })
 
     const button = wrapper.find('[data-slot="remove"]')
+    expect(button.classes()).toContain(style)
     expect(button.attributes('aria-label')).toBe('Remove report.pdf')
 
     await button.trigger('click')
