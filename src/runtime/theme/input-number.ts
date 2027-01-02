@@ -9,6 +9,15 @@ import { fieldGroupVariantWithRoot } from './field-group'
 
 export default () => {
   const input = inputTheme
+  // Keep the visual inset on Air buttons, but give the entire hit area to
+  // either the button's pseudo-element or a native button in a custom slot.
+  const stepper = [
+    'absolute flex items-center',
+    '[&>.ui-btn]:size-full [&>.ui-btn]:p-0 [&>.ui-btn>[data-slot=baseLine]]:px-0',
+    '[&>.ui-btn]:after:absolute [&>.ui-btn]:after:-inset-x-[4px]',
+    '[&>button:not(.ui-btn)]:absolute [&>button:not(.ui-btn)]:-inset-x-[4px]',
+    '[&>button:not(.ui-btn)]:p-0 [&>button:not(.ui-btn)]:leading-none [&>button:not(.ui-btn)]:overflow-hidden'
+  ].join(' ')
 
   return {
     slots: {
@@ -31,8 +40,8 @@ export default () => {
         'align-middle',
         'text-ellipsis whitespace-nowrap'
       ].join(' '),
-      increment: 'absolute flex items-center end-[4px] [&>.ui-btn]:size-full [&>.ui-btn]:p-0 [&>.ui-btn>[data-slot=baseLine]]:px-0 [&>.ui-btn]:[--ui-btn-height:var(--b24ui-step)] [&>.ui-btn]:after:absolute [&>.ui-btn]:after:-inset-x-[4px]',
-      decrement: 'absolute flex items-center [&>.ui-btn]:size-full [&>.ui-btn]:p-0 [&>.ui-btn>[data-slot=baseLine]]:px-0 [&>.ui-btn]:[--ui-btn-height:var(--b24ui-step)] [&>.ui-btn]:after:absolute [&>.ui-btn]:after:-inset-x-[4px]',
+      increment: stepper + ' end-[4px]',
+      decrement: stepper,
       leading: 'absolute start-(--b24ui-number-start) inline-flex items-center pe-1.5 whitespace-nowrap',
       trailing: 'absolute end-(--b24ui-number-end) inline-flex items-center ps-1.5 whitespace-nowrap',
       tag: input.slots.tag
@@ -93,12 +102,12 @@ export default () => {
       orientation: {
         horizontal: {
           base: 'text-center',
-          increment: 'top-[4px] size-(--b24ui-step) [&>.ui-btn]:after:-inset-y-[4px] [&>.ui-btn]:[--ui-btn-icon-size:min(1.25rem,var(--b24ui-step))]',
-          decrement: 'top-[4px] start-[4px] size-(--b24ui-step) [&>.ui-btn]:after:-inset-y-[4px] [&>.ui-btn]:[--ui-btn-icon-size:min(1.25rem,var(--b24ui-step))]'
+          increment: 'top-[4px] size-(--b24ui-step) [&>.ui-btn]:after:-inset-y-[4px] [&>button:not(.ui-btn)]:-inset-y-[4px] [&>.ui-btn]:[--ui-btn-height:var(--b24ui-step)] [&>.ui-btn]:[--ui-btn-icon-size:min(1.25rem,var(--b24ui-step))]',
+          decrement: 'top-[4px] start-[4px] size-(--b24ui-step) [&>.ui-btn]:after:-inset-y-[4px] [&>button:not(.ui-btn)]:-inset-y-[4px] [&>.ui-btn]:[--ui-btn-height:var(--b24ui-step)] [&>.ui-btn]:[--ui-btn-icon-size:min(1.25rem,var(--b24ui-step))]'
         },
         vertical: {
-          increment: 'top-[4px] [&>.ui-btn]:after:-top-[4px] [&>.ui-btn]:after:bottom-0 w-(--b24ui-step) h-[calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-height:calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-icon-size:calc(var(--b24ui-step)/2)]',
-          decrement: 'bottom-[4px] end-[4px] [&>.ui-btn]:after:-bottom-[4px] [&>.ui-btn]:after:top-0 w-(--b24ui-step) h-[calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-height:calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-icon-size:calc(var(--b24ui-step)/2)]'
+          increment: 'top-[4px] [&>.ui-btn]:after:-top-[4px] [&>.ui-btn]:after:bottom-0 [&>button:not(.ui-btn)]:-top-[4px] [&>button:not(.ui-btn)]:bottom-0 [&>button:not(.ui-btn)]:text-[length:min(1rem,calc(var(--b24ui-number-height)/2))] w-(--b24ui-step) h-[calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-height:calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-icon-size:calc(var(--b24ui-step)/2)]',
+          decrement: 'bottom-[4px] end-[4px] [&>.ui-btn]:after:-bottom-[4px] [&>.ui-btn]:after:top-0 [&>button:not(.ui-btn)]:-bottom-[4px] [&>button:not(.ui-btn)]:top-0 [&>button:not(.ui-btn)]:text-[length:min(1rem,calc(var(--b24ui-number-height)/2))] w-(--b24ui-step) h-[calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-height:calc(var(--b24ui-step)/2)] [&>.ui-btn]:[--ui-btn-icon-size:calc(var(--b24ui-step)/2)]'
         }
       },
       highlight: {

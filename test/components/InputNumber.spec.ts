@@ -50,6 +50,10 @@ describe('InputNumber', () => {
     ['with decrementDisabled', { props: { decrementDisabled: true } }],
     ['with defaultValue', { props: { defaultValue: 7 } }],
     // Slots
+    ['with vertical native buttons', { props: { orientation: 'vertical', size: 'xss' }, slots: {
+      increment: () => h('button', { type: 'button' }, '+'),
+      decrement: () => h('button', { type: 'button' }, '-')
+    } }],
     ['with increment slot', { slots: { increment: () => '+' } }],
     ['with decrement slot', { slots: { decrement: () => '-' } }]
   ])

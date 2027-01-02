@@ -171,7 +171,7 @@ export default () => {
       },
       virtualize: {
         true: {
-          viewport: 'p-1 isolate',
+          viewport: 'py-1 isolate',
           empty: '-m-1'
         },
         false: {
