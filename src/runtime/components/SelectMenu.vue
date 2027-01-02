@@ -974,6 +974,7 @@ defineExpose({
                   :is="trailingIconName"
                   v-else-if="trailingIconName"
                   data-slot="trailingIcon"
+                  :data-chevron-open="open && trailingIconName === icons.chevronDown ? '' : undefined"
                   :class="b24ui.trailingIcon({ class: props.b24ui?.trailingIcon, leading: !!isLeading })"
                 />
               </slot>
