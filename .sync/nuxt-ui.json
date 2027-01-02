@@ -5334,8 +5334,8 @@
       "summary": "docs: replace motion-v with CSS and remove it (#7432)"
     },
     "c9082b6ba8eaabbfcc390927a2be4bcd51460df9": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 929,
+      "b24ui_sha": "fe8f05e53053af1f9c911f7a9d751c10052dff8c",
       "decision": "port",
       "summary": "feat(components)!: turn the field chevrons over while the menu is open (#7440)"
     }
