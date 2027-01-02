@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Empty > renders with actions correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -24,7 +24,7 @@ exports[`Empty > renders with actions correctly 1`] = `
 `;
 
 exports[`Empty > renders with actions slot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -40,7 +40,7 @@ exports[`Empty > renders with actions slot correctly 1`] = `
 `;
 
 exports[`Empty > renders with as correctly 1`] = `
-"<section data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<section data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <!--v-if-->
   <!--v-if-->
   <!--v-if-->
@@ -48,7 +48,7 @@ exports[`Empty > renders with as correctly 1`] = `
 `;
 
 exports[`Empty > renders with as object correctly 1`] = `
-"<section data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<section data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <!--v-if-->
     <h3 data-slot="title" class="b24ui-heading text-(--b24ui-color) text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] text-base">Title</h3>
@@ -60,7 +60,7 @@ exports[`Empty > renders with as object correctly 1`] = `
 `;
 
 exports[`Empty > renders with b24ui correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -83,7 +83,7 @@ exports[`Empty > renders with b24ui correctly 1`] = `
 `;
 
 exports[`Empty > renders with body slot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -97,7 +97,7 @@ exports[`Empty > renders with body slot correctly 1`] = `
 `;
 
 exports[`Empty > renders with class correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline gap-6">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline gap-6">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -120,7 +120,7 @@ exports[`Empty > renders with class correctly 1`] = `
 `;
 
 exports[`Empty > renders with description correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -134,7 +134,7 @@ exports[`Empty > renders with description correctly 1`] = `
 `;
 
 exports[`Empty > renders with description slot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -157,7 +157,7 @@ exports[`Empty > renders with description slot correctly 1`] = `
 `;
 
 exports[`Empty > renders with footer slot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -180,7 +180,7 @@ exports[`Empty > renders with footer slot correctly 1`] = `
 `;
 
 exports[`Empty > renders with header slot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">Header slot</div>
   <div data-slot="body" class="flex flex-col items-center gap-4 max-w-[384px]">
     <div data-slot="actions" class="flex flex-wrap justify-center gap-2 shrink-0"><button type="button" data-slot="base" class="ui-btn font-[family-name:var(--ui-font-family-primary)] select-none cursor-pointer inline-flex items-center relative outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed disabled:opacity-[var(--b24ui-disabled-opacity,30%)] aria-disabled:opacity-[var(--b24ui-disabled-opacity,30%)] transition duration-0 ease-linear border-(length:--ui-btn-border-width) text-(--ui-btn-color) bg-(--ui-btn-background) border-(--ui-btn-border-color) hover:text-(--ui-btn-color-hover) hover:bg-(--ui-btn-background-hover) hover:border-(--ui-btn-border-color-hover) focus:text-(--ui-btn-color-hover) focus:bg-(--ui-btn-background-hover) focus:border-(--ui-btn-border-color-hover) active:text-(--ui-btn-color-active) active:bg-(--ui-btn-background-active) active:border-(--ui-btn-border-color-active) disabled:bg-(--ui-btn-background) disabled:border-(--ui-btn-border-color) aria-disabled:bg-(--ui-btn-background) aria-disabled:border-(--ui-btn-border-color) focus-visible:outline-(--ui-color-design-outline-focused-stroke) h-(--ui-btn-height) text-(length:--ui-btn-font-size) leading-(--ui-btn-height) font-(--ui-btn-font-weight) --style-outline-no-accent ui-btn-md rounded-(--ui-btn-radius) normal-case --air">
@@ -197,7 +197,7 @@ exports[`Empty > renders with header slot correctly 1`] = `
 `;
 
 exports[`Empty > renders with icon correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -211,7 +211,7 @@ exports[`Empty > renders with icon correctly 1`] = `
 `;
 
 exports[`Empty > renders with inverted primary color air-primary correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-inverted">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-inverted">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -234,7 +234,7 @@ exports[`Empty > renders with inverted primary color air-primary correctly 1`] =
 `;
 
 exports[`Empty > renders with inverted primary color air-primary-alert correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-alert-inverted">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-alert-inverted">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -257,7 +257,7 @@ exports[`Empty > renders with inverted primary color air-primary-alert correctly
 `;
 
 exports[`Empty > renders with inverted primary color air-primary-copilot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-copilot style-filled-copilot-inverted">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-copilot style-filled-copilot-inverted">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -280,7 +280,7 @@ exports[`Empty > renders with inverted primary color air-primary-copilot correct
 `;
 
 exports[`Empty > renders with inverted primary color air-primary-success correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-success-inverted">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-success-inverted">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -303,7 +303,7 @@ exports[`Empty > renders with inverted primary color air-primary-success correct
 `;
 
 exports[`Empty > renders with inverted primary color air-primary-warning correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-warning-inverted">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-warning-inverted">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -326,7 +326,7 @@ exports[`Empty > renders with inverted primary color air-primary-warning correct
 `;
 
 exports[`Empty > renders with inverted primary color air-secondary correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-tinted">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-tinted">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -349,7 +349,7 @@ exports[`Empty > renders with inverted primary color air-secondary correctly 1`]
 `;
 
 exports[`Empty > renders with inverted primary color air-secondary-accent correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -372,7 +372,7 @@ exports[`Empty > renders with inverted primary color air-secondary-accent correc
 `;
 
 exports[`Empty > renders with inverted primary color air-secondary-accent-1 correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-accent-1">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-accent-1">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -395,7 +395,7 @@ exports[`Empty > renders with inverted primary color air-secondary-accent-1 corr
 `;
 
 exports[`Empty > renders with inverted primary color air-secondary-accent-2 correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-accent-2">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-accent-2">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -418,7 +418,7 @@ exports[`Empty > renders with inverted primary color air-secondary-accent-2 corr
 `;
 
 exports[`Empty > renders with inverted primary color air-secondary-alert correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-tinted-alert">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-tinted-alert">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -441,7 +441,7 @@ exports[`Empty > renders with inverted primary color air-secondary-alert correct
 `;
 
 exports[`Empty > renders with inverted primary color air-tertiary correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-no-accent">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-no-accent">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -464,7 +464,7 @@ exports[`Empty > renders with inverted primary color air-tertiary correctly 1`] 
 `;
 
 exports[`Empty > renders with leading slot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">Leading slot<h2 data-slot="title" class="b24ui-heading text-(--b24ui-color) text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] text-base">Title</h2>
     <div data-slot="description" class="text-balance text-center text-(--b24ui-color) text-(length:--ui-font-size-sm)/(--ui-font-line-height-lg)">Description</div>
   </div>
@@ -483,7 +483,7 @@ exports[`Empty > renders with leading slot correctly 1`] = `
 `;
 
 exports[`Empty > renders with loading correctly 1`] = `
-"<div aria-busy="true" data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div aria-busy="true" data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><span class="iconify i-bx24:animated-loader-wait shrink-0 size-[38px] animate-spin" aria-hidden="true" data-slot="icon"></span></div>
     <h2 data-slot="title" class="b24ui-heading text-(--b24ui-color) text-pretty font-[number:var(--b24ui-font-weight-heading,var(--ui-font-weight-medium))] text-base">Title</h2>
@@ -504,7 +504,7 @@ exports[`Empty > renders with loading correctly 1`] = `
 `;
 
 exports[`Empty > renders with loadingIcon correctly 1`] = `
-"<div aria-busy="true" data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div aria-busy="true" data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px] animate-spin">
         <path fill="currentColor" fill-rule="evenodd" d="m13.505 12 3.905 3.904-1.505 1.505L12 13.505l-3.905 3.904-1.505-1.505L10.495 12 6.59 8.095 8.095 6.59 12 10.495l3.905-3.905 1.505 1.505z" clip-rule="evenodd"></path>
@@ -527,7 +527,7 @@ exports[`Empty > renders with loadingIcon correctly 1`] = `
 `;
 
 exports[`Empty > renders with primary color air-primary correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -550,7 +550,7 @@ exports[`Empty > renders with primary color air-primary correctly 1`] = `
 `;
 
 exports[`Empty > renders with primary color air-primary-alert correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-alert">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-alert">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -573,7 +573,7 @@ exports[`Empty > renders with primary color air-primary-alert correctly 1`] = `
 `;
 
 exports[`Empty > renders with primary color air-primary-copilot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-copilot">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-copilot">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -596,7 +596,7 @@ exports[`Empty > renders with primary color air-primary-copilot correctly 1`] = 
 `;
 
 exports[`Empty > renders with primary color air-primary-success correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-success">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-success">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -619,7 +619,7 @@ exports[`Empty > renders with primary color air-primary-success correctly 1`] = 
 `;
 
 exports[`Empty > renders with primary color air-primary-warning correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-warning">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-filled-warning">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -642,7 +642,7 @@ exports[`Empty > renders with primary color air-primary-warning correctly 1`] = 
 `;
 
 exports[`Empty > renders with primary color air-secondary correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-tinted">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-tinted">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -665,7 +665,7 @@ exports[`Empty > renders with primary color air-secondary correctly 1`] = `
 `;
 
 exports[`Empty > renders with primary color air-secondary-accent correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -688,7 +688,7 @@ exports[`Empty > renders with primary color air-secondary-accent correctly 1`] =
 `;
 
 exports[`Empty > renders with primary color air-secondary-accent-1 correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-accent-1">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-accent-1">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -711,7 +711,7 @@ exports[`Empty > renders with primary color air-secondary-accent-1 correctly 1`]
 `;
 
 exports[`Empty > renders with primary color air-secondary-accent-2 correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-accent-2">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-accent-2">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -734,7 +734,7 @@ exports[`Empty > renders with primary color air-secondary-accent-2 correctly 1`]
 `;
 
 exports[`Empty > renders with primary color air-secondary-alert correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-tinted-alert">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-tinted-alert">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -757,7 +757,7 @@ exports[`Empty > renders with primary color air-secondary-alert correctly 1`] = 
 `;
 
 exports[`Empty > renders with primary color air-tertiary correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-no-accent">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline-no-accent">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -780,7 +780,7 @@ exports[`Empty > renders with primary color air-tertiary correctly 1`] = `
 `;
 
 exports[`Empty > renders with size lg correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[44px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -803,7 +803,7 @@ exports[`Empty > renders with size lg correctly 1`] = `
 `;
 
 exports[`Empty > renders with size md correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -826,7 +826,7 @@ exports[`Empty > renders with size md correctly 1`] = `
 `;
 
 exports[`Empty > renders with size sm correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[28px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -849,7 +849,7 @@ exports[`Empty > renders with size sm correctly 1`] = `
 `;
 
 exports[`Empty > renders with size xl correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[56px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -872,7 +872,7 @@ exports[`Empty > renders with size xl correctly 1`] = `
 `;
 
 exports[`Empty > renders with size xs correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[26px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -895,7 +895,7 @@ exports[`Empty > renders with size xs correctly 1`] = `
 `;
 
 exports[`Empty > renders with title correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
@@ -909,7 +909,7 @@ exports[`Empty > renders with title correctly 1`] = `
 `;
 
 exports[`Empty > renders with title slot correctly 1`] = `
-"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
+"<div data-slot="root" class="relative flex flex-col items-center justify-center gap-4 rounded-lg p-4 sm:p-6 lg:p-8 min-w-0 bg-(--b24ui-background) text-(--b24ui-color) ring-(--b24ui-border-color) ring-(length:--b24ui-border-width) style-outline">
   <div data-slot="header" class="flex flex-col items-center gap-2 max-w-[384px] text-center">
     <div data-slot="indicator" class="rounded-full text-(--b24ui-color) bg-(--b24ui-background-active) flex items-center justify-center mb-2"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true" data-slot="icon" class="shrink-0 size-[38px]">
         <path fill="currentColor" fill-rule="evenodd" d="M11.985 3a1.706 1.706 0 0 0-1.699 1.825L6.774 7.304h-1.7a1 1 0 0 0-1 1v9.203a1 1 0 0 0 1 1h13.822a1 1 0 0 0 1-1V8.304a1 1 0 0 0-1-1H17.19l-3.51-2.447q.006-.075.007-.15c0-.94-.763-1.707-1.703-1.707M10.8 5.931a1.694 1.694 0 0 0 2.35.019l1.943 1.354H8.855zm-4.231 4.744a.8.8 0 0 1 .8-.8h7.115a.8.8 0 0 1 .8.8v.137a.8.8 0 0 1-.8.8H7.37a.8.8 0 0 1-.8-.8zm.8 2.845a.8.8 0 0 0-.8.8v.137a.8.8 0 0 0 .8.8H13.1a.8.8 0 0 0 .8-.8v-.138a.8.8 0 0 0-.8-.8z" clip-rule="evenodd"></path>
