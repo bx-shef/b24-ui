@@ -99,6 +99,9 @@ describe('ToggleGroup', () => {
       expect(buttons[0]!.element.matches(':first-of-type')).toBe(true)
 
       expect(buttons[0]!.classes()).toContain(first)
+      for (const button of buttons) {
+        expect(button.classes()).toEqual(expect.arrayContaining(['data-[state=on]:z-[1]', 'focus-visible:z-[2]']))
+      }
       expect(buttons[buttons.length - 1]!.classes()).toContain(last)
       expect(buttons.every(button => !button.classes().some(cls => /(?:^|:)(?:first|last):rounded/.test(cls)))).toBe(true)
       // The overlap is a margin on the buttons, not on the group, so the input does not shift the last one
