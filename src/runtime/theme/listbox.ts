@@ -66,11 +66,11 @@ export default defineTheme({
     size: {
       xss: {
         itemTrailing: 'gap-[var(--ui-control-gap-xss,--spacing(1.5))]',
-        label: 'p-1 text-[length:calc(var(--ui-control-text-xss,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
+        label: 'py-1 px-[var(--ui-control-px-xss,var(--ui-control-px,0.25rem))] text-[length:calc(var(--ui-control-text-xss,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
         empty: 'py-3 text-[10px]',
         loading: 'py-3',
         loadingIcon: 'size-2',
-        item: 'p-1 text-[10px] gap-1',
+        item: 'py-1 px-[var(--ui-control-px-xss,var(--ui-control-px,0.25rem))] text-[10px] gap-1',
         itemLeadingIcon: 'size-3 mt-0.5',
         itemLeadingAvatar: 'size-3 mt-0.5',
         itemLeadingAvatarSize: '3xs', // @memo this wrong
@@ -80,11 +80,11 @@ export default defineTheme({
       },
       xs: {
         itemTrailing: 'gap-[var(--ui-control-gap-xs,--spacing(1.5))]',
-        label: 'p-1 text-[length:calc(var(--ui-control-text-xs,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
+        label: 'py-1 px-[var(--ui-control-px-xs,var(--ui-control-px,0.25rem))] text-[length:calc(var(--ui-control-text-xs,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
         empty: 'py-3 text-[12px]',
         loading: 'py-3',
         loadingIcon: 'size-[12px]',
-        item: 'p-1 text-[12px] gap-1',
+        item: 'py-1 px-[var(--ui-control-px-xs,var(--ui-control-px,0.25rem))] text-[12px] gap-1',
         itemLeadingIcon: 'size-4 mt-0.5',
         itemLeadingAvatar: 'size-4 mt-0.5',
         itemLeadingAvatarSize: '3xs', // @memo this wrong
@@ -94,11 +94,11 @@ export default defineTheme({
       },
       sm: {
         itemTrailing: 'gap-[var(--ui-control-gap-sm,--spacing(1.5))]',
-        label: 'p-1.5 text-[length:calc(var(--ui-control-text-sm,calc(10px+0.125rem))-0.125rem)]/3 gap-1.5',
+        label: 'py-1.5 px-[var(--ui-control-px-sm,var(--ui-control-px,0.375rem))] text-[length:calc(var(--ui-control-text-sm,calc(10px+0.125rem))-0.125rem)]/3 gap-1.5',
         empty: 'py-4 text-[14px]',
         loading: 'py-4',
         loadingIcon: 'size-4',
-        item: 'p-1.5 text-[14px] gap-1.5',
+        item: 'py-1.5 px-[var(--ui-control-px-sm,var(--ui-control-px,0.375rem))] text-[14px] gap-1.5',
         itemLeadingIcon: 'size-5',
         itemLeadingAvatar: 'size-5',
         itemLeadingAvatarSize: '3xs', // @memo this wrong
@@ -108,11 +108,11 @@ export default defineTheme({
       },
       md: {
         itemTrailing: 'gap-[var(--ui-control-gap-md,--spacing(1.5))]',
-        label: 'px-4.5 py-1.5 text-[length:calc(var(--ui-control-text-md,calc(--theme(--text-xs)+0.125rem))-0.125rem)]/[var(--tw-leading,--theme(--text-xs--line-height))] gap-1.5',
+        label: 'px-[var(--ui-control-px-md,var(--ui-control-px,1.125rem))] py-1.5 text-[length:calc(var(--ui-control-text-md,calc(--theme(--text-xs)+0.125rem))-0.125rem)]/[var(--tw-leading,--theme(--text-xs--line-height))] gap-1.5',
         empty: 'py-6 text-(length:--ui-font-size-xl)',
         loading: 'py-6',
         loadingIcon: 'size-6',
-        item: 'px-4.5 py-1.5 text-(length:--ui-font-size-xl) gap-1.5',
+        item: 'px-[var(--ui-control-px-md,var(--ui-control-px,1.125rem))] py-1.5 text-(length:--ui-font-size-xl) gap-1.5',
         itemLeadingIcon: 'size-6',
         itemLeadingAvatar: 'size-6',
         itemLeadingAvatarSize: '2xs', // @memo this wrong
@@ -122,11 +122,11 @@ export default defineTheme({
       },
       lg: {
         itemTrailing: 'gap-[var(--ui-control-gap-lg,--spacing(1.5))]',
-        label: 'p-2 text-[length:calc(var(--ui-control-text-lg,calc(--theme(--text-xs)+0.125rem))-0.125rem)]/[var(--tw-leading,--theme(--text-xs--line-height))] gap-2',
+        label: 'py-2 px-[var(--ui-control-px-lg,var(--ui-control-px,0.5rem))] text-[length:calc(var(--ui-control-text-lg,calc(--theme(--text-xs)+0.125rem))-0.125rem)]/[var(--tw-leading,--theme(--text-xs--line-height))] gap-2',
         empty: 'py-7 text-(length:--ui-font-size-xl)',
         loading: 'py-7',
         loadingIcon: 'size-8',
-        item: 'p-2 text-(length:--ui-font-size-xl) gap-2',
+        item: 'py-2 px-[var(--ui-control-px-lg,var(--ui-control-px,0.5rem))] text-(length:--ui-font-size-xl) gap-2',
         itemLeadingIcon: 'size-7',
         itemLeadingAvatar: 'size-7',
         itemLeadingAvatarSize: '2xs', // @memo this wrong
@@ -136,11 +136,11 @@ export default defineTheme({
       },
       xl: {
         itemTrailing: 'gap-[var(--ui-control-gap-xl,--spacing(1.5))]',
-        label: 'p-2 text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-xl)+0.125rem))-0.125rem)] gap-2',
+        label: 'py-2 px-[var(--ui-control-px-xl,var(--ui-control-px,0.5rem))] text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-xl)+0.125rem))-0.125rem)] gap-2',
         empty: 'py-8 text-(length:--ui-font-size-4xl)',
         loading: 'py-8',
         loadingIcon: 'size-10',
-        item: 'p-2 text-(length:--ui-font-size-4xl) gap-2',
+        item: 'py-2 px-[var(--ui-control-px-xl,var(--ui-control-px,0.5rem))] text-(length:--ui-font-size-4xl) gap-2',
         itemLeadingIcon: 'size-7',
         itemLeadingAvatar: 'size-7',
         itemLeadingAvatarSize: 'xs', // @memo this wrong

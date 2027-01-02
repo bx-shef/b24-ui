@@ -88,8 +88,8 @@ export default defineTheme({
       xss: {
         input: 'ps-[20px] pe-[20px]', // [&>input]:h-10
         empty: 'py-3 text-(length:--ui-font-size-4xs)',
-        label: 'p-1 text-[length:calc(var(--ui-control-text-xss,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
-        item: 'p-1 text-(length:--ui-font-size-4xs) gap-1',
+        label: 'py-1 px-[max(0px,calc(var(--ui-control-px-xss,var(--ui-control-px,1rem))_-_--spacing(1)))] text-[length:calc(var(--ui-control-text-xss,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
+        item: 'py-1 px-[max(0px,calc(var(--ui-control-px-xss,var(--ui-control-px,1rem))_-_--spacing(1)))] text-(length:--ui-font-size-4xs) gap-1',
         itemLeadingIcon: 'size-4',
         itemLeadingAvatarSize: '3xs',
         itemLeadingChip: 'size-4',
@@ -103,8 +103,8 @@ export default defineTheme({
       xs: {
         input: 'ps-[22px] pe-[22px]', // [&>input]:h-10
         empty: 'py-3 text-(length:--ui-font-size-xs)',
-        label: 'p-1 text-[length:calc(var(--ui-control-text-xs,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
-        item: 'p-1 text-(length:--ui-font-size-xs) gap-1',
+        label: 'py-1 px-[max(0px,calc(var(--ui-control-px-xs,var(--ui-control-px,1rem))_-_--spacing(1)))] text-[length:calc(var(--ui-control-text-xs,calc(10px+0.125rem))-0.125rem)]/3 gap-1',
+        item: 'py-1 px-[max(0px,calc(var(--ui-control-px-xs,var(--ui-control-px,1rem))_-_--spacing(1)))] text-(length:--ui-font-size-xs) gap-1',
         itemLeadingIcon: 'size-4',
         itemLeadingAvatarSize: '3xs',
         itemLeadingChip: 'size-4',
@@ -118,8 +118,8 @@ export default defineTheme({
       sm: {
         input: 'ps-[28px] pe-[28px]', // [&>input]:h-11
         empty: 'py-4 text-(length:--ui-font-size-sm)',
-        label: 'p-1.5 text-[length:calc(var(--ui-control-text-sm,calc(10px+0.125rem))-0.125rem)]/3 gap-1.5',
-        item: 'p-1.5 text-(length:--ui-font-size-sm) gap-1.5',
+        label: 'py-1.5 px-[max(0px,calc(var(--ui-control-px-sm,var(--ui-control-px,1rem))_-_--spacing(1)))] text-[length:calc(var(--ui-control-text-sm,calc(10px+0.125rem))-0.125rem)]/3 gap-1.5',
+        item: 'py-1.5 px-[max(0px,calc(var(--ui-control-px-sm,var(--ui-control-px,1rem))_-_--spacing(1)))] text-(length:--ui-font-size-sm) gap-1.5',
         itemLeadingIcon: 'size-4',
         itemLeadingAvatarSize: '3xs',
         itemLeadingChip: 'size-4',
@@ -133,8 +133,8 @@ export default defineTheme({
       md: {
         input: 'ps-[40px] pe-[44px]', // [&>input]:h-12
         empty: 'py-6 text-(length:--ui-font-size-sm)',
-        label: 'p-[6px] text-[length:calc(var(--ui-control-text-md,calc(var(--ui-font-size-xs)+0.125rem))-0.125rem)] gap-[6px]',
-        item: 'p-[6px] text-(length:--ui-font-size-md) gap-[6px]',
+        label: 'py-[6px] px-[max(0px,calc(var(--ui-control-px-md,var(--ui-control-px,1rem))_-_--spacing(1)))] text-[length:calc(var(--ui-control-text-md,calc(var(--ui-font-size-xs)+0.125rem))-0.125rem)] gap-[6px]',
+        item: 'py-[6px] px-[max(0px,calc(var(--ui-control-px-md,var(--ui-control-px,1rem))_-_--spacing(1)))] text-(length:--ui-font-size-md) gap-[6px]',
         itemLeadingIcon: 'size-[20px]',
         itemLeadingAvatarSize: '2xs',
         itemLeadingChip: 'size-[20px]',
@@ -148,8 +148,8 @@ export default defineTheme({
       lg: {
         input: 'ps-[40px] pe-[44px]', // [&>input]:h-13
         empty: 'py-7 text-(length:--ui-font-size-sm)',
-        label: 'p-2 text-[length:calc(var(--ui-control-text-lg,calc(var(--ui-font-size-lg)+0.125rem))-0.125rem)] gap-2',
-        item: 'p-2 text-(length:--ui-font-size-lg) gap-2',
+        label: 'py-2 px-[max(0px,calc(var(--ui-control-px-lg,var(--ui-control-px,1rem))_-_--spacing(1)))] text-[length:calc(var(--ui-control-text-lg,calc(var(--ui-font-size-lg)+0.125rem))-0.125rem)] gap-2',
+        item: 'py-2 px-[max(0px,calc(var(--ui-control-px-lg,var(--ui-control-px,1rem))_-_--spacing(1)))] text-(length:--ui-font-size-lg) gap-2',
         itemLeadingIcon: 'size-5',
         itemLeadingAvatarSize: '2xs',
         itemLeadingChip: 'size-5',
@@ -163,8 +163,8 @@ export default defineTheme({
       xl: {
         input: 'ps-[40px] pe-[44px]', // [&>input]:h-14
         empty: 'py-8 text-(length:--ui-font-size-lg)',
-        label: 'p-2 text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-2xl)+0.125rem))-0.125rem)] gap-2',
-        item: 'p-2 text-(length:--ui-font-size-2xl) gap-2',
+        label: 'py-2 px-[max(0px,calc(var(--ui-control-px-xl,var(--ui-control-px,1rem))_-_--spacing(1)))] text-[length:calc(var(--ui-control-text-xl,calc(var(--ui-font-size-2xl)+0.125rem))-0.125rem)] gap-2',
+        item: 'py-2 px-[max(0px,calc(var(--ui-control-px-xl,var(--ui-control-px,1rem))_-_--spacing(1)))] text-(length:--ui-font-size-2xl) gap-2',
         itemLeadingIcon: 'size-6',
         itemLeadingAvatarSize: 'xs',
         itemLeadingChip: 'size-6',

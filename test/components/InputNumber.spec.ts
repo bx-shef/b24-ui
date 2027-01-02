@@ -29,6 +29,7 @@ describe('InputNumber', () => {
     ['without decrement vertical', { props: { decrement: false, orientation: 'vertical' } }],
     ['without increment and decrement', { props: { increment: false, decrement: false } }],
     ['without increment and decrement vertical', { props: { increment: false, decrement: false, orientation: 'vertical' } }],
+    ...sizes.filter((size: string) => size !== 'md').map((size: string) => [`with vertical size ${size}`, { props: { size, orientation: 'vertical' } }]),
     ...sizes.map((size: string) => [`with size ${size}`, { props: { size } }]),
     ['with highlight', { props: { highlight: true } }],
     ['with highlight air-primary-success', { props: { color: 'air-primary-success', highlight: true } }],
@@ -49,6 +50,10 @@ describe('InputNumber', () => {
     ['with decrementDisabled', { props: { decrementDisabled: true } }],
     ['with defaultValue', { props: { defaultValue: 7 } }],
     // Slots
+    ['with vertical native buttons', { props: { orientation: 'vertical', size: 'xss' }, slots: {
+      increment: () => h('button', { type: 'button' }, '+'),
+      decrement: () => h('button', { type: 'button' }, '-')
+    } }],
     ['with increment slot', { slots: { increment: () => '+' } }],
     ['with decrement slot', { slots: { decrement: () => '-' } }]
   ])
