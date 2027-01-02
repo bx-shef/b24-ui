@@ -22,7 +22,7 @@ describe('ScrollArea', () => {
     ['with virtualize padding', { props: { ...props, virtualize: { paddingStart: 20, paddingEnd: 20 } } }],
     ['with virtualize lanes', { props: { ...props, virtualize: { lanes: 3 } } }],
     ['with virtualize scrollMargin', { props: { ...props, virtualize: { scrollMargin: 10 } } }],
-    ['with virtualize external scroll element', { props: { ...props, virtualize: { getScrollElement: () => document.body, scrollMargin: 20 } } }],
+    ['with virtualize external scroll element', { props: { ...props, shadow: true, virtualize: { getScrollElement: () => document.body, scrollMargin: 20 } } }],
     ['with shadow', { props: { ...props, shadow: true } }],
     ['with horizontal shadow', { props: { ...props, orientation: 'horizontal', shadow: true } }],
     ['with shadow size', { props: { ...props, shadow: { size: 12 } } }],

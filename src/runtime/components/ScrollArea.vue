@@ -122,12 +122,12 @@ const isExternalScroll = computed(() => typeof props.virtualize === 'object' && 
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.scrollArea)({
   orientation: props.orientation,
   externalScroll: isExternalScroll.value,
-  shadow: !!props.shadow
+  shadow: !!props.shadow && !isExternalScroll.value
 }))
 
 const rootRef = useTemplateRef<ComponentPublicInstance>('rootRef')
 
-const scrollShadowStyle = computed(() => props.shadow && typeof props.shadow === 'object' && props.shadow.size !== undefined
+const scrollShadowStyle = computed(() => !isExternalScroll.value && props.shadow && typeof props.shadow === 'object' && props.shadow.size !== undefined
   ? { '--b24ui-scroll-shadow-size': `${props.shadow.size}px` }
   : undefined)
 

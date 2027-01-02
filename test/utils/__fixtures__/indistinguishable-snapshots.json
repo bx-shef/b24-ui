@@ -1795,8 +1795,7 @@
     "file": "components/__snapshots__/ScrollArea-vue.spec.ts.snap",
     "names": [
       "ScrollArea > renders with items correctly 1",
-      "ScrollArea > renders with orientation vertical correctly 1",
-      "ScrollArea > renders with shadow correctly 1"
+      "ScrollArea > renders with orientation vertical correctly 1"
     ]
   },
   {
@@ -1810,8 +1809,7 @@
     "file": "components/__snapshots__/ScrollArea.spec.ts.snap",
     "names": [
       "ScrollArea > renders with items correctly 1",
-      "ScrollArea > renders with orientation vertical correctly 1",
-      "ScrollArea > renders with shadow correctly 1"
+      "ScrollArea > renders with orientation vertical correctly 1"
     ]
   },
   {
