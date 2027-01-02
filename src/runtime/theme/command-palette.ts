@@ -15,7 +15,7 @@ export default defineTheme({
     // Air's square buttons are as tall as the field. Reserve their actual
     // width in the flex row, including when a custom button has a label.
     input: [
-      'mx-1 mt-1 min-w-0 shrink-0 self-stretch rounded-(--ui-border-radius-sm) bg-(--ui-color-design-tinted-na-bg) has-[:focus-visible]:ring has-[:focus-visible]:ring-(--b24ui-border-color)',
+      'mx-1 mt-1 min-w-0 shrink-0 self-stretch rounded-(--ui-border-radius-sm) bg-(--ui-color-design-tinted-na-bg) has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-(--ui-color-design-outline-focused-stroke)',
       'has-[>[data-slot=leading]>button]:ps-0 has-[>[data-slot=trailing]>button]:pe-0',
       '[&>[data-slot=leading]:has(>button)]:static [&>[data-slot=leading]:has(>button)]:order-first [&>[data-slot=leading]:has(>button)]:ps-0',
       '[&>[data-slot=trailing]:has(>button)]:static [&>[data-slot=trailing]:has(>button)]:pe-0',
