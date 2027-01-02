@@ -232,3 +232,16 @@ it.each([
     expect(separator.border()).toContain(`border-${axis === 'h' ? 't' : 's'}-(length:--ui-control-thickness)`)
   }
 })
+
+it('uses the Air alert roles for errors and required fields', () => {
+  const error = tv({ extend: components.chatAttachment })({ status: 'error' })
+  expect(error.root()).toContain('border-(--ui-color-design-outline-alert-stroke)')
+  expect(error.leading()).toContain('bg-(--ui-color-design-tinted-alert-bg)')
+  expect(error.leading()).toContain('text-(--ui-color-tinted-alert-icon)')
+  expect(error.leading({ class: 'text-(--custom-color)' })).not.toContain('text-(--ui-color-')
+  expect(error.leading()).toContain('outline-(--ui-color-design-outline-alert-stroke)')
+  expect(prose.field.slots.required).toContain('bg-(--ui-color-design-tinted-alert-bg)')
+  expect(prose.field.slots.required).toContain('text-(--ui-color-tinted-alert-label)')
+  const field = tv({ extend: prose.field })()
+  expect(field.required({ class: 'text-(--custom-color)' })).not.toContain('text-(--ui-color-')
+})
