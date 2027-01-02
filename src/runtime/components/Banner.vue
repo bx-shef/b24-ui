@@ -97,6 +97,7 @@ const prefix = usePrefix()
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.banner)({
   color: props.color,
+  inheritCloseColor: !(typeof props.close === 'object' && props.close?.color),
   to: !!props.to
 }))
 

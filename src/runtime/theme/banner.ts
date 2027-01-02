@@ -15,6 +15,7 @@ export default defineTheme({
       'z-50',
       'w-full',
       'bg-(--b24ui-background)',
+      'text-(--b24ui-color)',
       'transition-colors'
     ].join(' '),
     container: 'flex items-center justify-between gap-3 h-12',
@@ -34,14 +35,19 @@ export default defineTheme({
     ].join(' '),
     actions: 'flex gap-1.5 shrink-0 isolate',
     close: [
-      // @memo change color|bg for btn
-      '[--ui-btn-color:var(--b24ui-color)]',
-      'hover:bg-(--ui-color-base-white-fixed)/10',
-      'focus-visible:bg-(--ui-color-base-white-fixed)/10',
       '-me-1.5 lg:me-0'
     ].join(' ')
   },
   variants: {
+    inheritCloseColor: {
+      true: {
+        close: [
+          '[--ui-btn-color:var(--b24ui-color)]',
+          'hover:bg-(--ui-color-base-white-fixed)/10',
+          'focus-visible:bg-(--ui-color-base-white-fixed)/10'
+        ].join(' ')
+      }
+    },
     color: {
       'air-primary': { root: 'style-filled' },
       'air-primary-success': { root: 'style-filled-success' },

@@ -108,6 +108,7 @@ const appConfig = useThemeConfig() as Alert['AppConfig']
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.alert)({
   color: props.color,
+  inheritCloseColor: !(typeof props.close === 'object' && props.close?.color),
   inverted: Boolean(props.inverted),
   size: props.size,
   orientation: props.orientation,

@@ -9,6 +9,18 @@ import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
 describe('Banner', () => {
   const props = { id: 'banner' }
 
+  it('inherits the surface color unless the close button sets its own', async () => {
+    const wrapper = await mountSuspended(Banner, {
+      props: { ...props, color: 'air-primary-alert', close: true }
+    })
+    const close = () => wrapper.get('[data-slot="close"]').classes()
+    expect(close()).toContain('[--ui-btn-color:var(--b24ui-color)]')
+    await wrapper.setProps({ close: { color: 'air-primary' } })
+    expect(close()).toContain('--style-filled')
+    expect(close()).not.toContain('[--ui-btn-color:var(--b24ui-color)]')
+    expect(close()).not.toContain('hover:bg-(--ui-color-base-white-fixed)/10')
+  })
+
   renderEach(Banner, [
     // Props
     ['with id', { props }],

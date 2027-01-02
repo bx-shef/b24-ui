@@ -27,14 +27,19 @@ export default defineTheme({
     actions: 'flex flex-wrap gap-1.5 shrink-0',
     close: [
       'p-0',
-      // @memo change color|bg for btn
-      '[--ui-btn-color:var(--b24ui-color)]',
-      'hover:bg-(--ui-color-base-white-fixed)/10',
-      'focus-visible:bg-(--ui-color-base-white-fixed)/10',
       '-me-1.5 lg:me-0'
     ].join(' ')
   },
   variants: {
+    inheritCloseColor: {
+      true: {
+        close: [
+          '[--ui-btn-color:var(--b24ui-color)]',
+          'hover:bg-(--ui-color-base-white-fixed)/10',
+          'focus-visible:bg-(--ui-color-base-white-fixed)/10'
+        ].join(' ')
+      }
+    },
     color: {
       'air-primary': { root: 'style-filled' },
       'air-primary-success': { root: 'style-filled-success' },

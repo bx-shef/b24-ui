@@ -13,6 +13,7 @@ export default defineTheme({
       'p-4 sm:p-6 lg:p-8',
       'min-w-0',
       'bg-(--b24ui-background)',
+      'text-(--b24ui-color)',
       'ring ring-(--b24ui-border-color) ring-(length:--b24ui-border-width)'
     ].join(' '),
     header: [
