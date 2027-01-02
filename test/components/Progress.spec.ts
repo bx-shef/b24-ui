@@ -11,6 +11,15 @@ describe('Progress', () => {
   const animations = Object.keys(theme.variants.animation) as any
   const max = ['Waiting...', 'Cloning...', 'Migrating...', 'Deploying...', 'Done!']
 
+  it('labels the progressbar itself with getValueLabel', async () => {
+    const wrapper = await mountSuspended(Progress, {
+      props: { modelValue: 35, getValueLabel: () => 'File upload' }
+    })
+    const bar = wrapper.get('[role="progressbar"]')
+    expect(bar.attributes('aria-label')).toBe('File upload')
+    expect(bar.attributes('aria-valuenow')).toBe('35')
+  })
+
   renderEach(Progress, [
     // Props
     ['with modelValue', { props: { modelValue: 50 } }],
