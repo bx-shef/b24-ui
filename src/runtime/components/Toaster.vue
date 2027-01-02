@@ -60,7 +60,7 @@ import { useToast, toastMaxInjectionKey } from '../composables/useToast'
 import { usePortal } from '../composables/usePortal'
 import { omit } from '../utils'
 import { requestIdleCallback, cancelIdleCallback } from '../utils/prefetch'
-import { resolveCorner } from '../utils/sides'
+import { resolveCorner, useSideDirection } from '../utils/sides'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<ToasterProps>(), {
@@ -96,7 +96,8 @@ onBeforeUnmount(() => {
 })
 
 const { toasts, remove } = useToast()
-const { t, dir } = useLocale()
+const { t } = useLocale()
+const dir = useSideDirection()
 const physicalPosition = computed(() => resolveCorner(props.position, dir.value))
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Toaster['AppConfig']
@@ -224,6 +225,7 @@ const positions = computed(() => {
 
     <ToastPortal v-bind="portalProps">
       <ToastViewport
+        :dir="dir"
         :label="t('toaster.viewport')"
         :data-expanded="expanded"
         data-slot="viewport"

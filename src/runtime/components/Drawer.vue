@@ -112,7 +112,7 @@ import { useThemeIcons } from '../composables/useThemeIcons'
 import { useLocale } from '../composables/useLocale'
 import { usePortal } from '../composables/usePortal'
 import { pointerDownOutside } from '../utils/overlay'
-import { resolveSide } from '../utils/sides'
+import { resolveSide, useSideDirection } from '../utils/sides'
 import { tv } from '../utils/tv'
 import B24Button from './Button.vue'
 
@@ -132,7 +132,8 @@ const slots = defineSlots<DrawerSlots>()
 
 const props = useComponentProps('drawer', _props, theme)
 
-const { t, dir } = useLocale()
+const { t } = useLocale()
+const dir = useSideDirection()
 const physicalSide = computed(() => resolveSide(props.side, dir.value))
 const appConfig = useThemeConfig() as Drawer['AppConfig']
 const componentTheme = useComponentTheme(() => theme)

@@ -124,7 +124,7 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
-import { resolveSide } from '../utils/sides'
+import { resolveSide, useSideDirection } from '../utils/sides'
 import { tv } from '../utils/tv'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
@@ -215,7 +215,8 @@ watch(() => route.fullPath, () => {
   }
 })
 
-const { t, dir } = useLocale()
+const { t } = useLocale()
+const dir = useSideDirection()
 
 // Width in rem, `undefined` keeps the `--sidebar-width` of the theme
 const width = defineModel<number>('width')

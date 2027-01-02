@@ -5,6 +5,7 @@ import { DrawerRoot, ToastProvider } from 'reka-ui'
 import { localeContextInjectionKey } from '../../src/runtime/composables/useLocale'
 import ar from '../../src/runtime/locale/ar'
 import en from '../../src/runtime/locale/en'
+import App from '../../src/runtime/components/App.vue'
 import Header from '../../src/runtime/components/Header.vue'
 import Page from '../../src/runtime/components/Page.vue'
 import Chip from '../../src/runtime/components/Chip.vue'
@@ -50,6 +51,22 @@ describe('logical sides', () => {
     wrapper.unmount()
   })
 
+  it('uses the nearest app for simultaneous LTR and RTL corners', async () => {
+    const wrapper = await mountSuspended(App, {
+      props: { dir: 'ltr', toaster: null },
+      slots: {
+        default: () => [
+          h(Chip, { text: '1', position: 'top-end' }),
+          h(App, { dir: 'rtl', toaster: null }, { default: () => h(Chip, { text: '2', position: 'top-end' }) })
+        ]
+      }
+    })
+    const corners = wrapper.findAll('[data-slot="base"]')
+    expect(corners[0]!.classes()).toContain('right-0')
+    expect(corners[1]!.classes()).toContain('left-0')
+    wrapper.unmount()
+  })
+
   it.each([en, ar])('aligns overlay and swipe direction in $dir', async (locale) => {
     const global = { provide: { [localeContextInjectionKey]: ref(locale) } }
     const start = locale.dir === 'rtl' ? 'right' : 'left'
@@ -62,6 +79,7 @@ describe('logical sides', () => {
     expect(panel.get('[data-side]').attributes('data-side')).toBe(end)
     panel.unmount()
     const toaster = await mountSuspended(Toaster, { global, props: { position: 'bottom-start', portal: false } })
+    expect(toaster.get('[data-slot="viewport"]').attributes('dir')).toBe(locale.dir)
     expect(toaster.getComponent(ToastProvider).props('swipeDirection')).toBe(start)
     expect(toaster.get('[data-slot="viewport"]').classes()).toContain(`${start}-4`)
     toaster.unmount()

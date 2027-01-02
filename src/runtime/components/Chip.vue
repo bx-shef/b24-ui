@@ -73,8 +73,7 @@ export interface ChipSlots {
 import { computed } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
-import { resolveCorner } from '../utils/sides'
-import { useLocale } from '../composables/useLocale'
+import { resolveCorner, useSideDirection } from '../utils/sides'
 import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
@@ -87,7 +86,7 @@ const _props = withDefaults(defineProps<ChipProps>(), {
 })
 defineSlots<ChipSlots>()
 
-const { dir } = useLocale()
+const dir = useSideDirection()
 const props = useComponentProps('chip', _props, theme)
 
 const show = defineModel<boolean>('show', { default: true })

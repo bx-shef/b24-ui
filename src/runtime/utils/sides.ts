@@ -1,3 +1,13 @@
+import { computed, inject } from 'vue'
+import { localeContextInjectionKey } from '../composables/useLocale'
+
+// Unlike the shared client translator, geometry belongs to the nearest App.
+// Read the same reactive provider during SSR and hydration, including portals.
+export function useSideDirection() {
+  const locale = inject(localeContextInjectionKey, undefined)
+  return computed(() => locale?.value?.dir ?? 'ltr')
+}
+
 // Air's older flex/grid variants already mirror with the document direction.
 // Only physical positioning (overlays, corners, swipe gestures) needs an RTL swap.
 export function resolveSide<T>(side: T, dir: 'ltr' | 'rtl' = 'ltr'): Exclude<T, 'start' | 'end'> | 'left' | 'right' {

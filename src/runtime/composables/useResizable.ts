@@ -2,8 +2,7 @@ import { ref, computed, unref, isRef, watch } from 'vue'
 import type { Ref } from 'vue'
 import { useStorage } from '@vueuse/core'
 import { useCookie } from '#imports'
-import { resolveSide } from '../utils/sides'
-import { useLocale } from './useLocale'
+import { resolveSide, useSideDirection } from '../utils/sides'
 
 export type UseResizableProps = {
   /**
@@ -156,7 +155,7 @@ export function useResizable(key: string, options: Ref<UseResizableProps> | UseR
     }
   })
 
-  const { dir } = useLocale()
+  const dir = useSideDirection()
 
   type StorageType = {
     size: number
