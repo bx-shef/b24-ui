@@ -104,7 +104,7 @@ const searchTerm = computed({
   }
 })
 
-const filterProps = (filter: DropdownMenuItem['filter']) => defu(filter, { placeholder: t('dropdownMenu.search'), variant: 'none' }) as Omit<InputProps, 'modelValue' | 'defaultValue'>
+const filterProps = (filter: DropdownMenuItem['filter']) => defu(filter, { placeholder: t('dropdownMenu.search') }) as Omit<InputProps, 'modelValue' | 'defaultValue'>
 const inputProps = toRef(() => filterProps(props.filter))
 const inputRef = useTemplateRef<{ inputRef?: HTMLInputElement }>('inputRef')
 
