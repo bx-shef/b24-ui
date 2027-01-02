@@ -81,6 +81,7 @@ describe('Toast', () => {
     ['with orientation vertical', { props: { ...props, icon: SignIcon, description: 'This is a toast', actions: [{ label: 'Action' }], orientation: 'vertical' as const } }],
     ['with orientation horizontal', { props: { ...props, icon: SignIcon, description: 'This is a toast', actions: [{ label: 'Action' }], orientation: 'horizontal' as const } }],
     ['without close', { props: { ...props, close: false } }],
+    ['with close size override', { props: { ...props, close: { size: 'sm' as const, color: 'air-tertiary' as const } } }],
     ['with closeIcon', { props: { ...props, closeIcon: Cross30Icon } }],
     ['with type', { props: { ...props, type: 'background' } }],
     ['with color success', { props: { ...props, color: 'air-primary-success' } }],

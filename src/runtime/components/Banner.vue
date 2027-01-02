@@ -39,7 +39,7 @@ export interface BannerProps {
   color?: Banner['variants']['color']
   /**
    * Display a close button to dismiss the banner.
-   * `{ size: 'md', color: 'air-tertiary-no-accent' }`{lang="ts-type"}
+   * `{ size: 'xs', color: 'air-tertiary-no-accent' }`{lang="ts-type"}
    * @emits `close`
    * @defaultValue false
    */
@@ -206,7 +206,7 @@ function onClose() {
           <B24Button
             v-if="props.close"
             :icon="props.closeIcon || icons.close"
-            size="md"
+            size="xs"
             color="air-tertiary-no-accent"
             :aria-label="t('banner.close')"
             v-bind="(typeof props.close === 'object' ? props.close : {})"

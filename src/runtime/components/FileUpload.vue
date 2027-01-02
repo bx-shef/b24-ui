@@ -106,7 +106,7 @@ export interface FileUploadProps<M extends boolean = false, T extends FileUpload
   /**
    * Configure the delete button for the file.
    * When `layout` is `grid`, the default is `{ color: 'air-secondary-no-accent', size: 'xs' }`{lang="ts-type"}
-   * When `layout` is `list`, the default is `{ color: 'air-tertiary-no-accent' }`{lang="ts-type"}
+   * When `layout` is `list`, the default is `{ color: 'air-tertiary-no-accent', size: 'xs' }`{lang="ts-type"}
    */
   fileDelete?: boolean | Omit<ButtonProps, LinkPropsKeys>
   /**
