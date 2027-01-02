@@ -50,7 +50,7 @@ export default () => {
       virtualize: {
         true: {
           viewport: 'py-1 isolate',
-          empty: '-m-1'
+          empty: '-my-1'
         },
         false: {
           viewport: ''

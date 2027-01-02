@@ -2222,7 +2222,7 @@ exports[`SelectMenu > renders with virtualize correctly 1`] = `
           <!--v-if-->
         </div>
         <div id="select-menu-listbox-v-0-0" role="listbox" aria-labelledby="select-menu-v-0-0" aria-multiselectable="false" aria-orientation="vertical" data-slot="viewport" class="relative scroll-py-1 w-60 min-w-(--reka-combobox-trigger-width) flex-1 overflow-x-hidden overflow-y-auto scrollbar-thin py-1 isolate">
-          <div role="option" aria-disabled="true" data-slot="empty" class="min-h-(--popup-window-delimiter-section-height) select-none outline-none whitespace-nowrap text-center text-legend font-(--ui-font-weight-normal) py-[var(--ui-control-py-md,--spacing(2))] text-[length:var(--ui-control-text-md,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg) -m-1">No data</div>
+          <div role="option" aria-disabled="true" data-slot="empty" class="min-h-(--popup-window-delimiter-section-height) select-none outline-none whitespace-nowrap text-center text-legend font-(--ui-font-weight-normal) py-[var(--ui-control-py-md,--spacing(2))] text-[length:var(--ui-control-text-md,var(--popup-window-delimiter-font-size))]/(--ui-font-line-height-lg) -my-1">No data</div>
           <!--v-if-->
           <div data-reka-virtualizer="" style="position: relative; width: 100%; height: 160px;"></div>
           <!--v-if-->
