@@ -26,7 +26,7 @@ const theme = defineTheme({
     thumb: [
       'rounded-(--ui-border-radius-pill)',
       'bg-(--ui-color-base-white-fixed)',
-      'shadow-md ring-1 ring-black/10',
+      'shadow-md ring-1 ring-(--ui-color-base-3)',
       'outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2',
       'not-data-disabled:hover:ring-2 not-data-disabled:hover:ring-(--b24ui-background-hover)',
       'focus-visible:outline-(--b24ui-background-hover)'
