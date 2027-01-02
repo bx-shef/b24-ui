@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "0461190ca098e3ad2a08e5a16795269f14c7144e",
+  "cursor": "ec4155ac922d3d79ad79ab78fa55e2f783e3e95e",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5436,10 +5436,28 @@
       "summary": "fix(deps): declare `@tanstack/table-core` as an optional peer dependency"
     },
     "0461190ca098e3ad2a08e5a16795269f14c7144e": {
+      "pr": 938,
+      "b24ui_sha": "79916e319d57846d6b012310a70b585d6f5db2a8",
+      "decision": "port",
+      "summary": "feat(Carousel)!: build on Reka UI primitives (#7406)"
+    },
+    "2d78463beaca3e58d8d2c664d23ffa2b0db93a34": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "fix(theme): lighten the neutral soft hover (#7539)"
+    },
+    "0538cd9f41bb6b0e5ab79e0d4d95fd8918e2b2d6": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "feat(Carousel)!: build on Reka UI primitives (#7406)"
+      "summary": "fix(Alert/Tooltip): center icons on the title's first line (#7540)"
+    },
+    "ec4155ac922d3d79ad79ab78fa55e2f783e3e95e": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "no-op",
+      "summary": "fix(components): keep the menu filter on its rest fill while focused (#7541)"
     }
   }
 }
