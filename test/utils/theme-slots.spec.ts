@@ -16,7 +16,10 @@ describe('published theme shapes', () => {
     expect(components.select().slots).not.toHaveProperty('empty')
     const menu = components.selectMenu()
     expect(menu.slots.empty).toContain('text-legend')
-    expect(menu.variants.virtualize.true.empty).toBe('-m-1')
+    for (const field of [menu, components.inputMenu()]) {
+      expect(field.variants.virtualize.true.viewport).toBe('py-1 isolate')
+      expect(field.variants.virtualize.true.empty).toBe('-my-1')
+    }
   })
 
   it.each(Object.entries({ components, prose, content }))('names the target slot of each %s class', (section, themes) => {
