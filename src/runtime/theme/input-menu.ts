@@ -98,10 +98,10 @@ export default () => {
         'data-highlighted:not-data-disabled:text-label',
         'data-[state=open]:text-label',
         'data-[state=checked]:text-label',
-        'hover:bg-(--ui-color-base-black-fixed)/3 dark:hover:bg-(--ui-color-base-black-fixed)',
-        'active:bg-(--ui-color-base-black-fixed)/6 dark:active:bg-(--ui-color-base-black-fixed)',
-        'data-highlighted:not-active:bg-(--ui-color-base-black-fixed)/3 dark:data-highlighted:not-active:bg-(--ui-color-base-black-fixed)',
-        'data-[state=open]:bg-(--ui-color-base-black-fixed)/6 dark:data-[state=open]:bg-(--ui-color-base-black-fixed)',
+        'hover:not-data-disabled:bg-(--ui-color-base-7)',
+        'active:not-data-disabled:bg-(--ui-color-base-6)',
+        'data-highlighted:not-active:not-data-disabled:bg-(--ui-color-base-7)',
+        'data-[state=open]:not-data-disabled:bg-(--ui-color-base-7)',
         'transition-colors'
       ].join(' '),
       itemLeadingIcon: [

@@ -67,15 +67,15 @@ export default defineTheme({
       'hover:text-(--ui-color-base-1)',
       'data-highlighted:text-(--ui-color-base-1)',
       'data-[state=open]:text-(--ui-color-base-1)',
-      'hover:bg-(--ui-color-base-black-fixed)/3 dark:hover:bg-(--ui-color-base-black-fixed)',
-      'active:bg-(--ui-color-base-black-fixed)/6 dark:active:bg-(--ui-color-base-black-fixed)',
-      'data-highlighted:not-active:bg-(--ui-color-base-black-fixed)/3 dark:data-highlighted:not-active:bg-(--ui-color-base-black-fixed)',
-      'data-[state=open]:bg-(--ui-color-base-black-fixed)/6 dark:data-[state=open]:bg-(--ui-color-base-black-fixed)',
-      'bitrix-mobile:data-[state=open]:bg-(--ui-color-bg-state-hover-default)',
+      'hover:not-data-disabled:bg-(--ui-color-base-7)',
+      'active:not-data-disabled:bg-(--ui-color-base-6)',
+      'data-highlighted:not-active:not-data-disabled:bg-(--ui-color-base-7)',
+      'data-[state=open]:not-data-disabled:bg-(--ui-color-base-7)',
+      'bitrix-mobile:data-[state=open]:not-data-disabled:bg-(--ui-color-bg-state-hover-default)',
       'transition-colors',
       'bitrix-mobile:[[data-slot=item]+&]:border-t',
       'bitrix-mobile:border-t-(--ui-color-divider-vibrant-default)',
-      'bitrix-mobile:data-highlighted:bg-(--ui-color-bg-state-hover-default)'
+      'bitrix-mobile:data-highlighted:not-active:not-data-disabled:bg-(--ui-color-bg-state-hover-default)'
     ].join(' '),
     itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-5)',
     itemLeadingAvatar: 'shrink-0 size-4 me-1',
@@ -99,7 +99,7 @@ export default defineTheme({
     },
     active: {
       true: {
-        item: '', // bg-(--ui-color-base-black-fixed)/3
+        item: 'not-data-disabled:bg-(--ui-color-design-selection-bg)',
         itemLeadingIcon: [
           'text-(--ui-color-accent-main-primary)',
           'hover:text-(--ui-color-accent-main-primary)',

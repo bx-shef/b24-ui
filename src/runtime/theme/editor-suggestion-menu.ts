@@ -52,10 +52,10 @@ export default defineTheme({
       'text-legend hover:text-label',
       'data-highlighted:text-label',
       'data-[state=open]:text-label',
-      'hover:bg-(--ui-color-base-black-fixed)/3 dark:hover:bg-(--ui-color-base-black-fixed)',
-      'active:bg-(--ui-color-base-black-fixed)/6 dark:active:bg-(--ui-color-base-black-fixed)',
-      'data-highlighted:not-active:bg-(--ui-color-base-black-fixed)/3 dark:data-highlighted:not-active:bg-(--ui-color-base-black-fixed)',
-      'data-[state=open]:bg-(--ui-color-base-black-fixed)/6 dark:data-[state=open]:bg-(--ui-color-base-black-fixed)',
+      'hover:not-data-disabled:bg-(--ui-color-base-7)',
+      'active:not-data-disabled:bg-(--ui-color-base-6)',
+      'data-highlighted:not-active:not-data-disabled:bg-(--ui-color-base-7)',
+      'data-[state=open]:not-data-disabled:bg-(--ui-color-base-7)',
       'transition-colors'
     ].join(' '),
     itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-2)',
@@ -110,7 +110,7 @@ export default defineTheme({
     },
     active: {
       true: {
-        item: '', // bg-(--ui-color-base-black-fixed)/3
+        item: 'not-data-disabled:bg-(--ui-color-design-selection-bg)',
         itemLeadingIcon: [
           'text-(--ui-color-accent-main-primary)',
           'hover:text-(--ui-color-accent-main-primary)',

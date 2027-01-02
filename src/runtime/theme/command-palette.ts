@@ -178,14 +178,14 @@ export default defineTheme({
     },
     active: {
       true: {
-        item: 'text-label before:bg-(--ui-color-base-8)',
+        item: 'text-label not-data-disabled:before:bg-(--ui-color-design-selection-bg)',
         itemLeadingIcon: 'text-legend'
       },
       false: {
         item: [
           'text-legend',
           'data-highlighted:not-data-disabled:text-legend',
-          'data-highlighted:not-data-disabled:before:bg-(--ui-color-bg-content-secondary)',
+          'data-highlighted:not-data-disabled:before:bg-(--ui-color-base-7)',
           'transition-colors before:transition-colors'
         ].join(' '),
         itemLeadingIcon: [
