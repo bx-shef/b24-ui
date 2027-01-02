@@ -5376,62 +5376,62 @@
       "summary": "chore: re-apply v5 slot conventions after v4 sync"
     },
     "dde45c4193022dd662449a5a034bab3e24154d93": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "port",
       "summary": "fix(eslint): flag classes of custom palettes after v4 sync"
     },
     "164cce0b285ef05ea7c986c4859d15497f22d30b": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "port",
       "summary": "docs(eslint): describe the custom palettes after v4 sync"
     },
     "58907c2fe13ab0e029a1c3fb5a88439a98f3e6e2": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "no-op",
       "summary": "fix(locale): restore the v4 translations lost in the v5 sync"
     },
     "dad5134f80adaf711d0562613d5c704b18890dc1": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "port",
       "summary": "docs(eslint): restore the `New` badge and the `spacing-x` case lost in the v5 sync"
     },
     "16f103238874181b1cbf33df96808afefac3b0b2": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "no-op",
       "summary": "chore: re-apply v5 slot conventions after v4 sync"
     },
     "1db1eb9433385af850d5ad2afa0d3b3e2f6e3bc9": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "no-op",
       "summary": "fix(DropdownMenu): focus the filter on each open with `unmountOnHide: false`"
     },
     "d0f44b8e39599721f349f784ee1641c74a363051": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "no-op",
       "summary": "refactor(Drawer): drop the `animationend` fallback now that reka-ui reports the open completion"
     },
     "80c30f4d8e9ec6b72fd3e34dbe6ddc7e4dd2abea": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "no-op",
       "summary": "fix(ChatMessage): namespace the compact actions selector after v4 sync"
     },
     "01ef0a36db266d2eccfd98fad59e488558390bdb": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "no-op",
       "summary": "docs(components): drop the `Soon` badges from the unmount sections"
     },
     "05a3063ad17c8a36b685cf119191d74497eb47b6": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 936,
+      "b24ui_sha": "47390a0bd8c7e06684582fd68bc627be011edc3f",
       "decision": "no-op",
       "summary": "fix(deps): declare `@tanstack/table-core` as an optional peer dependency"
     }
