@@ -4,6 +4,8 @@ import { defineTheme } from '../utils/theme'
  * A resizable and collapsible sidebar component for dashboards.
  * ---
  */
+const menuPadding = 'px-[var(--b24ui-gutter,--spacing(4))] sm:px-[var(--b24ui-gutter,--spacing(6))]'
+
 export default defineTheme({
   slots: {
     root: [
@@ -29,9 +31,9 @@ export default defineTheme({
   variants: {
     menu: {
       true: {
-        header: 'sm:px-6',
-        body: 'sm:px-6',
-        footer: 'sm:px-6'
+        header: menuPadding,
+        body: [menuPadding, 'md:pe-[var(--b24ui-gutter,--spacing(2))]'],
+        footer: menuPadding
       }
     },
     side: {

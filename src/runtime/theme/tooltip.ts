@@ -24,11 +24,11 @@ export default defineTheme({
       'bg-[color:var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp))]',
       'text-(--ui-color-base-8)',
       'rounded-[calc(var(--ui-border-radius-3xl)-2px)]',
-      'ring ring-[color:var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp))]',
+      'ring ring-[color:var(--b24ui-border-tooltip,var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp)))]',
       'origin-(--reka-tooltip-content-transform-origin)',
       'pointer-events-auto'
     ].join(' '),
-    arrow: 'fill-[color:var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp))] stroke-[color:var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp))]',
+    arrow: 'fill-[color:var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp))] stroke-[color:var(--b24ui-border-tooltip,var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp)))]',
     text: 'text-pretty max-w-[344px] min-w-[100px]', // truncate
     kbds: `hidden lg:inline-flex items-center shrink-0 gap-0.5 not-first-of-type:before:content-[''] not-first-of-type:before:me-0.5`,
     kbdsSize: 'sm',

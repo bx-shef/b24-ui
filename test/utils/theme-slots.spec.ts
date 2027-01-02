@@ -245,3 +245,20 @@ it('uses the Air alert roles for errors and required fields', () => {
   const field = tv({ extend: prose.field })()
   expect(field.required({ class: 'text-(--custom-color)' })).not.toContain('text-(--ui-color-')
 })
+
+it('shares the tooltip border fallback between Chart and Tooltip', () => {
+  const border = 'var(--b24ui-border-tooltip,var(--b24ui-bg-tooltip,var(--ui-color-bg-content-inapp)))'
+  const tooltip = tv({ extend: components.tooltip })()
+  expect(tooltip.content()).toContain(`ring-[color:${border}]`)
+  expect(tooltip.arrow()).toContain(`stroke-[color:${border}]`)
+  expect(tv({ extend: components.chart })().root()).toContain(`[--ts-chart-tooltip-border:1px_solid_${border}]`)
+})
+
+it('uses the shared gutter only in the DashboardSidebar menu', () => {
+  const sidebar = tv({ extend: components.dashboardSidebar })()
+  for (const slot of [sidebar.header, sidebar.body, sidebar.footer]) {
+    expect(slot()).not.toContain('--b24ui-gutter')
+    expect(slot({ menu: true })).toContain('px-[var(--b24ui-gutter,--spacing(4))]')
+    expect(slot({ menu: true })).toContain('sm:px-[var(--b24ui-gutter,--spacing(6))]')
+  }
+})
