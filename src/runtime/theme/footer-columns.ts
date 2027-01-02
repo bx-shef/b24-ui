@@ -6,6 +6,8 @@ import { defineTheme } from '../utils/theme'
  */
 export default defineTheme({
   slots: {
+    start: '',
+    end: '',
     root: 'xl:grid xl:grid-cols-3 xl:gap-8',
     left: 'mb-10 xl:mb-0',
     center: 'flex flex-col lg:grid grid-flow-col auto-cols-fr gap-8 xl:col-span-2',

@@ -55,7 +55,7 @@ export interface DashboardSidebarProps<T extends DashboardSidebarMode = Dashboar
    * The side to render the toggle button on.
    * @defaultValue 'left'
    */
-  toggleSide?: 'left' | 'right'
+  toggleSide?: 'left' | 'right' | 'start' | 'end'
   /**
    * Automatically close when route changes.
    * @defaultValue true
@@ -86,6 +86,7 @@ import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
 import { useDashboard, dashboardSidebarSizes } from '../utils/dashboard'
+import { resolveSide } from '../utils/sides'
 import { tv } from '../utils/tv'
 import B24DashboardResizeHandle from './DashboardResizeHandle.vue'
 import B24DashboardSidebarToggle from './DashboardSidebarToggle.vue'
@@ -156,7 +157,7 @@ watch(() => route.fullPath, () => {
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboardSidebar)({
-  side: props.side
+  side: resolveSide(props.side)
 }))
 
 const { slideover: B24Slideover, modal: B24Modal, drawer: B24Drawer } = lazyOverlays
@@ -174,7 +175,7 @@ const menuProps = toRef(() => {
   const modeSettings: any = props.mode === 'modal'
     ? { fullscreen: true, transition: false }
     : props.mode === 'slideover'
-      ? { side: 'left', close: false }
+      ? { side: props.side === 'end' || props.side === 'start' ? props.side : 'left', close: false }
       : {}
 
   // @memo fix componentMeta
@@ -210,9 +211,9 @@ function toggleOpen() {
       <B24DashboardSidebarToggle
         v-if="props.toggle"
         v-bind="(typeof props.toggle === 'object' ? props.toggle : {})"
-        :side="props.toggleSide"
+        :side="resolveSide(props.toggleSide)"
         data-slot="toggle"
-        :class="b24ui.toggle({ class: props.b24ui?.toggle, toggleSide: props.toggleSide })"
+        :class="b24ui.toggle({ class: props.b24ui?.toggle, toggleSide: resolveSide(props.toggleSide) })"
       />
     </slot>
   </DefineToggleTemplate>
@@ -231,7 +232,7 @@ function toggleOpen() {
     </slot>
   </DefineResizeHandleTemplate>
 
-  <ReuseResizeHandleTemplate v-if="props.side === 'right'" />
+  <ReuseResizeHandleTemplate v-if="resolveSide(props.side) === 'right'" />
 
   <div
     :id="id"
@@ -256,7 +257,7 @@ function toggleOpen() {
     </div>
   </div>
 
-  <ReuseResizeHandleTemplate v-if="props.side === 'left'" />
+  <ReuseResizeHandleTemplate v-if="resolveSide(props.side) === 'left'" />
 
   <Menu
     v-if="renderMenu"
@@ -268,11 +269,11 @@ function toggleOpen() {
     <template #content="contentData">
       <slot name="content" v-bind="contentData">
         <div v-if="!!slots.header || props.mode !== 'drawer'" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header, menu: true })">
-          <ReuseToggleTemplate v-if="props.mode !== 'drawer' && props.toggleSide === 'left'" />
+          <ReuseToggleTemplate v-if="props.mode !== 'drawer' && resolveSide(props.toggleSide) === 'left'" />
 
           <slot name="header" :collapsed="false" :collapse="() => {}" />
 
-          <ReuseToggleTemplate v-if="props.mode !== 'drawer' && props.toggleSide === 'right'" />
+          <ReuseToggleTemplate v-if="props.mode !== 'drawer' && resolveSide(props.toggleSide) === 'right'" />
         </div>
 
         <div data-slot="body" :class="b24ui.body({ class: props.b24ui?.body, menu: true })">

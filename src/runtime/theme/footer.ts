@@ -6,6 +6,8 @@ import { defineTheme } from '../utils/theme'
  */
 export default defineTheme({
   slots: {
+    start: '',
+    end: '',
     root: '',
     top: 'py-8 lg:py-12',
     bottom: 'py-8 lg:py-12',

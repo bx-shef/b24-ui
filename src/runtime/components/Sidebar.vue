@@ -39,7 +39,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
    * The side to render the sidebar on.
    * @defaultValue 'left'
    */
-  side?: Sidebar['variants']['side']
+  side?: Sidebar['variants']['side'] | 'start' | 'end'
   /**
    * The title displayed in the sidebar header.
    */
@@ -124,6 +124,7 @@ import { useComponentProps, useComponentTheme, useThemeConfig } from '../composa
 import { useLocale } from '../composables/useLocale'
 import { useLazyOverlay } from '../composables/useLazyOverlay'
 import { lazyOverlays, loadOverlay } from '../utils/lazy-overlay'
+import { resolveSide } from '../utils/sides'
 import { tv } from '../utils/tv'
 import { useThemeIcons } from '../composables/useThemeIcons'
 import B24Button from './Button.vue'
@@ -244,7 +245,7 @@ function onRailPointerMove({ buttons, clientX, isPrimary }: PointerEvent) {
   if (!drag.value) return
 
   // Dragging away from the page grows the sidebar: right for a left sidebar in LTR
-  const delta = (clientX - drag.value.x) * ((props.side === 'right') === (dir.value === 'rtl') ? 1 : -1)
+  const delta = (clientX - drag.value.x) * ((resolveSide(props.side) === 'right') === (dir.value === 'rtl') ? 1 : -1)
   if (!drag.value.moved && Math.abs(delta) < 3) return
   drag.value.moved = true
 
@@ -347,7 +348,7 @@ const hasHeader = computed(() => !!slots.header || props.title || !!slots.title 
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.sidebar)({
-  side: props.side,
+  side: resolveSide(props.side),
   variant: props.variant,
   collapsible: props.collapsible,
   breakpoint: props.breakpoint,
@@ -487,7 +488,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
       :data-state="state"
       :data-collapsible="open ? undefined : props.collapsible"
       :data-variant="props.variant"
-      :data-side="props.side"
+      :data-side="resolveSide(props.side)"
       :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"
       :style="widthStyle"
     >

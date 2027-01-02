@@ -6,6 +6,8 @@ import { defineTheme } from '../utils/theme'
  */
 export default defineTheme({
   slots: {
+    start: '',
+    end: '',
     root: 'h-(--b24ui-header-height) shrink-0 flex items-center justify-between ps-[var(--b24ui-gutter,calc(var(--spacing)*2))] pe-[var(--b24ui-gutter,calc(var(--spacing)*4))] lg:ps-[var(--b24ui-gutter,calc(var(--spacing)*4))] lg:pe-[var(--b24ui-gutter,calc(var(--spacing)*4))] gap-1.5',
     left: 'flex items-center gap-1.5 min-w-0',
     icon: 'shrink-0 size-5 self-center me-1.5',

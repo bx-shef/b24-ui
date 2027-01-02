@@ -36,9 +36,9 @@ export interface ChipProps {
   size?: Chip['variants']['size']
   /**
    * The position of the chip.
-   * @defaultValue 'top-right'
+   * @defaultValue 'top-end'
    */
-  position?: Chip['variants']['position']
+  position?: Chip['variants']['position'] | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'
   /**
    * When `true`, keep the chip inside the component for rounded elements
    * @defaultValue false
@@ -73,6 +73,8 @@ export interface ChipSlots {
 import { computed } from 'vue'
 import { Primitive, Slot } from 'reka-ui'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
+import { resolveCorner } from '../utils/sides'
+import { useLocale } from '../composables/useLocale'
 import { tv } from '../utils/tv'
 
 defineOptions({ inheritAttrs: false })
@@ -85,6 +87,7 @@ const _props = withDefaults(defineProps<ChipProps>(), {
 })
 defineSlots<ChipSlots>()
 
+const { dir } = useLocale()
 const props = useComponentProps('chip', _props, theme)
 
 const show = defineModel<boolean>('show', { default: true })
@@ -99,7 +102,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.chip)({
   color: props.color,
   inverted: Boolean(props.inverted),
   size: props.size, // size.value ?? props.size
-  position: props.position,
+  position: resolveCorner(props.position ?? 'top-end', dir.value),
   inset: Boolean(props.inset),
   standalone: Boolean(props.standalone),
   hideZero: Boolean(props.hideZero),

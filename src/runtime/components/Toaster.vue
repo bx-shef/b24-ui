@@ -10,9 +10,9 @@ type Toaster = ComponentConfig<typeof theme, AppConfig, 'toaster'>
 export interface ToasterProps extends Omit<ToastProviderProps, 'swipeDirection' | 'limit' | 'toastManager'> {
   /**
    * The position on the screen to display the toasts.
-   * @defaultValue 'top-right'
+   * @defaultValue 'top-end'
    */
-  position?: Toaster['variants']['position']
+  position?: Toaster['variants']['position'] | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'
   /**
    * Expand the toasts to show multiple toasts at once.
    * @defaultValue true
@@ -60,10 +60,11 @@ import { useToast, toastMaxInjectionKey } from '../composables/useToast'
 import { usePortal } from '../composables/usePortal'
 import { omit } from '../utils'
 import { requestIdleCallback, cancelIdleCallback } from '../utils/prefetch'
+import { resolveCorner } from '../utils/sides'
 import { tv } from '../utils/tv'
 
 const _props = withDefaults(defineProps<ToasterProps>(), {
-  position: 'top-right' as const,
+  position: 'top-end' as const,
   expand: true,
   portal: true,
   duration: 5000,
@@ -95,7 +96,8 @@ onBeforeUnmount(() => {
 })
 
 const { toasts, remove } = useToast()
-const { t } = useLocale()
+const { t, dir } = useLocale()
+const physicalPosition = computed(() => resolveCorner(props.position, dir.value))
 const componentTheme = useComponentTheme(() => theme)
 const appConfig = useThemeConfig() as Toaster['AppConfig']
 
@@ -105,7 +107,7 @@ const providerProps = useForwardProps(props, ['duration', 'swipeThreshold', 'dis
 const portalProps = usePortal(toRef(() => props.portal))
 
 const swipeDirection = computed(() => {
-  switch (props.position) {
+  switch (physicalPosition.value) {
     case 'top-center':
       return 'up'
     case 'top-right':
@@ -122,7 +124,7 @@ const swipeDirection = computed(() => {
 
 // eslint-disable-next-line vue/no-dupe-keys
 const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.toaster)({
-  position: props.position,
+  position: physicalPosition.value,
   swipeDirection: swipeDirection.value
 }))
 

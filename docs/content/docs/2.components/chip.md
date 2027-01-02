@@ -149,6 +149,8 @@ slots:
 
 ### Положение {#position}
 
+По умолчанию используется `top-end`. Значения `top-start`, `top-end`, `bottom-start` и `bottom-end` учитывают направление текста.
+
 Пропс `position` меняет положение Chip.
 
 ::component-code

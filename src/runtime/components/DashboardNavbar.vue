@@ -32,7 +32,7 @@ export interface DashboardNavbarProps {
    * The side to render the toggle button on.
    * @defaultValue 'left'
    */
-  toggleSide?: 'left' | 'right'
+  toggleSide?: 'left' | 'right' | 'start' | 'end'
   class?: any
   b24ui?: DashboardNavbar['slots']
 }
@@ -43,8 +43,10 @@ export interface DashboardNavbarSlots {
   title?(props?: {}): VNode[]
   leading?(props: DashboardNavbarSlotsProps & { b24ui: DashboardNavbar['b24ui'] }): VNode[]
   trailing?(props: DashboardNavbarSlotsProps & { b24ui: DashboardNavbar['b24ui'] }): VNode[]
+  start?(props: DashboardNavbarSlotsProps): VNode[]
   left?(props: DashboardNavbarSlotsProps): VNode[]
   default?(props: DashboardNavbarSlotsProps): VNode[]
+  end?(props: DashboardNavbarSlotsProps): VNode[]
   right?(props: DashboardNavbarSlotsProps): VNode[]
   toggle?(props: DashboardNavbarSlotsProps & { b24ui: DashboardNavbar['b24ui'] }): VNode[]
 }
@@ -57,6 +59,7 @@ import { createReusableTemplate } from '@vueuse/core'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../composables/useComponentProps'
 import { useDashboard } from '../utils/dashboard'
 import { resolveAs } from '../utils'
+import { resolveSide } from '../utils/sides'
 import { tv } from '../utils/tv'
 import B24DashboardSidebarToggle from './DashboardSidebarToggle.vue'
 
@@ -89,18 +92,18 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboard
       <B24DashboardSidebarToggle
         v-if="props.toggle"
         v-bind="(typeof props.toggle === 'object' ? props.toggle : {})"
-        :side="props.toggleSide"
+        :side="resolveSide(props.toggleSide)"
         data-slot="toggle"
-        :class="b24ui.toggle({ class: props.b24ui?.toggle, toggleSide: props.toggleSide })"
+        :class="b24ui.toggle({ class: props.b24ui?.toggle, toggleSide: resolveSide(props.toggleSide) })"
       />
     </slot>
   </DefineToggleTemplate>
 
   <Primitive :as="as.root" v-bind="$attrs" data-slot="root" :class="b24ui.root({ class: [props.b24ui?.root, props.class] })">
-    <div data-slot="left" :class="b24ui.left({ class: props.b24ui?.left })">
-      <ReuseToggleTemplate v-if="props.toggleSide === 'left'" />
+    <div data-slot="left" :class="b24ui.left({ class: [props.b24ui?.left, b24ui.start({ class: props.b24ui?.start })] })">
+      <ReuseToggleTemplate v-if="resolveSide(props.toggleSide) === 'left'" />
 
-      <slot name="left" v-bind="dashboardContext">
+      <slot :name="slots.start ? 'start' : 'left'" v-bind="dashboardContext">
         <slot name="leading" v-bind="{ ...dashboardContext, b24ui }">
           <Component
             :is="props.icon"
@@ -124,10 +127,10 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.dashboard
       <slot v-bind="dashboardContext" />
     </div>
 
-    <div data-slot="right" :class="b24ui.right({ class: props.b24ui?.right })">
-      <slot name="right" v-bind="dashboardContext" />
+    <div data-slot="right" :class="b24ui.right({ class: [props.b24ui?.right, b24ui.end({ class: props.b24ui?.end })] })">
+      <slot :name="slots.end ? 'end' : 'right'" v-bind="dashboardContext" />
 
-      <ReuseToggleTemplate v-if="props.toggleSide === 'right'" />
+      <ReuseToggleTemplate v-if="resolveSide(props.toggleSide) === 'right'" />
     </div>
   </Primitive>
 </template>

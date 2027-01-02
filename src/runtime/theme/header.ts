@@ -6,6 +6,8 @@ import { defineTheme } from '../utils/theme'
  */
 export default defineTheme({
   slots: {
+    start: '',
+    end: '',
     root: 'bg-(--ui-color-bg-content-primary)/75 backdrop-blur-sm border-b border-(--ui-color-divider-default) h-(--b24ui-header-height) sticky top-0 z-50',
     container: 'flex items-center justify-between gap-3 h-full',
     left: 'lg:flex-1 flex items-center gap-1.5',
