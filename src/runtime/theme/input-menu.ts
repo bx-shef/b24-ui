@@ -137,7 +137,7 @@ export default () => {
         'data-disabled:cursor-not-allowed data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'data-disabled:select-none',
         'text-(--ui-color-design-tinted-content)',
-        'bg-(--ui-color-design-tinted-bg-alt)'
+        'bg-(--ui-color-design-tinted-bg-alt) data-[state=active]:bg-(--ui-color-design-selection-stroke)'
       ].join(' '),
       tagsItemText: 'truncate min-w-0',
       tagsItemDelete: [

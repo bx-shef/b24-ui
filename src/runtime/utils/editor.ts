@@ -1,5 +1,5 @@
 import type { Editor, Mark } from '@tiptap/vue-3'
-import type { Middleware } from '@floating-ui/dom'
+import type { Middleware, Placement } from '@floating-ui/dom'
 import { flip, shift, offset, size, autoPlacement, hide, inline } from '@floating-ui/dom'
 import { isArrayOfArray } from './index'
 import type { EditorHandlers, EditorCustomHandlers, EditorItem, FloatingUIOptions } from '../types/editor'
@@ -584,4 +584,16 @@ export function buildFloatingUIMiddleware(options: FloatingUIOptions): Middlewar
   }
 
   return middleware
+}
+
+/** Anchor the opening animation to the trigger after Floating UI flips the menu. */
+export function editorMenuOrigin(placement: Placement, rtl: boolean): string {
+  const [side, align] = placement.split('-')
+  if (side === 'left' || side === 'right') {
+    const edge = align === 'start' ? 'top' : align === 'end' ? 'bottom' : 'center'
+    return `${side === 'left' ? 'right' : 'left'} ${edge}`
+  }
+
+  const edge = !align ? 'center' : (align === 'start') !== rtl ? 'left' : 'right'
+  return `${edge} ${side === 'top' ? 'bottom' : 'top'}`
 }

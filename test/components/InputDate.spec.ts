@@ -25,6 +25,16 @@ describe('InputDate', () => {
     vi.useRealTimers()
   })
 
+  it('keeps a custom trailing action independent of the disabled segments', async () => {
+    const wrapper = await mountSuspended(InputDate, {
+      props: { disabled: true },
+      slots: { trailing: '<button type="button">Help</button>' }
+    })
+    expect(wrapper.get('[data-slot="base"]').classes()).not.toContain('data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]')
+    expect(wrapper.get('[data-slot="segment"]').classes()).toContain('data-disabled:opacity-[var(--b24ui-disabled-opacity,30%)]')
+    expect(wrapper.get('[data-slot="trailing"] button').attributes('disabled')).toBeUndefined()
+  })
+
   renderEach(InputDate, [
     // Props
     ['with modelValue', { props: { modelValue: new CalendarDate(2025, 1, 1) } }],

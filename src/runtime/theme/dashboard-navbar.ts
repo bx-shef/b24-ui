@@ -17,10 +17,10 @@ export default defineTheme({
   variants: {
     toggleSide: {
       left: {
-        toggle: ''
+        toggle: '-ms-[var(--ui-control-py-md,--spacing(1.5))]'
       },
       right: {
-        toggle: ''
+        toggle: '-me-[var(--ui-control-py-md,--spacing(1.5))]'
       }
     }
   }

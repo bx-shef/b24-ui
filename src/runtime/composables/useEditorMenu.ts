@@ -11,7 +11,7 @@ import Suggestion from '@tiptap/suggestion'
 import { PluginKey } from '@tiptap/pm/state'
 import type { Plugin } from '@tiptap/pm/state'
 import type { FloatingUIOptions } from '../types/editor'
-import { buildFloatingUIMiddleware } from '../utils/editor'
+import { buildFloatingUIMiddleware, editorMenuOrigin } from '../utils/editor'
 import { get, isArrayOfArray } from '../utils'
 
 export interface EditorMenuOptions<T = any> {
@@ -275,7 +275,8 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
       placement: floatingUIOptions.placement,
       strategy: floatingUIOptions.strategy,
       middleware
-    }).then(({ x, y, strategy }) => {
+    }).then(({ x, y, strategy, placement }) => {
+      el.style.setProperty('--ui-editor-menu-transform-origin', editorMenuOrigin(placement, getComputedStyle(el).direction === 'rtl'))
       el.style.width = 'max-content'
       el.style.position = strategy
       el.style.top = '0'
