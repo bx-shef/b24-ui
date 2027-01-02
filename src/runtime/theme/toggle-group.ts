@@ -25,7 +25,7 @@ export default defineTheme({
     },
     attached: {
       true: {
-        item: 'rounded-none data-[state=on]:z-[1] focus-visible:z-[2]'
+        item: 'rounded-none data-[state=on]:z-1 focus-visible:z-2'
       }
     }
   },
