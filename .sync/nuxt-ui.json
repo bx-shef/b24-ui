@@ -5496,8 +5496,8 @@
       "summary": "feat(theme)!: mix the dark colored hover and strong ring to match the neutral ones (#7561)"
     },
     "05bd32da485aa6bfdfe46e45e9cc2f405c8e0e73": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 943,
+      "b24ui_sha": "a604d91650dc3d2165a87580d3a74a99a6f22225",
       "decision": "port",
       "summary": "feat(theme)!: replace the opacity modifiers with color roles (#7563)"
     }
