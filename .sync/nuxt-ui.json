@@ -5646,8 +5646,8 @@
       "summary": "fix(components): drop an unsafe `as` from submenu content (#7606)"
     },
     "5475e861ed43268b2786a9387e0d51a1e8952a24": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 963,
+      "b24ui_sha": "484149817fe5027d6e5bb151e58f9c713f9cd2dd",
       "decision": "port",
       "summary": "fix(prose)!: drop object attributes bound from markdown (#7607)"
     }
