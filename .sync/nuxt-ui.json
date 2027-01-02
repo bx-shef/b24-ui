@@ -5358,8 +5358,8 @@
       "summary": "feat(components)!: use ghost xs close and remove buttons (#7465)"
     },
     "62713609e8da6c0d4923f2d52eca649f4c269f1f": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 933,
+      "b24ui_sha": "b4f7b81da447a05083c4e03844f374acb8379fa4",
       "decision": "port",
       "summary": "feat(components)!: put an xs close on the title line of every overlay header (#7478)"
     }
