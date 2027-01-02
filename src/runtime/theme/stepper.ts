@@ -10,10 +10,10 @@ export default defineTheme({
   slots: {
     root: 'flex gap-4',
     header: 'flex',
-    item: 'group text-center relative w-full',
+    item: 'group text-center relative w-full data-disabled:opacity-[var(--b24ui-disabled-opacity,75%)] data-disabled:cursor-not-allowed',
     container: 'relative',
     trigger: [
-      'cursor-pointer',
+      'enabled:cursor-pointer disabled:cursor-not-allowed',
       'rounded-full',
       'font-(--ui-font-weight-medium)',
       'text-center',
@@ -29,8 +29,6 @@ export default defineTheme({
     separator: [
       'absolute',
       'rounded-(--ui-border-radius-circle)',
-      // @memo we not fix opacity-30 - This can be useful when you want to force navigation with controls. ////
-      'group-data-[disabled]:opacity-[var(--b24ui-disabled-opacity,75%)]',
       'group-data-[state=completed]:bg-(--b24ui-background-active) bg-(--ui-color-base-6)'
     ].join(' '),
     wrapper: '',
@@ -43,13 +41,13 @@ export default defineTheme({
       horizontal: {
         root: 'flex-col',
         container: 'flex justify-center',
-        separator: 'top-[calc(50%-2px)] h-0.5',
+        separator: 'top-[calc(50%-(--spacing(0.25)))] h-0.5',
         wrapper: 'mt-1'
       },
       vertical: {
         header: 'flex-col gap-4',
         item: 'flex text-start',
-        separator: 'start-[calc(50%-1px)] -bottom-2.5 w-0.5'
+        separator: 'start-[calc(50%-(--spacing(0.25)))] -bottom-2.5 w-0.5'
       }
     },
     size: {

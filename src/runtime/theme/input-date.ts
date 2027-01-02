@@ -17,6 +17,11 @@ export default () => {
         'inline-flex items-center',
         'has-[>[data-slot=leading]>button]:ps-0 has-[>[data-slot=trailing]>button]:pe-0',
         'select-none',
+        // Slot actions may remain interactive when the date itself is disabled.
+        'data-disabled:cursor-not-allowed',
+        'data-disabled:[&>[data-slot=separatorIcon]]:opacity-[var(--b24ui-disabled-opacity,30%)]',
+        'data-disabled:[&>[data-slot=leading]>[data-slot=leadingIcon]]:opacity-[var(--b24ui-disabled-opacity,30%)]',
+        'data-disabled:[&>[data-slot=trailing]>[data-slot=trailingIcon]]:opacity-[var(--b24ui-disabled-opacity,30%)]',
         'transition-colors',
         'style-blurred-bg-input'
       ].join(' '),

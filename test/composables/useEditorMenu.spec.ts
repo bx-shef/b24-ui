@@ -2,6 +2,7 @@ import { computed } from 'vue'
 import { beforeEach, describe, expect, it, vi, expectTypeOf } from 'vitest'
 import type { SuggestionOptions } from '@tiptap/suggestion'
 import { PluginKey } from '@tiptap/pm/state'
+import { editorMenuOrigin } from '../../src/runtime/utils/editor'
 import { useEditorMenu } from '../../src/runtime/composables/useEditorMenu'
 import type { EditorMenuOptions } from '../../src/runtime/composables/useEditorMenu'
 import type { EditorSuggestionMenuProps } from '../../src/runtime/components/EditorSuggestionMenu.vue'
@@ -145,5 +146,22 @@ describe('useEditorMenu', () => {
     expectTypeOf<EditorSuggestionMenuProps['suggestion']>().toEqualTypeOf<ExpectedType>()
     expectTypeOf<EditorMentionMenuProps['suggestion']>().toEqualTypeOf<ExpectedType>()
     expectTypeOf<EditorEmojiMenuProps['suggestion']>().toEqualTypeOf<ExpectedType>()
+  })
+})
+
+describe('editorMenuOrigin', () => {
+  it.each([
+    ['bottom-start', 'left top', 'right top'],
+    ['bottom-end', 'right top', 'left top'],
+    ['top-start', 'left bottom', 'right bottom'],
+    ['top-end', 'right bottom', 'left bottom'],
+    ['top', 'center bottom', 'center bottom'],
+    ['bottom', 'center top', 'center top'],
+    ['right-start', 'left top', 'left top'],
+    ['left-end', 'right bottom', 'right bottom'],
+    ['right', 'left center', 'left center']
+  ] as const)('anchors %s in both directions', (placement, ltr, rtl) => {
+    expect(editorMenuOrigin(placement, false)).toBe(ltr)
+    expect(editorMenuOrigin(placement, true)).toBe(rtl)
   })
 })

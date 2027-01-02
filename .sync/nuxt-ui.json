@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "c984226c2124911a82a087a981da88685836209e",
+  "cursor": "3e120fd76894fb61d000b9b711d074dab2b8e33d",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5502,10 +5502,16 @@
       "summary": "feat(theme)!: replace the opacity modifiers with color roles (#7563)"
     },
     "c984226c2124911a82a087a981da88685836209e": {
+      "pr": 945,
+      "b24ui_sha": "3bce4d5e1cad5dd970c2e442028675794e996089",
+      "decision": "port",
+      "summary": "feat(components)!: read the control scale in every control (#7562)"
+    },
+    "3e120fd76894fb61d000b9b711d074dab2b8e33d": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "feat(components)!: read the control scale in every control (#7562)"
+      "summary": "fix(components): fix disabled states, menu clears and toggle offsets (#7565)"
     }
   }
 }
