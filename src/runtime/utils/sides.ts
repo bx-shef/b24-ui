@@ -1,15 +1,13 @@
 import { computed, inject } from 'vue'
 import { localeContextInjectionKey } from '../composables/useLocale'
 
-// Unlike the shared client translator, geometry belongs to the nearest App.
-// Read the same reactive provider during SSR and hydration, including portals.
+/** Read the nearest App direction during setup, SSR and hydration. Without an explicit locale the DOM inherits its direction. */
 export function useSideDirection() {
   const locale = inject(localeContextInjectionKey, undefined)
   return computed(() => locale?.value?.dir)
 }
 
-// Air's older flex/grid variants already mirror with the document direction.
-// Only physical positioning (overlays, corners, swipe gestures) needs an RTL swap.
+/** Resolve start and end to Air variant keys. Pass the locale direction only for physical edges, since flex and grid already mirror. */
 export function resolveSide<T>(side: T, dir: 'ltr' | 'rtl' = 'ltr'): Exclude<T, 'start' | 'end'> | 'left' | 'right' {
   if (side === 'start') return dir === 'rtl' ? 'right' : 'left'
   if (side === 'end') return dir === 'rtl' ? 'left' : 'right'
@@ -18,6 +16,7 @@ export function resolveSide<T>(side: T, dir: 'ltr' | 'rtl' = 'ltr'): Exclude<T, 
 
 type Corner = `${'top' | 'bottom'}-${'start' | 'end'}`
 
+/** Map a logical corner to a physical edge for badges and toast gestures. Leave centered and physical positions untouched. */
 export function resolveCorner<T>(position: T, dir: 'ltr' | 'rtl' = 'ltr'): Exclude<T, Corner> | `${'top' | 'bottom'}-${'left' | 'right'}` {
   switch (position) {
     case 'top-start': return dir === 'rtl' ? 'top-right' : 'top-left'
