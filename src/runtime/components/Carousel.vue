@@ -203,7 +203,29 @@ const appConfig = useThemeConfig() as Carousel['AppConfig']
 const componentTheme = useComponentTheme(() => theme)
 const icons = useThemeIcons()
 
-const rootProps = useForwardProps(props, ['as', 'modelValue', 'defaultValue', 'orientation', 'loop', 'align', 'slidesToScroll', 'containScroll', 'dragFree', 'skipSnaps', 'draggable', 'fade', 'autoHeight', 'inViewThreshold', 'autoplay', 'autoScroll', 'playing', 'defaultPlaying'], emits)
+const forwarded = useForwardProps(props, ['as', 'orientation', 'loop', 'align', 'containScroll', 'dragFree', 'skipSnaps', 'draggable', 'fade', 'autoHeight', 'inViewThreshold', 'autoplay', 'autoScroll', 'playing', 'defaultPlaying'], emits)
+
+// Reka builds an array for a whole group before it can measure the viewport.
+const rootProps = computed(() => {
+  const count = props.items?.length || 1
+  const step = props.slidesToScroll
+  const slidesToScroll = step === 'auto' ? step : Number.isFinite(step) ? Math.min(count, Math.max(1, Math.floor(step))) : 1
+  const last = Math.ceil(count / (slidesToScroll === 'auto' ? 1 : slidesToScroll)) - 1
+  const clamp = (index: number) => Number.isFinite(index) ? Math.max(0, Math.min(last, Math.trunc(index))) : 0
+
+  return {
+    ...forwarded.value,
+    slidesToScroll,
+    defaultValue: clamp(props.defaultValue),
+    modelValue: props.modelValue === undefined ? undefined : clamp(props.modelValue)
+  } as const
+})
+
+// Reka keeps the end arrows focusable with aria-disabled. Suppress user callbacks there too.
+function arrowProps(button: CarouselProps['prev'], enabled: boolean) {
+  if (!button || typeof button !== 'object') return
+  return enabled ? button : { ...button, onClick: undefined }
+}
 
 // eslint-disable-next-line vue/no-dupe-keys
 const prevIcon = computed(() => props.prevIcon || (dir.value === 'rtl' ? icons.arrowRight : icons.arrowLeft))
@@ -244,7 +266,7 @@ defineExpose({
   /** Go to the next snap. */
   scrollNext: () => rootContext.value?.scrollNext() ?? false,
   /** Go to the snap at `index`. */
-  scrollTo: (index: number) => rootContext.value?.changeModelValue(index) ?? false,
+  scrollTo: (index: number) => Number.isInteger(index) && (rootContext.value?.changeModelValue(index) ?? false),
   /** Start `autoplay` or `autoScroll`. */
   play: () => rootContext.value?.setPlaying(true) ?? false,
   /** Stop `autoplay` or `autoScroll`. */
@@ -254,7 +276,7 @@ defineExpose({
 
 <template>
   <CarouselRoot
-    v-slot="{ modelValue: current, snapCount }"
+    v-slot="{ modelValue: current, snapCount, canScrollPrev, canScrollNext }"
     v-bind="rootProps"
     :dir="dir"
     :wheel="props.wheelGestures"
@@ -288,7 +310,7 @@ defineExpose({
             :icon="prevIcon"
             color="air-secondary-no-accent"
             :aria-label="t('carousel.prev')"
-            v-bind="typeof props.prev === 'object' ? props.prev : undefined"
+            v-bind="arrowProps(props.prev, canScrollPrev)"
             data-slot="prev"
             :class="b24ui.prev({ class: props.b24ui?.prev })"
           />
@@ -298,7 +320,7 @@ defineExpose({
             :icon="nextIcon"
             color="air-secondary-no-accent"
             :aria-label="t('carousel.next')"
-            v-bind="typeof props.next === 'object' ? props.next : undefined"
+            v-bind="arrowProps(props.next, canScrollNext)"
             data-slot="next"
             :class="b24ui.next({ class: props.b24ui?.next })"
           />

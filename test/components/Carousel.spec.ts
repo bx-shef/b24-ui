@@ -144,6 +144,47 @@ describe('Carousel', () => {
     }
   })
 
+  it('keeps unavailable arrows focusable without invoking user callbacks', async () => {
+    const prev = vi.fn()
+    const next = vi.fn()
+    const wrapper = await mountSuspended(Carousel, {
+      props: { items: items.slice(0, 2), arrows: true, prev: { onClick: prev }, next: { onClick: next } }
+    })
+    try {
+      const back = wrapper.get('[data-slot="prev"]')
+      const forward = wrapper.get('[data-slot="next"]')
+      expect(back.attributes('aria-disabled')).toBe('true')
+      expect(back.attributes('disabled')).toBeUndefined()
+      await back.trigger('click')
+      expect(prev).not.toHaveBeenCalled()
+      await forward.trigger('click')
+      await flushPromises()
+      await forward.trigger('click')
+      expect(next).toHaveBeenCalledTimes(1)
+      await back.trigger('click')
+      expect(prev).toHaveBeenCalledTimes(1)
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('bounds the initial fade index and rejects invalid navigation', async () => {
+    const wrapper = await mountSuspended(Carousel, { props: { items, fade: true, dots: true, defaultValue: 99 } })
+    try {
+      const vm = wrapper.vm as unknown as { scrollTo: (index: number) => boolean }
+      expect(vm.scrollTo(Number.NaN)).toBe(false)
+      expect(vm.scrollTo(1.5)).toBe(false)
+      expect(wrapper.findAll('[role="tab"]')[5]!.attributes('aria-selected')).toBe('true')
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
+  it('normalizes non-finite group sizes before server rendering', async () => {
+    const html = await renderToString(createSSRApp({ render: () => h(Carousel, { items, dots: true, slidesToScroll: Infinity }) }))
+    expect(html.match(/role="tab"/g)).toHaveLength(items.length)
+  })
+
   it('emits settle once the slides rest', async () => {
     const wrapper = await mountSuspended(Carousel, {
       props: { items, arrows: true, fade: true }
