@@ -203,7 +203,7 @@ function resetState() {
       </B24FormField>
 
       <B24FormField name="range" label="Диапазон">
-        <B24Range v-model="state.range" class="mt-2.5" />
+        <B24Range v-model="state.range" class="mt-1.5" />
       </B24FormField>
 
       <B24FormField name="rating" label="InputRating">

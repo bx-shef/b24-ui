@@ -26,9 +26,9 @@ const theme = defineTheme({
     thumb: [
       'rounded-(--ui-border-radius-pill)',
       'bg-(--ui-color-base-white-fixed)',
-      'ring-2',
+      'shadow-md ring-1 ring-(--ui-color-base-3)',
       'outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2',
-      'ring-(--b24ui-background)',
+      'not-data-disabled:hover:ring-2 not-data-disabled:hover:ring-(--b24ui-background-hover)',
       'focus-visible:outline-(--b24ui-background-hover)'
     ].join(' ')
   },
@@ -50,18 +50,20 @@ const theme = defineTheme({
       'ai': { root: 'style-old-ai' }
     },
     size: {
-      xs: { thumb: 'size-[var(--ui-control-box-xs,12px)]' },
-      sm: { thumb: 'size-[var(--ui-control-box-sm,14px)]' },
-      md: { thumb: 'size-[var(--ui-control-box-md,16px)]' },
-      lg: { thumb: 'size-[var(--ui-control-box-lg,20px)]' }
+      xs: { root: '[--ui-control-thickness:1px] [--ui-control-box:var(--ui-control-box-xs,12px)]', thumb: 'size-[var(--ui-control-box-xs,12px)]' },
+      sm: { root: '[--ui-control-thickness:2px] [--ui-control-box:var(--ui-control-box-sm,14px)]', thumb: 'size-[var(--ui-control-box-sm,14px)]' },
+      md: { root: '[--ui-control-thickness:4px] [--ui-control-box:var(--ui-control-box-md,16px)]', thumb: 'size-[var(--ui-control-box-md,16px)]' },
+      lg: { root: '[--ui-control-thickness:6px] [--ui-control-box:var(--ui-control-box-lg,20px)]', thumb: 'size-[var(--ui-control-box-lg,20px)]' }
     },
     orientation: {
       horizontal: {
-        root: 'w-full',
+        root: 'w-full min-h-(--ui-control-box)',
+        track: 'h-(--ui-control-thickness)',
         range: 'h-full'
       },
       vertical: {
-        root: 'flex-col h-full',
+        root: 'flex-col h-full min-w-(--ui-control-box)',
+        track: 'w-(--ui-control-thickness)',
         range: 'w-full'
       }
     },
@@ -69,68 +71,6 @@ const theme = defineTheme({
       true: { root: 'opacity-[var(--b24ui-disabled-opacity,30%)] cursor-not-allowed' }
     }
   },
-  compoundVariants: [
-    // region horizontal ////
-    {
-      orientation: 'horizontal',
-      size: 'xs',
-      class: {
-        track: 'h-[6px]'
-      }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'sm',
-      class: {
-        track: 'h-[7px]'
-      }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'md',
-      class: {
-        track: 'h-2'
-      }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'lg',
-      class: {
-        track: 'h-[9px]'
-      }
-    },
-    // endregion ////
-    // region vertical ////
-    {
-      orientation: 'vertical',
-      size: 'xs',
-      class: {
-        track: 'w-[6px]'
-      }
-    },
-    {
-      orientation: 'vertical',
-      size: 'sm',
-      class: {
-        track: 'w-[7px]'
-      }
-    },
-    {
-      orientation: 'vertical',
-      size: 'md',
-      class: {
-        track: 'w-2'
-      }
-    },
-    {
-      orientation: 'vertical',
-      size: 'lg',
-      class: {
-        track: 'w-[9px]'
-      }
-    }
-    // endregion ////
-  ],
   defaultVariants: {
     color: 'air-primary',
     size: 'md'
@@ -142,7 +82,6 @@ const theme = defineTheme({
 export default {
   ...theme,
   compoundVariants: [
-    ...theme.compoundVariants,
     { orientation: 'horizontal', size: 'xl', class: { track: 'h-[10px]' } },
     { orientation: 'vertical', size: 'xl', class: { track: 'w-[10px]' } }
   ]

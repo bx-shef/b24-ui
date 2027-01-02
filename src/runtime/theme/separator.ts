@@ -34,18 +34,22 @@ export default defineTheme({
     orientation: {
       horizontal: {
         root: 'w-full flex-row',
-        border: 'w-full',
+        border: 'w-full border-t-(length:--ui-control-thickness)',
         container: 'mx-3 whitespace-nowrap'
       },
       vertical: {
         root: 'h-full flex-col',
-        border: 'h-full',
+        border: 'h-full border-s-(length:--ui-control-thickness)',
         container: 'my-2'
       }
     },
     size: {
-      thin: { base: '' },
-      thick: { base: '' }
+      xs: { root: '[--ui-control-thickness:1px]' },
+      sm: { root: '[--ui-control-thickness:2px]' },
+      md: { root: '[--ui-control-thickness:4px]' },
+      lg: { root: '[--ui-control-thickness:6px]' },
+      thin: { root: '[--ui-control-thickness:var(--ui-border-width-thin)]' },
+      thick: { root: '[--ui-control-thickness:var(--ui-border-width-thick)]' }
     },
     position: {
       start: { base: '' },
@@ -100,42 +104,18 @@ export default defineTheme({
       class: { container: 'mt-2' }
     },
     // endregion ////
-    // region horizontal ////
-    {
-      orientation: 'horizontal',
-      size: 'thin',
-      class: { border: 'border-t-(length:--ui-border-width-thin)' }
-    },
-    {
-      orientation: 'horizontal',
-      size: 'thick',
-      class: { border: 'border-t-(length:--ui-border-width-thick)' }
-    },
-    // endregion ////
-    // region vertical ////
-    {
-      orientation: 'vertical',
-      size: 'thin',
-      class: { border: 'border-s-(length:--ui-border-width-thin)' }
-    },
-    {
-      orientation: 'vertical',
-      size: 'thick',
-      class: { border: 'border-s-(length:--ui-border-width-thick)' }
-    },
-    // endregion ////
     // region custom for double.thick ////
     {
       type: 'double',
       size: 'thick',
       orientation: 'horizontal',
-      class: { border: 'border-t-[length:calc(var(--ui-border-width-thick)_+_1px)]' }
+      class: { border: 'border-t-[length:calc(var(--ui-control-thickness)_+_1px)]' }
     },
     {
       type: 'double',
       size: 'thick',
       orientation: 'vertical',
-      class: { border: 'border-s-[length:calc(var(--ui-border-width-thick)_+_1px)]' }
+      class: { border: 'border-s-[length:calc(var(--ui-control-thickness)_+_1px)]' }
     }
     // endregion ////
   ],

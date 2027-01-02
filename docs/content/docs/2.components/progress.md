@@ -146,7 +146,7 @@ props:
 
 ### Размер {#size}
 
-Пропс `size` меняет размер Progress.
+Пропс `size` меняет размер Progress. Размеры `xs`, `sm`, `md` и `lg` задают толщину 1, 2, 4 и 6 px соответственно. Для другой толщины задайте `--ui-control-thickness` через `b24ui.root`.
 
 ::component-code
 ---

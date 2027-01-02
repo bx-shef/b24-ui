@@ -208,3 +208,27 @@ it('preserves existing custom sizes without adding them to the built-in Air scal
   const timeline = tv({ extend: components.timeline, variants: { size: { '3xl': { wrapper: 'flex' } } } })
   expect(timeline({ size: '3xl', orientation: 'horizontal' }).wrapper()).toContain('pe-8.5')
 })
+
+it.each([
+  ['xs', 1], ['sm', 2], ['md', 4], ['lg', 6]
+] as const)('keeps the Air %s track thickness consistent across orientations', (size, px) => {
+  for (const orientation of ['horizontal', 'vertical'] as const) {
+    const axis = orientation === 'horizontal' ? 'h' : 'w'
+    const range = tv({ extend: components.range })({ size, orientation })
+    const progress = tv({ extend: components.progress })({ size, orientation })
+    const group = tv({ extend: components.progressGroup })({ size, orientation })
+    const separator = tv({ extend: components.separator })({ size, orientation })
+    for (const theme of [range, progress, group, separator]) {
+      const token = `[--ui-control-thickness:${px}px]`
+      expect(theme.root()).toContain(token)
+      const custom = theme.root({ class: '[--ui-control-thickness:11px]' })
+      expect(custom).not.toContain(token)
+      expect(custom).toContain('[--ui-control-thickness:11px]')
+    }
+    expect(range.root()).toContain(`min-${axis}-(--ui-control-box)`)
+    for (const track of [range.track(), progress.base(), group.base()]) {
+      expect(track).toContain(`${axis}-(--ui-control-thickness)`)
+    }
+    expect(separator.border()).toContain(`border-${axis === 'h' ? 't' : 's'}-(length:--ui-control-thickness)`)
+  }
+})

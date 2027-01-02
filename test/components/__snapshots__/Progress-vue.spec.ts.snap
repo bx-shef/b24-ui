@@ -1,9 +1,9 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`Progress > renders with animation carousel correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[carousel_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-rtl_2s_linear_infinite]"></div>
   </div>
   <!--v-if-->
@@ -11,9 +11,9 @@ exports[`Progress > renders with animation carousel correctly 1`] = `
 `;
 
 exports[`Progress > renders with animation carousel-inverse correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[carousel-inverse_2s_linear_infinite] motion-safe:data-[state=indeterminate]:rtl:animate-[carousel-inverse-rtl_2s_linear_infinite]"></div>
   </div>
   <!--v-if-->
@@ -21,9 +21,9 @@ exports[`Progress > renders with animation carousel-inverse correctly 1`] = `
 `;
 
 exports[`Progress > renders with animation elastic correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[elastic_2s_var(--ease-in-out)_infinite]"></div>
   </div>
   <!--v-if-->
@@ -31,9 +31,9 @@ exports[`Progress > renders with animation elastic correctly 1`] = `
 `;
 
 exports[`Progress > renders with animation loading correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -41,9 +41,9 @@ exports[`Progress > renders with animation loading correctly 1`] = `
 `;
 
 exports[`Progress > renders with animation swing correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[swing_2s_var(--ease-in-out)_infinite]"></div>
   </div>
   <!--v-if-->
@@ -51,9 +51,9 @@ exports[`Progress > renders with animation swing correctly 1`] = `
 `;
 
 exports[`Progress > renders with as correctly 1`] = `
-"<section data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<section data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -61,9 +61,9 @@ exports[`Progress > renders with as correctly 1`] = `
 `;
 
 exports[`Progress > renders with b24ui correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) w-full h-2 bg-red-200" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) w-full h-(--ui-control-thickness) bg-red-200" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -71,9 +71,9 @@ exports[`Progress > renders with b24ui correctly 1`] = `
 `;
 
 exports[`Progress > renders with class correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled flex flex-col w-48">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] flex flex-col w-48">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -81,9 +81,9 @@ exports[`Progress > renders with class correctly 1`] = `
 `;
 
 exports[`Progress > renders with color success correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled-success w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled-success [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="loading" data-value="50" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-50%);"></div>
   </div>
   <!--v-if-->
@@ -91,9 +91,9 @@ exports[`Progress > renders with color success correctly 1`] = `
 `;
 
 exports[`Progress > renders with max correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <div data-slot="status" class="flex justify-end text-legend duration-200 ease-out motion-reduce:transition-none text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm) flex-row w-(--percent) transition-[width]" style="--percent: 50%;">50% </div>
-  <div aria-valuemax="4" aria-valuemin="0" aria-valuenow="2" aria-label="50%" role="progressbar" data-state="loading" data-value="2" data-max="4" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="4" aria-valuemin="0" aria-valuenow="2" aria-label="50%" role="progressbar" data-state="loading" data-value="2" data-max="4" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="loading" data-value="2" data-max="4" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-50%);"></div>
   </div>
   <div data-slot="steps" class="grid items-end text-legend text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)">
@@ -107,9 +107,9 @@ exports[`Progress > renders with max correctly 1`] = `
 `;
 
 exports[`Progress > renders with max inverted correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <div data-slot="status" class="flex justify-end text-legend duration-200 ease-out motion-reduce:transition-none text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm) w-(--percent) transition-[width] self-end flex-row-reverse" style="--percent: 50%;">50% </div>
-  <div aria-valuemax="4" aria-valuemin="0" aria-valuenow="2" aria-label="50%" role="progressbar" data-state="loading" data-value="2" data-max="4" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="4" aria-valuemin="0" aria-valuenow="2" aria-label="50%" role="progressbar" data-state="loading" data-value="2" data-max="4" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="loading" data-value="2" data-max="4" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(50%);"></div>
   </div>
   <div data-slot="steps" class="grid items-end text-legend text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm)">
@@ -123,9 +123,9 @@ exports[`Progress > renders with max inverted correctly 1`] = `
 `;
 
 exports[`Progress > renders with modelValue correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="loading" data-value="50" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-50%);"></div>
   </div>
   <!--v-if-->
@@ -133,9 +133,9 @@ exports[`Progress > renders with modelValue correctly 1`] = `
 `;
 
 exports[`Progress > renders with orientation horizontal correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -143,9 +143,9 @@ exports[`Progress > renders with orientation horizontal correctly 1`] = `
 `;
 
 exports[`Progress > renders with orientation vertical correctly 1`] = `
-"<div data-orientation="vertical" data-slot="root" class="gap-2 style-filled h-full flex flex-row-reverse">
+"<div data-orientation="vertical" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] h-full flex flex-row-reverse">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) h-full w-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) h-full w-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading-vertical_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -153,9 +153,9 @@ exports[`Progress > renders with orientation vertical correctly 1`] = `
 `;
 
 exports[`Progress > renders with size lg correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:6px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[12px]" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -163,9 +163,9 @@ exports[`Progress > renders with size lg correctly 1`] = `
 `;
 
 exports[`Progress > renders with size md correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -173,9 +173,9 @@ exports[`Progress > renders with size md correctly 1`] = `
 `;
 
 exports[`Progress > renders with size sm correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:2px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[4px]" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -183,9 +183,9 @@ exports[`Progress > renders with size sm correctly 1`] = `
 `;
 
 exports[`Progress > renders with size xs correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:1px] w-full flex flex-col">
   <!--v-if-->
-  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-[2px]" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" role="progressbar" data-state="indeterminate" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="indeterminate" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]"></div>
   </div>
   <!--v-if-->
@@ -193,9 +193,9 @@ exports[`Progress > renders with size xs correctly 1`] = `
 `;
 
 exports[`Progress > renders with status at zero correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <div data-slot="status" class="flex justify-end text-legend duration-200 ease-out motion-reduce:transition-none text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm) flex-row w-(--percent) transition-[width]" style="--percent: fit-content;">0% </div>
-  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-label="0%" role="progressbar" data-state="loading" data-value="0" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-label="0%" role="progressbar" data-state="loading" data-value="0" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="loading" data-value="0" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-100%);"></div>
   </div>
   <!--v-if-->
@@ -203,9 +203,9 @@ exports[`Progress > renders with status at zero correctly 1`] = `
 `;
 
 exports[`Progress > renders with status correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <div data-slot="status" class="flex justify-end text-legend duration-200 ease-out motion-reduce:transition-none text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm) flex-row w-(--percent) transition-[width]" style="--percent: 50%;">50% </div>
-  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="loading" data-value="50" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-50%);"></div>
   </div>
   <!--v-if-->
@@ -213,9 +213,9 @@ exports[`Progress > renders with status correctly 1`] = `
 `;
 
 exports[`Progress > renders with status inverted correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <div data-slot="status" class="flex justify-end text-legend duration-200 ease-out motion-reduce:transition-none text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm) w-(--percent) transition-[width] self-end flex-row-reverse" style="--percent: 50%;">50% </div>
-  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="loading" data-value="50" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(50%);"></div>
   </div>
   <!--v-if-->
@@ -223,9 +223,9 @@ exports[`Progress > renders with status inverted correctly 1`] = `
 `;
 
 exports[`Progress > renders with status slot correctly 1`] = `
-"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled w-full flex flex-col">
+"<div data-orientation="horizontal" data-slot="root" class="gap-2 style-filled [--ui-control-thickness:4px] w-full flex flex-col">
   <div data-slot="status" class="flex justify-end text-legend duration-200 ease-out motion-reduce:transition-none text-(length:--ui-font-size-sm)/(--ui-font-line-height-sm) flex-row w-(--percent) transition-[width]" style="--percent: 50%;">Status slot</div>
-  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-2" style="transform: translateZ(0);">
+  <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="50" aria-label="50%" role="progressbar" data-state="loading" data-value="50" data-max="100" data-slot="base" class="relative overflow-hidden rounded-(--ui-border-radius-pill) bg-(--ui-color-base-5) w-full h-(--ui-control-thickness)" style="transform: translateZ(0);">
     <div data-state="loading" data-value="50" data-max="100" data-slot="indicator" class="rounded-(--ui-border-radius-pill) size-full transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse bg-(--b24ui-background) motion-safe:data-[state=indeterminate]:animate-[progressbar-loading_2s_infinite]" style="transform: translateX(-50%);"></div>
   </div>
   <!--v-if-->

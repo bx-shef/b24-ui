@@ -782,11 +782,11 @@ exports[`AuthForm > renders with providers correctly 1`] = `
         </div>
       </button></div>
     <!---->
-    <div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row">
+    <div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:var(--ui-border-width-thin)]">
       <!--v-if-->
-      <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-solid border-t-(length:--ui-border-width-thin)"></div>
+      <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-t-(length:--ui-control-thickness) border-solid"></div>
       <div data-slot="container" class="font-[family-name:var(--ui-font-family-primary)] font-(--ui-font-weight-normal) flex text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) whitespace-nowrap mx-3"><span data-slot="label" class="">or</span></div>
-      <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-solid border-t-(length:--ui-border-width-thin)"></div>
+      <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-t-(length:--ui-control-thickness) border-solid"></div>
       <!--v-if-->
     </div>
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
@@ -909,11 +909,11 @@ exports[`AuthForm > renders with separator correctly 1`] = `
         </div>
       </button></div>
     <!---->
-    <div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row">
+    <div data-orientation="horizontal" role="separator" data-slot="root" class="flex items-center text-center w-full flex-row [--ui-control-thickness:var(--ui-border-width-thin)]">
       <!--v-if-->
-      <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-solid border-t-(length:--ui-border-width-thin)"></div>
+      <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-t-(length:--ui-control-thickness) border-solid"></div>
       <div data-slot="container" class="font-[family-name:var(--ui-font-family-primary)] font-(--ui-font-weight-normal) flex text-(--ui-color-design-plain-na-content-secondary) text-(length:--ui-font-size-sm)/(--ui-font-line-height-reset) whitespace-nowrap mx-3"><span data-slot="label" class="">Or by email</span></div>
-      <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-solid border-t-(length:--ui-border-width-thin)"></div>
+      <div data-slot="border" class="border-(--ui-color-divider-vibrant-default) w-full border-t-(length:--ui-control-thickness) border-solid"></div>
       <!--v-if-->
     </div>
     <form id="v-0-0-0" method="post" class="space-y-5" data-slot="form">
