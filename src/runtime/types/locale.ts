@@ -23,6 +23,9 @@ export type Messages = {
   carousel: {
     dots: string
     goto: string
+    roledescription: string
+    slide: string
+    slideLabel: string
     next: string
     prev: string
   }

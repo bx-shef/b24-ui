@@ -7,15 +7,16 @@ const orientation = ref('horizontal' as keyof typeof theme.variants.orientation)
 const toggles = reactive({
   loop: false,
   skipSnaps: false,
+  draggable: true,
   arrows: false,
   dots: false,
   autoplay: false,
   autoScroll: false,
   autoHeight: false,
   fade: false,
-  classNames: false,
   wheelGestures: false
 })
+const accentActive = ref(false)
 const bind = computed(() => ({ ...toggles, orientation: orientation.value }))
 
 const items = Array.from({ length: 6 }).map((_, index) => ({
@@ -28,18 +29,19 @@ const items = Array.from({ length: 6 }).map((_, index) => ({
 <template>
   <PlaygroundPage>
     <template #controls>
-      <B24Select v-model="orientation" class="w-44" :items="orientations" placeholder="Orientation" size="xs" />
+      <B24Select v-model="orientation" class="w-44" :items="orientations" placeholder="Ориентация" size="xs" />
       <B24Switch v-for="(_, key) in toggles" :key="key" v-model="toggles[key]" :label="key" size="xs" />
+      <B24Switch v-model="accentActive" label="Акцент на активном слайде" size="xs" />
     </template>
 
     <div class="space-y-11 min-h-0">
-      <template v-if="toggles.classNames">
-        <B24Carousel v-slot="{ item }" v-bind="bind" :items="items" :b24ui="{ item: 'basis-[70%] transition-opacity ease-in-out [&:not(.is-snapped)]:opacity-10', container: 'h-[352px]' }" class="w-full max-w-xl mx-auto">
+      <template v-if="accentActive">
+        <B24Carousel v-slot="{ item }" v-bind="bind" :items="items" :b24ui="{ item: 'basis-[70%] motion-safe:transition-opacity not-data-active:opacity-10', container: 'h-[352px]' }" class="w-full max-w-xl mx-auto">
           <img :src="item.src" class="rounded-lg">
         </B24Carousel>
       </template>
       <template v-else-if="toggles.autoHeight">
-        <B24Carousel v-slot="{ item }" v-bind="bind" :items="items" :b24ui="{ container: 'transition-[height] duration-200' }" class="w-full max-w-md mx-auto">
+        <B24Carousel v-slot="{ item }" v-bind="bind" :items="items" :b24ui="{ viewport: 'motion-safe:transition-[height] duration-200' }" class="w-full max-w-md mx-auto">
           <img :src="item.src" class="rounded-lg">
         </B24Carousel>
       </template>

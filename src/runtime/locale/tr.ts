@@ -28,6 +28,9 @@ export default defineLocale<Messages>({
       yearPicker: 'Yıl seçici'
     },
     carousel: {
+      roledescription: 'karusel',
+      slide: 'slayt',
+      slideLabel: '{slide} / {total}',
       dots: 'Görüntülenecek slaytı seç',
       goto: '{slide} slaydına git',
       next: 'Sonraki',

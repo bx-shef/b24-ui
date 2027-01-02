@@ -28,6 +28,9 @@ export default defineLocale<Messages>({
       yearPicker: 'वर्ष चयनकर्ता'
     },
     carousel: {
+      roledescription: 'कैरोसेल',
+      slide: 'स्लाइड',
+      slideLabel: '{total} में से {slide}',
       dots: 'प्रदर्शित करने के लिए स्लाइड चुनें',
       goto: '{slide} पर जाएँ',
       next: 'अगला',

@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: 'Карусель с прокруткой, перетаскиванием и смахиванием на основе Embla.'
+description: 'Карусель с прокруткой, перетаскиванием и смахиванием.'
 category: data
 keywords:
   - карусель
@@ -16,13 +16,13 @@ links:
   - label: Nuxt UI
     iconName: NuxtIcon
     to: https://ui.nuxt.com/docs/components/carousel
-  - label: Embla
-    to: https://www.embla-carousel.com/docs/v8/api
+  - label: Reka UI
+    to: https://reka-ui.com/docs/components/carousel
 ---
 
 ## Использование {#usage}
 
-Компонент Carousel показывает список элементов каруселью.
+Carousel показывает список элементов. Прокрутка использует примитивы Reka UI и CSS Scroll Snap.
 
 ::component-example
 ---
@@ -34,7 +34,7 @@ class: '!p-0'
 ::
 
 ::note
-На компьютере карусель можно тянуть мышью по горизонтали.
+На компьютере карусель можно тянуть мышью, на телефоне — смахивать. `:draggable="false"` отключает жесты, стрелки и точки продолжают работать.
 ::
 
 ### Элементы {#items}
@@ -123,7 +123,7 @@ options:
 
 ### Точки {#dots}
 
-Пропс `dots` выводит точки, по которым можно перейти к нужному слайду.
+Пропс `dots` выводит точки перехода и связывает их со слайдами для навигации с клавиатуры.
 
 ::component-example
 ---
@@ -132,7 +132,7 @@ class: 'p-8 pb-12'
 ---
 ::
 
-Число точек зависит от того, сколько слайдов видно сразу:
+Число точек равно числу позиций прокрутки. Одна позиция может охватывать несколько слайдов. `slides-to-scroll` задаёт шаг, а `contain-scroll` определяет, как учитываются позиции у краёв:
 
 ::component-example
 ---
@@ -141,13 +141,13 @@ class: 'p-8 px-16 pb-12'
 ---
 ::
 
-## Плагины {#plugins}
+## Управление прокруткой {#scrolling}
 
-Carousel подключает официальные [плагины Embla Carousel](https://www.embla-carousel.com/docs/v8/plugins). Плагин загружается, только когда включён его пропс.
+`default-value` задаёт начальную позицию, `v-model` управляет текущей. Индексация начинается с нуля. Когда `slides-to-scroll` больше 1, индекс относится к группе слайдов. `update:model-value` сообщает о смене позиции, `settle` — о завершении прокрутки на новой позиции.
 
 ### Автопрокрутка по слайдам {#autoplay}
 
-Пропс `autoplay` — `true` или объект настроек [плагина Autoplay](https://www.embla-carousel.com/docs/v8/plugins/autoplay) — листает слайды сам.
+Пропс `autoplay` принимает `true` или объект с `delay` в миллисекундах, `stopOnInteraction` и `stopOnLastSnap`. Автопрокрутка приостанавливается при наведении мыши и останавливается, когда карусель получает фокус с клавиатуры.
 
 ::component-example
 ---
@@ -157,12 +157,12 @@ class: 'p-8 px-16 pb-12'
 ::
 
 ::note
-В примере включён `loop` — карусель бесконечная.
+В примере включён `loop`, поэтому после последней позиции карусель возвращается к первой. Через `v-model:playing` можно добавить свою кнопку запуска и паузы. Передайте `:default-playing="false"`, чтобы остановить автопрокрутку до первого запуска.
 ::
 
 ### Непрерывная прокрутка {#auto-scroll}
 
-Пропс `auto-scroll` — `true` или объект настроек [плагина Auto Scroll](https://www.embla-carousel.com/docs/v8/plugins/auto-scroll) — прокручивает ленту непрерывно.
+Пропс `auto-scroll` принимает `true` или объект с `speed` в пикселях в секунду, `direction` (`forward` или `backward`) и `stopOnInteraction`. Он прокручивает ленту непрерывно.
 
 ::component-example
 ---
@@ -177,7 +177,7 @@ class: 'p-8 px-16 pb-12'
 
 ### Высота по слайду {#auto-height}
 
-Пропс `auto-height` — `true` или объект настроек [плагина Auto Height](https://www.embla-carousel.com/docs/v8/plugins/auto-height) — подгоняет высоту карусели под самый высокий видимый слайд.
+Пропс `auto-height` подгоняет область просмотра под высоту самого высокого видимого слайда. Работает в горизонтальной ориентации.
 
 ::component-example
 ---
@@ -187,27 +187,12 @@ class: 'p-8 pt-16'
 ::
 
 ::note
-Класс `transition-[height]` у контейнера делает смену высоты плавной.
-::
-
-### Классы состояния {#class-names}
-
-Пропс `class-names` — `true` или объект настроек [плагина Class Names](https://www.embla-carousel.com/docs/v8/plugins/class-names) — ставит слайдам классы состояния (`is-snapped` и другие).
-
-::component-example
----
-name: 'carousel-class-names-example'
-class: 'p-8'
----
-::
-
-::note
-Классы `transition-opacity [&:not(.is-snapped)]:opacity-10` у `item` плавно гасят слайды вне центра.
+Класс `transition-[height]` в слоте темы `viewport` делает смену высоты плавной.
 ::
 
 ### Смена затуханием {#fade}
 
-Пропс `fade` — `true` или объект настроек [плагина Fade](https://www.embla-carousel.com/docs/v8/plugins/fade) — меняет слайды затуханием вместо прокрутки.
+Пропс `fade` накладывает слайды друг на друга и меняет их прозрачность при переходе.
 
 ::component-example
 ---
@@ -218,7 +203,7 @@ class: 'p-8 pb-12'
 
 ### Колесо мыши {#wheel-gestures}
 
-Пропс `wheel-gestures` — `true` или объект настроек [плагина Wheel Gestures](https://www.embla-carousel.com/docs/v8/plugins/wheel-gestures) — листает карусель колесом мыши или тачпадом.
+Пропс `wheel-gestures` включает перелистывание колесом мыши.
 
 ::note
 Прокрутите карусель колесом мыши.
@@ -233,9 +218,20 @@ class: 'p-8 px-16'
 
 ## Примеры {#examples}
 
+### С активным слайдом {#with-active-slide}
+
+Активный слайд получает `data-active`, а видимый в области просмотра — `data-in-view`. Те же состояния доступны в слоте по умолчанию как `active` и `inView`. В примере `not-data-active:opacity-10` приглушает остальные слайды.
+
+::component-example
+---
+name: 'carousel-active-example'
+class: 'p-8'
+---
+::
+
 ### С миниатюрами {#with-thumbnails}
 
-Метод [`scrollTo`](https://www.embla-carousel.com/docs/v8/api/methods#scrollto) у [`emblaApi`](#expose) переходит к слайду по нажатию на миниатюру под каруселью.
+Используйте слот `#dot`, чтобы заменить точку миниатюрой и сохранить клавиатурную навигацию. Слот получает индекс позиции `index` и признак текущей позиции `active`. В этом примере каждой позиции соответствует один слайд.
 
 ::component-example
 ---
@@ -272,12 +268,18 @@ const carousel = useTemplateRef('carousel')
 </template>
 ```
 
-Доступны свойства:
+Доступны свойства и методы:
 
 | Имя | Тип |
 | ---- | ---- |
-| `emblaRef`{lang="ts-type"} | `Ref<HTMLElement \| null>`{lang="ts-type"} |
-| `emblaApi`{lang="ts-type"} | [`Ref<EmblaCarouselType \| null>`{lang="ts-type"}](https://www.embla-carousel.com/docs/v8/api/methods#typescript) |
+| `snapCount`{lang="ts-type"} | `number`{lang="ts-type"} |
+| `canScrollPrev`{lang="ts-type"} | `boolean`{lang="ts-type"} |
+| `canScrollNext`{lang="ts-type"} | `boolean`{lang="ts-type"} |
+| `scrollPrev()`{lang="ts-type"} | `() => boolean`{lang="ts-type"} |
+| `scrollNext()`{lang="ts-type"} | `() => boolean`{lang="ts-type"} |
+| `scrollTo(index)`{lang="ts-type"} | `(index: number) => boolean`{lang="ts-type"} |
+| `play()`{lang="ts-type"} | `() => boolean`{lang="ts-type"} |
+| `stop()`{lang="ts-type"} | `() => boolean`{lang="ts-type"} |
 
 ## Тема {#theme}
 

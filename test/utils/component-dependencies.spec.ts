@@ -16,7 +16,7 @@ describe('published component dependencies', () => {
     'utils/editor.ts'
   ])('declares the editor, carousel and table imports of %s', (file) => {
     const source = readFileSync(`src/runtime/${file}`, 'utf8')
-    const imports = source.matchAll(/(?:from|import|declare module)\s*\(?['"](@tiptap\/[\w-]+|embla-carousel[\w-]*|@tanstack\/(?:vue-table|table-core))(?=[/'"])/g)
+    const imports = source.matchAll(/(?:from|import|declare module)\s*\(?['"](@tiptap\/[\w-]+|reka-ui|@tanstack\/(?:vue-table|table-core))(?=[/'"])/g)
     const packages = new Set(Array.from(imports, match => match[1]!))
     expect(packages.size).toBeGreaterThan(0)
     for (const name of packages) {

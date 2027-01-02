@@ -29,6 +29,9 @@ export default defineLocale<Messages>({
       yearPicker: 'منتقي السنة'
     },
     carousel: {
+      roledescription: 'عرض شرائح',
+      slide: 'شريحة',
+      slideLabel: '{slide} من {total}',
       dots: 'اختر الشريحة لعرضها',
       goto: 'انتقل إلى {slide}',
       next: 'التالي',

@@ -28,6 +28,9 @@ export default defineLocale<Messages>({
       yearPicker: 'Pemilih tahun'
     },
     carousel: {
+      roledescription: 'korsel',
+      slide: 'slide',
+      slideLabel: '{slide} dari {total}',
       dots: 'Pilih slide untuk ditampilkan',
       goto: 'Buka {slide}',
       next: 'Selanjutnya',
