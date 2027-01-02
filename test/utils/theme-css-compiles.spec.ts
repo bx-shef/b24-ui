@@ -121,6 +121,10 @@ const prefixed = await compile('@import "tailwindcss" prefix(tw);', {
 })
 
 const overrides = [
+  ['progress', 'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]', 'border-radius: var(--b24ui-control-radius,var(--ui-border-radius-pill))'],
+  ['progress-group', 'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]', 'border-radius: var(--b24ui-control-radius,var(--ui-border-radius-pill))'],
+  ['range', 'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]', 'border-radius: var(--b24ui-control-radius,var(--ui-border-radius-pill))'],
+  ['switch', 'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]', 'border-radius: var(--b24ui-control-radius,var(--ui-border-radius-pill))'],
   ['range', 'size-[var(--ui-control-box-md,16px)]', 'width: var(--ui-control-box-md,16px)'],
   ['tree', '[--b24ui-tree-spacing:--spacing(1)]', '--b24ui-tree-spacing: var(--spacing)'],
   ['tree', 'ms-[calc(var(--ui-control-px-md,--spacing(2.5))+var(--ui-control-icon-size-md,--spacing(5))/2)]', 'margin-inline-start: calc(var(--ui-control-px-md,'],

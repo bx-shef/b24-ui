@@ -13,11 +13,11 @@ export default defineTheme({
     root: 'gap-2',
     base: [
       'relative overflow-hidden',
-      'rounded-(--ui-border-radius-pill)',
+      'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]',
       'bg-(--ui-color-base-5)'
     ].join(' '),
     indicator: [
-      'rounded-(--ui-border-radius-pill)',
+      'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]',
       'size-full',
       'transition-transform duration-200 ease-out motion-reduce:transition-none motion-reduce:data-[state=indeterminate]:animate-pulse',
       'bg-(--b24ui-background)'

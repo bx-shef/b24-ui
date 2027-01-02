@@ -16,7 +16,7 @@ export default defineTheme({
       'group/switch cursor-pointer',
       'inline-flex items-center',
       'shrink-0',
-      'rounded-(--ui-border-radius-pill)',
+      'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]',
       'outline-(--ui-color-background-transparent)',
       'focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2',
       'transition-[background] duration-200',
@@ -28,7 +28,7 @@ export default defineTheme({
     thumb: [
       'group relative', 'pointer-events-none',
       'flex items-center justify-center',
-      'rounded-(--ui-border-radius-pill)',
+      'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]',
       'bg-(--ui-color-base-white-fixed)',
       'shadow-lg',
       'ring-0',

@@ -13,18 +13,18 @@ const theme = defineTheme({
     root: 'relative flex items-center select-none touch-none',
     track: [
       'relative',
-      'rounded-(--ui-border-radius-pill)',
+      'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]',
       'bg-(--ui-color-base-5)',
       'grow',
       'overflow-hidden'
     ].join(' '),
     range: [
       'absolute',
-      'rounded-(--ui-border-radius-pill)',
+      'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]',
       'bg-(--b24ui-background)'
     ].join(' '),
     thumb: [
-      'rounded-(--ui-border-radius-pill)',
+      'rounded-[var(--b24ui-control-radius,var(--ui-border-radius-pill))]',
       'bg-(--ui-color-base-white-fixed)',
       'shadow-md ring-1 ring-(--ui-color-base-3)',
       'outline-transparent focus-visible:outline-[length:var(--b24ui-focus-width,2px)] focus-visible:outline-offset-2',
