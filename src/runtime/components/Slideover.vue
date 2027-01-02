@@ -56,8 +56,8 @@ export interface SlideoverProps extends DialogRootProps {
   portal?: boolean | string | HTMLElement
   /**
    * Display a close button to dismiss the slideover.
-   * `{ color: 'air-primary' }`{lang="ts"} for `left`, `right`, `bottom`
-   * `{ color: 'air-tertiary' }`{lang="ts"} for `top`
+   * `{ color: 'air-primary', size: 'lg' }`{lang="ts"} for the external button
+   * `{ color: 'air-tertiary-no-accent', size: 'xs' }`{lang="ts"} for `top` or `inset`
    * @defaultValue true
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
@@ -290,6 +290,7 @@ watch(panel, (element, _, onCleanup) => {
             <div
               v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (!isBtnCloseExternal && (props.close || !!slots.close)) || !!slots.actions"
               data-slot="header"
+              :data-close-only="!slots.header && !slots.actions && !props.title && !slots.title && !props.description && !slots.description ? '' : undefined"
               :class="b24ui.header({ class: props.b24ui?.header })"
             >
               <slot name="header" :close="close">
@@ -313,25 +314,27 @@ watch(panel, (element, _, onCleanup) => {
                   </DialogDescription>
                 </div>
 
-                <slot name="actions" />
+                <div v-if="!!slots.actions || (!isBtnCloseExternal && (props.close || !!slots.close))" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
+                  <slot name="actions" />
 
-                <template v-if="!isBtnCloseExternal && (props.close || !!slots.close)">
-                  <DialogClose v-if="props.close || !!slots.close" as-child>
-                    <slot name="close" :b24ui="b24ui">
-                      <B24Button
-                        v-if="props.close"
-                        :icon="props.closeIcon || icons.close"
-                        class="group"
-                        color="air-tertiary-no-accent"
-                        :aria-label="t('slideover.close')"
-                        size="lg"
-                        v-bind="(typeof props.close === 'object' ? props.close : {})"
-                        data-slot="close"
-                        :class="b24ui.close({ class: props.b24ui?.close })"
-                      />
-                    </slot>
-                  </DialogClose>
-                </template>
+                  <template v-if="!isBtnCloseExternal && (props.close || !!slots.close)">
+                    <DialogClose v-if="props.close || !!slots.close" as-child>
+                      <slot name="close" :b24ui="b24ui">
+                        <B24Button
+                          v-if="props.close"
+                          :icon="props.closeIcon || icons.close"
+                          class="group"
+                          color="air-tertiary-no-accent"
+                          :aria-label="t('slideover.close')"
+                          size="xs"
+                          v-bind="(typeof props.close === 'object' ? props.close : {})"
+                          data-slot="close"
+                          :class="b24ui.close({ class: props.b24ui?.close })"
+                        />
+                      </slot>
+                    </DialogClose>
+                  </template>
+                </div>
               </slot>
             </div>
 

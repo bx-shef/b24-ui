@@ -361,7 +361,12 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.modal)({
             :tabindex="illustrated ? -1 : undefined"
             :class="b24ui.contentWrapper({ class: props.b24ui?.contentWrapper, scrollbarThin: illustrated && !props.scrollable && Boolean(props.scrollbarThin) })"
           >
-            <div v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.actions || (illustrated && !!slots.illustration)" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
+            <div
+              v-if="!!slots.header || (props.title || !!slots.title) || (props.description || !!slots.description) || (props.close || !!slots.close) || !!slots.actions || (illustrated && !!slots.illustration)"
+              data-slot="header"
+              :data-close-only="!slots.header && !slots.actions && !props.title && !slots.title && !props.description && !slots.description && !illustrated ? '' : undefined"
+              :class="b24ui.header({ class: props.b24ui?.header })"
+            >
               <slot name="header" :close="close">
                 <div
                   v-if="props.title || !!slots.title || props.description || !!slots.description || (illustrated && !!slots.illustration)"
@@ -391,31 +396,41 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.modal)({
                   </DialogDescription>
                 </div>
 
-                <slot name="actions" />
+                <div v-if="illustrated && slots.actions" data-slot="actions" :class="b24ui.actions({ class: props.b24ui?.actions })">
+                  <slot name="actions" />
+                </div>
+                <div
+                  v-if="(!illustrated && !!slots.actions) || props.close || !!slots.close"
+                  :data-slot="illustrated ? 'closeWrapper' : 'actions'"
+                  :class="illustrated ? b24ui.closeWrapper({ class: props.b24ui?.closeWrapper }) : b24ui.actions({ class: props.b24ui?.actions })"
+                >
+                  <slot v-if="!illustrated" name="actions" />
 
-                <B24Button
-                  v-if="confirmation?.loading && (props.close || slots.close)"
-                  disabled
-                  :icon="props.closeIcon || icons.close"
-                  color="air-tertiary-no-accent"
-                  :aria-label="t('modal.close')"
-                  data-slot="close"
-                  :class="b24ui.close({ class: props.b24ui?.close })"
-                />
-                <DialogClose v-else-if="props.close || !!slots.close" as-child>
-                  <slot name="close" :b24ui="b24ui">
-                    <B24Button
-                      v-if="props.close"
-                      :icon="props.closeIcon || icons.close"
-                      size="md"
-                      color="air-tertiary-no-accent"
-                      :aria-label="t('modal.close')"
-                      v-bind="(typeof props.close === 'object' ? props.close : {})"
-                      data-slot="close"
-                      :class="b24ui.close({ class: props.b24ui?.close })"
-                    />
-                  </slot>
-                </DialogClose>
+                  <B24Button
+                    v-if="confirmation?.loading && (props.close || slots.close)"
+                    disabled
+                    size="xs"
+                    :icon="props.closeIcon || icons.close"
+                    color="air-tertiary-no-accent"
+                    :aria-label="t('modal.close')"
+                    data-slot="close"
+                    :class="b24ui.close({ class: props.b24ui?.close })"
+                  />
+                  <DialogClose v-else-if="props.close || !!slots.close" as-child>
+                    <slot name="close" :b24ui="b24ui">
+                      <B24Button
+                        v-if="props.close"
+                        :icon="props.closeIcon || icons.close"
+                        size="xs"
+                        color="air-tertiary-no-accent"
+                        :aria-label="t('modal.close')"
+                        v-bind="(typeof props.close === 'object' ? props.close : {})"
+                        data-slot="close"
+                        :class="b24ui.close({ class: props.b24ui?.close })"
+                      />
+                    </slot>
+                  </DialogClose>
+                </div>
               </slot>
             </div>
 

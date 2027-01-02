@@ -50,7 +50,7 @@ describe('PromoModal', () => {
     expect(dialog.find('[data-slot="cornflower"]').exists()).toBe(false)
     expect(dialog.get('[data-slot="root"]').classes()).toContain('flex-col')
     expect(await axe(dialog.element)).toHaveNoViolations()
-    await dialog.get('[data-slot="actions"] button').trigger('click')
+    await dialog.get('[data-slot="footer"] [data-slot="actions"] button').trigger('click')
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
@@ -85,7 +85,7 @@ describe('PromoModal', () => {
       { label: 'Done' }
     ]
     const wrapper = await mountSuspended(PromoModal, { props: { ...props, actions }, attachTo: document.body })
-    const buttons = wrapper.findAll('[data-slot="actions"] button')
+    const buttons = wrapper.findAll('[data-slot="footer"] [data-slot="actions"] button')
     await buttons[0]!.trigger('click')
     await buttons[1]!.trigger('click')
     expect(click).toHaveBeenCalledTimes(2)
@@ -102,7 +102,7 @@ describe('PromoModal', () => {
     const save = { key: 1, label: 'Save', loadingAuto: true, closeOnClick: false, onClick: () => pending }
     const cancel = { label: 'Cancel', loadingAuto: true }
     const wrapper = await mountSuspended(PromoModal, { props: { ...props, actions: [save, cancel] }, attachTo: document.body })
-    const buttons = () => wrapper.findAll('[data-slot="actions"] button')
+    const buttons = () => wrapper.findAll('[data-slot="footer"] [data-slot="actions"] button')
     await buttons()[0]!.trigger('click')
     await wrapper.setProps({ actions: [cancel, save] })
     expect(buttons()[0]!.attributes('disabled')).toBeUndefined()

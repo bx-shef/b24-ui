@@ -58,7 +58,7 @@ export interface DrawerProps extends Pick<DrawerRootProps, 'modal' | 'open' | 'd
   portal?: boolean | string | HTMLElement
   /**
    * Display a close button to dismiss the drawer.
-   * `{ size: 'md', color: 'air-tertiary-no-accent' }`{lang="ts-type"}
+   * `{ size: 'xs', color: 'air-tertiary-no-accent' }`{lang="ts-type"}
    * @defaultValue false
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
@@ -312,7 +312,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.drawer)({
                         <B24Button
                           v-if="props.close"
                           :icon="props.closeIcon || icons.close"
-                          size="md"
+                          size="xs"
                           color="air-tertiary-no-accent"
                           :aria-label="t('drawer.close')"
                           v-bind="(typeof props.close === 'object' ? props.close : {})"

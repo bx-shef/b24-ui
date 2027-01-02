@@ -23,6 +23,7 @@ describe('Sidebar', () => {
     ['with title', { props: { title: 'Sidebar Title' } }],
     ['with description', { props: { title: 'Sidebar Title', description: 'Sidebar Description' } }],
     ['with close', { props: { title: 'Sidebar Title', close: true, collapsible: 'icon' as const } }],
+    ['with close and description', { props: { title: 'Title', description: 'Description', close: true, collapsible: 'icon' as const } }],
     ['with mode modal', { props: { mode: 'modal' as const, menu: { portal: false } } }],
     ['with mode slideover', { props: { mode: 'slideover' as const, menu: { portal: false } } }],
     ['with mode drawer', { props: { mode: 'drawer' as const, menu: { portal: false } } }],

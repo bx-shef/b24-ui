@@ -11,6 +11,26 @@ describe('Modal decisions', () => {
   const cancel = { key: 'cancel', label: 'Cancel' } as const
   const actions = [save, discard, cancel]
 
+  it.each([true, false])('keeps illustrated header actions in flow with close=%s', async (close) => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { ...props, close, b24ui: { closeWrapper: 'custom-corner' }, confirm: { layout: 'illustrated', actions: [save, cancel] } },
+      slots: { actions: () => h('button', 'Help') }
+    })
+    try {
+      const header = wrapper.get('[data-slot="header"]')
+      expect(header.classes()).toContain('flex-col')
+      const group = header.get('[data-slot="actions"]')
+      expect(group.classes()).toContain('flex-wrap')
+      expect(group.classes()).not.toContain('absolute')
+      expect(group.text()).toBe('Help')
+      const corner = header.find('[data-slot="closeWrapper"]')
+      expect(corner.exists()).toBe(close)
+      if (close) expect(corner.classes()).toEqual(expect.arrayContaining(['absolute', 'custom-corner']))
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   it('focuses overflowing conditions and makes an error the starting point for retry', async () => {
     const confirm = { layout: 'illustrated', actions: [save, cancel] } as const
     const wrapper = await mountSuspended(Modal, {
