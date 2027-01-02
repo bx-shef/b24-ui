@@ -28,6 +28,9 @@ export default defineLocale<Messages>({
       yearPicker: '年份选择器'
     },
     carousel: {
+      roledescription: '轮播',
+      slide: '幻灯片',
+      slideLabel: '第 {slide} 张，共 {total} 张',
       dots: '选择要显示的幻灯片',
       goto: '转到第 {slide} 张',
       next: '下一步',

@@ -28,6 +28,9 @@ export default defineLocale<Messages>({
       yearPicker: 'Bộ chọn năm'
     },
     carousel: {
+      roledescription: 'băng chuyền',
+      slide: 'slide',
+      slideLabel: '{slide} trên {total}',
       dots: 'Chọn slide để hiển thị',
       goto: 'Đi đến {slide}',
       next: 'Tiếp',

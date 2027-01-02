@@ -28,6 +28,9 @@ export default defineLocale<Messages>({
       yearPicker: 'Выбор года'
     },
     carousel: {
+      roledescription: 'карусель',
+      slide: 'слайд',
+      slideLabel: '{slide} из {total}',
       dots: 'Выберите слайд для отображения',
       goto: 'Перейти к слайду {slide}',
       next: 'Далее',

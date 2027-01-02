@@ -28,6 +28,9 @@ export default defineLocale<Messages>({
       yearPicker: 'Year picker'
     },
     carousel: {
+      roledescription: 'carousel',
+      slide: 'slide',
+      slideLabel: '{slide} of {total}',
       dots: 'Select slide to display',
       goto: 'Go to {slide}',
       next: 'Next',

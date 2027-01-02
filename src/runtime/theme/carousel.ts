@@ -1,23 +1,10 @@
 import { defineTheme } from '../utils/theme'
-/**
- * Carousel
- * A carousel with motion and swipe built on Embla.
- * ---
- * Ported from nuxt/ui v4 `src/runtime/theme/carousel.ts`: same slots and the
- * `orientation` and `active` variants. Fork adaptations: the theme is a plain
- * object — upstream's `options.theme.transitions` switch does not exist here,
- * so the dot always has `motion-safe:transition`; `bg-accented` →
- * `--ui-color-divider-vibrant-default`, the active `bg-inverted` →
- * `--ui-color-accent-main-primary`, the dot's focus ring the design focus
- * token `--ui-color-design-outline-focused-stroke` (as `link.ts`).
- *
- * @see https://www.embla-carousel.com/
- */
+
 export default defineTheme({
   slots: {
-    root: 'relative focus:outline-none',
-    viewport: 'overflow-hidden',
-    container: 'flex items-start',
+    root: 'relative',
+    viewport: 'outline-(--ui-color-design-outline-focused-stroke) focus-visible:outline-[length:var(--b24ui-focus-width,3px)]',
+    container: 'items-start',
     item: 'min-w-0 shrink-0 basis-full',
     controls: '',
     arrows: '',
@@ -34,16 +21,21 @@ export default defineTheme({
   variants: {
     orientation: {
       vertical: {
-        container: 'flex-col -mt-4',
+        container: '-mt-4',
         item: 'pt-4',
         prev: 'top-4 sm:-top-12 left-1/2 -translate-x-1/2 rotate-90 rtl:-rotate-90',
         next: 'bottom-4 sm:-bottom-12 left-1/2 -translate-x-1/2 rotate-90 rtl:-rotate-90'
       },
       horizontal: {
-        container: 'flex-row -ms-4',
+        container: '-ms-4',
         item: 'ps-4',
         prev: 'start-4 sm:-start-12 top-1/2 -translate-y-1/2',
         next: 'end-4 sm:-end-12 top-1/2 -translate-y-1/2'
+      }
+    },
+    fade: {
+      true: {
+        item: 'motion-safe:transition-opacity motion-safe:duration-300 motion-safe:ease-out'
       }
     },
     active: {

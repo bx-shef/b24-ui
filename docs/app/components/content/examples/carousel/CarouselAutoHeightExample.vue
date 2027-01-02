@@ -11,19 +11,19 @@ const items = [
 
 <template>
   <B24Carousel
-    v-slot="{ item }"
+    v-slot="{ item, index }"
     auto-height
     arrows
     dots
     :items="items"
     :b24ui="{
-      container: 'transition-[height]',
+      viewport: 'motion-safe:transition-[height]',
       controls: 'absolute -top-8 inset-x-12',
       dots: '-top-7',
       dot: 'w-6 h-1'
     }"
     class="w-full max-w-xs mx-auto"
   >
-    <img :src="item" width="320" height="320" class="rounded-lg" loading="lazy">
+    <img :src="item" width="320" :height="index % 2 === 0 ? 320 : 160" class="w-full rounded-lg" loading="lazy">
   </B24Carousel>
 </template>
