@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "e104936c2edaa5aa7f85beea99f691d7ed336c89",
+  "cursor": "9e294060c7015aedc9ca3191df5ea600cc9a4915",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5310,16 +5310,22 @@
       "summary": "feat(components)!: remove motion-v dependency (#7371)"
     },
     "54eb9e9aabf177741e7289b7ef64d778faea6971": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 926,
+      "b24ui_sha": "b57d6c863a699e208e91947edda02040ee382198",
       "decision": "port",
       "summary": "feat(components)!: render the menu filter as an inset field (#7395)"
     },
     "e104936c2edaa5aa7f85beea99f691d7ed336c89": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 926,
+      "b24ui_sha": "b57d6c863a699e208e91947edda02040ee382198",
       "decision": "skip",
       "summary": "docs: call v5 a beta instead of an alpha (#7438)"
+    },
+    "9e294060c7015aedc9ca3191df5ea600cc9a4915": {
+      "pr": "pending-merge",
+      "b24ui_sha": "pending-merge",
+      "decision": "port",
+      "summary": "feat(components)!: make control icons smaller at xs and sm (#7427)"
     }
   }
 }
