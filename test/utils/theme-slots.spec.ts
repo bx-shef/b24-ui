@@ -214,10 +214,10 @@ it.each([
 ] as const)('keeps the Air %s track thickness consistent across orientations', (size, px) => {
   for (const orientation of ['horizontal', 'vertical'] as const) {
     const axis = orientation === 'horizontal' ? 'h' : 'w'
-    const range = tv(components.range)({ size, orientation })
-    const progress = tv(components.progress)({ size, orientation })
-    const group = tv(components.progressGroup)({ size, orientation })
-    const separator = tv(components.separator)({ size, orientation })
+    const range = tv({ extend: components.range })({ size, orientation })
+    const progress = tv({ extend: components.progress })({ size, orientation })
+    const group = tv({ extend: components.progressGroup })({ size, orientation })
+    const separator = tv({ extend: components.separator })({ size, orientation })
     for (const theme of [range, progress, group, separator]) {
       const token = `[--ui-control-thickness:${px}px]`
       expect(theme.root()).toContain(token)
