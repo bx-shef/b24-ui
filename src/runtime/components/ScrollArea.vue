@@ -127,9 +127,12 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.scrollAre
 
 const rootRef = useTemplateRef<ComponentPublicInstance>('rootRef')
 
-const scrollShadowStyle = computed(() => !isExternalScroll.value && props.shadow && typeof props.shadow === 'object' && props.shadow.size !== undefined
-  ? { '--b24ui-scroll-shadow-size': `${props.shadow.size}px` }
-  : undefined)
+const scrollShadowStyle = computed(() => {
+  if (isExternalScroll.value || !props.shadow || typeof props.shadow !== 'object') return
+  const { size } = props.shadow
+  if (typeof size !== 'number' || !Number.isFinite(size) || size < 0) return
+  return { '--b24ui-scroll-shadow-size': `${size}px` }
+})
 
 const isRtl = computed(() => dir.value === 'rtl')
 const isHorizontal = computed(() => props.orientation === 'horizontal')
