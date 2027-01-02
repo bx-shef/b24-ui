@@ -20,8 +20,8 @@ export default defineTheme({
       'focus:outline-none'
     ].join(' '),
     contentWrapper: 'flex-1 flex flex-col gap-0',
-    header: 'px-[var(--b24ui-gutter,calc(var(--spacing)*4))] py-4 sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] flex items-stretch justify-between gap-1.5 min-h-(--b24ui-header-height)',
-    wrapper: 'min-h-full flex-1 flex flex-col items-start justify-center gap-0',
+    header: 'data-close-only:min-h-0 data-close-only:pb-0 data-close-only:border-b-0 px-[var(--b24ui-gutter,calc(var(--spacing)*4))] py-4 sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] flex items-stretch justify-between gap-1.5 min-h-(--b24ui-header-height)',
+    wrapper: 'min-h-full min-w-0 wrap-anywhere flex-1 flex flex-col items-start justify-center gap-0',
     body: [
       'px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))] flex-1',
       'text-(--ui-color-base-2)',
@@ -63,7 +63,9 @@ export default defineTheme({
     finePrint: 'mt-5 text-center text-sm leading-normal text-(--ui-color-base-2)',
     error: 'mt-4 font-medium text-(--ui-color-base-1)',
     cancel: 'text-(--ui-color-base-2)!',
-    close: '[--ui-btn-height:24px] pointer-coarse:min-h-11 pointer-coarse:min-w-11'
+    actions: '[[data-slot=wrapper]:has(>[data-slot=description])+&]:self-start ms-auto flex shrink-0 items-center gap-1.5 self-center min-h-6',
+    closeWrapper: '',
+    close: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11'
   },
   variants: {
     warning: {
@@ -73,9 +75,10 @@ export default defineTheme({
     },
     illustrated: {
       true: {
-        header: 'relative shrink-0 px-10 pt-7 pb-5 sm:px-12 pointer-coarse:px-14 sm:pointer-coarse:px-14',
+        header: 'relative flex-col shrink-0 px-10 pt-7 pb-5 sm:px-12 pointer-coarse:px-14 sm:pointer-coarse:px-14',
         wrapper: 'items-center text-center min-h-0 min-w-0',
-        close: 'absolute top-3 end-3',
+        actions: 'ms-0 w-full min-w-0 flex-wrap justify-center',
+        closeWrapper: 'absolute top-3 end-3',
         title: 'w-full text-[22px] leading-tight text-balance',
         body: 'mx-auto w-full max-w-[26rem] text-[15px] text-(--ui-color-base-1) leading-normal [&_a]:wrap-anywhere'
       }

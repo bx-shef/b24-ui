@@ -20,6 +20,7 @@ describe('Drawer', () => {
     ['with title', { props: { ...props, title: 'Title' } }],
     ['with description', { props: { ...props, title: 'Title', description: 'Description' } }],
     ['with close', { props: { ...props, title: 'Title', close: true } }],
+    ['with close and description', { props: { ...props, title: 'Title', description: 'Description', close: true } }],
     ['with closeIcon', { props: { ...props, title: 'Title', close: true, closeIcon: Cross30Icon } }],
     ...sides.map<[string, { props: DrawerProps }]>(side => [`with side ${side}`, { props: { ...props, side, title: 'Title', description: 'Description' } }]),
     ...sides.map<[string, { props: DrawerProps }]>(side => [`with side ${side} without inset`, { props: { ...props, side, inset: false, title: 'Title', description: 'Description' } }]),

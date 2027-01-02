@@ -13,8 +13,8 @@ export default defineTheme({
     content: 'group/drawer fixed base-mode bg-[color:var(--b24ui-bg-overlay,var(--ui-color-bg-content-primary))] ring ring-(--ui-color-divider-default) flex focus:outline-none [interpolate-size:allow-keywords] transition-[translate,scale,height,width,filter,clip-path] duration-300 ease-out data-[swiping]:duration-0 data-[swiping]:cursor-grabbing [--bleed:3rem] [--snap-offset:var(--drawer-snap-point-offset,0px)] [--stack:max(0,calc(var(--drawer-stack,0)-var(--drawer-swipe-progress,0)))] scale-[calc(1-var(--stack)*0.05)] data-[stacked]:brightness-95 data-[stacked]:overflow-hidden after:pointer-events-none after:absolute after:bg-inherit',
     handle: 'relative flex shrink-0 before:absolute cursor-grab active:cursor-grabbing group-data-swiping/drawer:cursor-grabbing transition-opacity ease-out group-data-stacked/drawer:opacity-0 after:shrink-0 after:rounded-full after:bg-(--ui-color-divider-default) after:opacity-70 after:transition-opacity after:ease-out hover:after:opacity-100 active:after:opacity-100',
     // Fades back in once the drawer has grown back, so nothing moves while visible.
-    container: 'w-full flex-1 min-h-0 flex flex-col gap-4 p-4 sm:p-6 overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100',
-    header: 'shrink-0 flex items-center gap-1.5 min-h-8',
+    container: 'w-full flex-1 min-h-0 flex flex-col gap-4 p-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:p-[var(--b24ui-gutter,calc(var(--spacing)*6))] overflow-y-auto transition-opacity duration-300 ease-out delay-200 group-data-stacked/drawer:opacity-0 group-data-stacked/drawer:delay-0 group-data-stacked/drawer:duration-100',
+    header: 'shrink-0 flex items-center gap-1.5 min-h-6',
     wrapper: 'min-w-0 flex-1',
     title: [
       'font-[family-name:var(--b24ui-font-heading,var(--ui-font-family-primary))]',
@@ -28,7 +28,7 @@ export default defineTheme({
       'text-description',
       'text-(length:--ui-font-size-sm)'
     ].join(' '),
-    actions: 'flex items-center gap-1.5 shrink-0 ms-auto',
+    actions: '[[data-slot=wrapper]:has(>[data-slot=description])+&]:self-start flex items-center gap-1.5 shrink-0 min-h-6 ms-auto',
     // Let the container scroll as a fallback when the keyboard leaves too little room for the fixed zones.
     body: 'min-h-11 empty:min-h-0 flex-1 overflow-y-auto',
     footer: 'shrink-0 flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center md:justify-end',

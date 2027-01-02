@@ -11,6 +11,17 @@ import Cross30Icon from '@bitrix24/b24icons-vue/actions/Cross30Icon'
 describe('Modal', () => {
   const props = { open: true, portal: false }
 
+  it('keeps internal actions and close together beside the title', async () => {
+    const wrapper = await mountSuspended(Modal, {
+      props: { ...props, title: 'Settings', description: 'Details', b24ui: { actions: 'custom-actions' } },
+      slots: { actions: () => 'Help' }
+    })
+    const actions = wrapper.get('[data-slot="header"] > .custom-actions')
+    expect(actions.text()).toContain('Help')
+    expect(actions.get('[data-slot="close"]').classes()).toContain('ui-btn-xs')
+    expect(wrapper.get('[data-slot="header"]').attributes('data-close-only')).toBeUndefined()
+  })
+
   renderEach(Modal, [
     // Props
     ['with open', { props }],

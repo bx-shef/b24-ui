@@ -26,10 +26,10 @@ export default defineTheme({
       '[--sheet-bottom:calc(100dvh-var(--slideover-height,100dvh)-var(--slideover-offset,0px))]'
     ].join(' '),
     header: [
-      'shrink-0 max-h-[35%] overflow-auto rounded-t-[inherit] py-4 px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))]',
+      'data-close-only:min-h-0 data-close-only:pb-0 data-close-only:border-b-0 shrink-0 max-h-[35%] overflow-auto rounded-t-[inherit] py-4 px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))]',
       'flex items-center gap-x-3 gap-y-1.5'
     ].join(' '),
-    wrapper: 'min-w-0 wrap-anywhere',
+    wrapper: 'min-w-0 flex-1 wrap-anywhere has-[>[data-slot=description]]:self-start',
     body: [
       'w-full min-h-0 min-w-0',
       'flex-1 overflow-auto overscroll-contain px-[var(--b24ui-gutter,calc(var(--spacing)*4))] sm:px-[var(--b24ui-gutter,calc(var(--spacing)*6))]'
@@ -60,6 +60,7 @@ export default defineTheme({
       '*:shrink-0 *:pointer-events-auto [&>*:focus-visible]:outline-offset-[-3px] [&>*:focus-visible]:outline-[length:var(--b24ui-focus-width,2px)] [&>*:focus-visible]:outline-current',
       '[&>*>[data-slot=baseLine]]:h-full [&>*>[data-slot=baseLine]]:px-0'
     ].join(' '),
+    actions: '[[data-slot=wrapper]:has(>[data-slot=description])+&]:self-start ms-auto flex shrink-0 items-center gap-1.5 self-center min-h-6',
     close: 'pointer-coarse:min-h-11 pointer-coarse:min-w-11',
     closeLabel: 'truncate',
     customClose: 'w-auto! min-w-[43px] h-[36px]!',
@@ -212,14 +213,12 @@ export default defineTheme({
     {
       inset: true,
       class: {
-        close: 'absolute top-4 end-4',
         externalActions: 'ms-4 me-16 mt-4 gap-2 shrink-0'
       }
     },
     {
       side: 'top',
       class: {
-        close: 'absolute top-4 end-4',
         externalActions: 'ms-4 me-16 mt-4 gap-2 shrink-0'
       }
     },

@@ -51,7 +51,7 @@ export interface SidebarProps<T extends SidebarMode = SidebarMode> {
   /**
    * Display a close button to collapse the sidebar.
    * Only renders when `collapsible` is not `none`.
-   * `{ size: 'md', color: 'neutral', variant: 'ghost' }`{lang="ts-type"}
+   * `{ size: 'xs', color: 'air-tertiary-no-accent' }`{lang="ts-type"}
    * @defaultValue false
    */
   close?: boolean | Omit<ButtonProps, LinkPropsKeys>
@@ -409,7 +409,12 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
 
 <template>
   <DefineContentTemplate>
-    <div v-if="hasHeader" data-slot="header" :class="b24ui.header({ class: props.b24ui?.header })">
+    <div
+      v-if="hasHeader"
+      data-slot="header"
+      :data-close-only="!slots.header && !slots.actions && !props.title && !slots.title && !props.description && !slots.description ? '' : undefined"
+      :class="b24ui.header({ class: props.b24ui?.header })"
+    >
       <slot name="header" :state="state" :open="open" :close="closeSidebar">
         <div v-if="props.title || !!slots.title || props.description || !!slots.description" data-slot="wrapper" :class="b24ui.wrapper({ class: props.b24ui?.wrapper })">
           <p v-if="props.title || !!slots.title" data-slot="title" :class="b24ui.title({ class: props.b24ui?.title })">
@@ -432,7 +437,7 @@ const renderMenu = useLazyOverlay(() => openMobile.value || (props.menu as Modal
             <B24Button
               v-if="canClose"
               :icon="props.closeIcon || icons.close"
-              size="md"
+              size="xs"
               color="air-tertiary-no-accent"
               :aria-label="t('sidebar.close')"
               v-bind="(typeof props.close === 'object' ? props.close : {})"
