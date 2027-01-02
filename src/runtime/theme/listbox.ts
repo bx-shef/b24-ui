@@ -48,7 +48,7 @@ export default defineTheme({
       'text-label',
       'data-highlighted:not-data-disabled:text-label',
       'data-[state=checked]:text-label',
-      'data-highlighted:not-data-disabled:before:bg-(--ui-color-base-black-fixed)/3 dark:data-highlighted:not-data-disabled:before:bg-(--ui-color-base-black-fixed)',
+      'data-highlighted:not-data-disabled:before:bg-(--ui-color-base-7)',
       'transition-colors before:transition-colors'
     ].join(' '),
     itemLeadingIcon: 'size-[25px] shrink-0 text-(--ui-color-base-5)',

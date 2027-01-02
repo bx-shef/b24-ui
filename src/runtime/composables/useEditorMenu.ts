@@ -238,11 +238,30 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
       .filter(group => group.length > 0)
   })
 
-  // Get only selectable items (excluding labels and separators) for keyboard navigation
-  const selectableItems = computed<T[]>(() => {
-    return filteredItems.value.filter((item: any) => {
-      return item.type !== 'label' && item.type !== 'separator'
-    })
+  function isSelectable(item: T) {
+    const data = item as { type?: string, disabled?: boolean }
+    return data != null && !data.disabled && data.type !== 'label' && data.type !== 'separator'
+  }
+
+  // Match the rendered group order, including when a search ranks groups differently.
+  const selectableItems = computed(() => filteredGroups.value.flatMap(group => group.filter(isSelectable)))
+  let selectedCommand: T | undefined
+  function selectIndex(index: number) {
+    selectedIndex.value = index
+    selectedCommand = selectableItems.value[index]
+  }
+
+  function reconcileSelection() {
+    const current = selectableItems.value
+    const retained = selectedCommand === undefined ? -1 : current.indexOf(selectedCommand)
+    selectIndex(retained >= 0 ? retained : Math.max(0, Math.min(selectedIndex.value, current.length - 1)))
+  }
+
+  const stopSelectionWatch = watch(selectableItems, () => {
+    if (!renderer) return
+    const previous = selectedIndex.value
+    reconcileSelection()
+    if (previous !== selectedIndex.value) handleHover?.(selectedIndex.value)
   })
 
   // Build middleware array based on options (following BubbleMenu pattern)
@@ -329,7 +348,7 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
 
     // Define onHover handler that updates both state and renderer
     handleHover = (index: number) => {
-      selectedIndex.value = index
+      selectIndex(index)
       if (renderer) {
         renderer.updateProps({
           groups: filteredGroups.value,
@@ -395,10 +414,7 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
         return
       }
 
-      // Reset selected index if out of bounds
-      if (selectedIndex.value >= selectableItems.value.length) {
-        selectedIndex.value = Math.max(0, selectableItems.value.length - 1)
-      }
+      reconcileSelection()
 
       // If menu was closed but we have items now, reopen it
       if (menuState.value === 'closed' && filteredItems.value.length) {
@@ -437,27 +453,17 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
     setup(menuProps: any) {
       function handleClick(e: MouseEvent, item: T, selectableIndex: number) {
         e.preventDefault()
-        menuProps.onSelect(item, selectableIndex)
+        if (isSelectable(item)) menuProps.onSelect(item, selectableIndex)
       }
 
       function handleMouseEnter(selectableIndex: number) {
         // Update selected index on hover via callback
-        menuProps.onHover(selectableIndex)
+        if (selectableIndex >= 0) menuProps.onHover(selectableIndex)
       }
 
       return () => {
         const groupsData = menuProps.groups as T[][]
-        // Build a map of selectable items to their indices
-        const selectableIndexMap = new Map<T, number>()
         let selectableCounter = 0
-        for (const group of groupsData) {
-          for (const item of group) {
-            const itemData = item as any
-            if (itemData.type !== 'label' && itemData.type !== 'separator') {
-              selectableIndexMap.set(item, selectableCounter++)
-            }
-          }
-        }
 
         return h('div', {
           'class': options.b24ui.value.content(),
@@ -499,14 +505,15 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
               }
 
               // Render regular item
-              const selectableIndex = selectableIndexMap.get(item)!
+              const selectableIndex = isSelectable(item) ? selectableCounter++ : -1
               const isHighlighted = selectableIndex === menuProps.selectedIndex
 
               return h('div', {
-                'key': `item-${selectableIndex}`,
+                'key': `item-${groupIndex}-${itemInGroupIndex}`,
                 'class': options.b24ui.value.item({ class: itemData.class, active: false }),
                 'role': 'option',
                 'aria-selected': isHighlighted,
+                'aria-disabled': itemData.disabled ? 'true' : undefined,
                 'data-highlighted': isHighlighted ? '' : undefined,
                 'data-disabled': itemData.disabled ? '' : undefined,
                 'onMousedown': (e: MouseEvent) => handleClick(e, item, selectableIndex),
@@ -544,14 +551,14 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
       return filtered.slice(0, limit)
     },
     command: ({ editor, range, props }: any) => {
-      options.onSelect(editor, range, props)
+      if (isSelectable(props)) options.onSelect(editor, range, props)
     },
     render: () => {
       // Define keydown handler that will be stored and called globally
       keyDownHandler = (props: { event: KeyboardEvent }) => {
         const { event } = props
 
-        if (!renderer || !selectableItems.value.length) {
+        if (!renderer) {
           return false
         }
 
@@ -561,9 +568,12 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
           return true
         }
 
+        reconcileSelection()
+        if (!selectableItems.value.length) return false
+
         // Handle ArrowUp
         if (event.key === 'ArrowUp') {
-          selectedIndex.value = (selectedIndex.value + selectableItems.value.length - 1) % selectableItems.value.length
+          selectIndex((selectedIndex.value + selectableItems.value.length - 1) % selectableItems.value.length)
           renderer?.updateProps({
             groups: filteredGroups.value,
             selectedIndex: selectedIndex.value,
@@ -576,7 +586,7 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
 
         // Handle ArrowDown
         if (event.key === 'ArrowDown') {
-          selectedIndex.value = (selectedIndex.value + 1) % selectableItems.value.length
+          selectIndex((selectedIndex.value + 1) % selectableItems.value.length)
           renderer?.updateProps({
             groups: filteredGroups.value,
             selectedIndex: selectedIndex.value,
@@ -603,6 +613,7 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
       const handlers = {
         onStart: (suggestionProps: SuggestionProps) => {
           // Start at first selectable item (index 0 in selectableItems)
+          selectedCommand = undefined
           selectedIndex.value = 0
 
           // Capture the command function for use in keyboard navigation
@@ -621,6 +632,8 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
           filteredItems.value = options.ignoreFilter
             ? items.value.slice(0, limit)
             : suggestionProps.items as T[]
+
+          selectIndex(0)
 
           // Only show menu if there are items
           if (!filteredItems.value.length) {
@@ -644,10 +657,7 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
             ? items.value.slice(0, limit)
             : suggestionProps.items as T[]
 
-          // Reset selected index if out of bounds (comparing against selectableItems)
-          if (selectedIndex.value >= selectableItems.value.length) {
-            selectedIndex.value = Math.max(0, selectableItems.value.length - 1)
-          }
+          reconcileSelection()
 
           // Hide menu if no items
           if (!filteredItems.value.length) {
@@ -665,7 +675,7 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
               selectedIndex: selectedIndex.value,
               onSelect: commandFn,
               onHover: (index: number) => {
-                selectedIndex.value = index
+                selectIndex(index)
               },
               state: menuState.value
             })
@@ -714,6 +724,7 @@ export function useEditorMenu<T = any>(options: EditorMenuOptions<T>) {
       element.remove()
       element = null
     }
+    stopSelectionWatch()
     if (stopItemsWatch) {
       stopItemsWatch()
       stopItemsWatch = null

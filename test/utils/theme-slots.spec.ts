@@ -262,3 +262,16 @@ it('uses the shared gutter only in the DashboardSidebar menu', () => {
     expect(slot({ menu: true })).toContain('sm:px-[var(--b24ui-gutter,--spacing(6))]')
   }
 })
+
+it('keeps disabled items out of Air menu highlights', () => {
+  for (const item of [
+    components.contextMenu.slots.item,
+    components.dropdownMenu.slots.item,
+    components.editorSuggestionMenu.slots.item
+  ]) {
+    expect(item).toContain('data-highlighted:not-active:not-data-disabled:bg-(--ui-color-base-7)')
+    expect(item).toContain('hover:not-data-disabled:bg-(--ui-color-base-7)')
+    expect(item).toContain('active:not-data-disabled:bg-(--ui-color-base-6)')
+  }
+  expect(components.listbox.slots.item).toContain('data-highlighted:not-data-disabled:before:bg-(--ui-color-base-7)')
+})

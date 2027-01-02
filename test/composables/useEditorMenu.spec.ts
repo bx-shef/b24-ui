@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, nextTick, reactive } from 'vue'
 import { beforeEach, describe, expect, it, vi, expectTypeOf } from 'vitest'
 import type { SuggestionOptions } from '@tiptap/suggestion'
 import { PluginKey } from '@tiptap/pm/state'
@@ -71,6 +71,92 @@ function getSuggestionConfig() {
 describe('useEditorMenu', () => {
   beforeEach(() => {
     suggestionMock.mockClear()
+  })
+
+  it('skips disabled suggestions with the keyboard and ignores their pointer and direct commands', async () => {
+    const disabled = { label: 'Blocked', disabled: true }
+    const items = reactive([{ label: 'First', disabled: false }, disabled, { label: 'Last', disabled: false }])
+    const options = createOptions({ items })
+    const menu = useEditorMenu(options)
+    const config = getSuggestionConfig()
+    const handlers = config.render()
+    const command = vi.fn()
+    const key = (key: string) => handlers.onKeyDown({ event: new KeyboardEvent('keydown', { key }) })
+    try {
+      handlers.onStart({ items, command })
+      const blocked = options.editor.view.dom.parentElement!.querySelector('[role="option"][aria-disabled="true"]')!
+      expect(blocked.getAttribute('aria-selected')).toBe('false')
+      blocked.dispatchEvent(new MouseEvent('mouseenter'))
+      blocked.dispatchEvent(new MouseEvent('mousedown'))
+      expect(command).not.toHaveBeenCalled()
+      config.command({ props: disabled })
+      expect(options.onSelect).not.toHaveBeenCalled()
+      key('Enter')
+      expect(command).toHaveBeenLastCalledWith(items[0])
+      key('ArrowDown')
+      key('Tab')
+      expect(command).toHaveBeenLastCalledWith(items[2])
+      items[2]!.disabled = true
+      await nextTick()
+      const rows = options.editor.view.dom.parentElement!.querySelectorAll('[role="option"]')
+      expect(rows[0]!.getAttribute('aria-selected')).toBe('true')
+      expect(rows[2]!.getAttribute('aria-disabled')).toBe('true')
+      handlers.onUpdate({ items: [disabled], command })
+      expect(key('Enter')).toBe(false)
+      expect(key('Tab')).toBe(false)
+      expect(key('Escape')).toBe(true)
+      expect(command).toHaveBeenCalledTimes(2)
+    } finally {
+      menu.destroy()
+    }
+  })
+
+  it('keeps the selected command when other suggestions change availability', async () => {
+    const items = reactive(['A', 'B', 'C', 'D'].map(label => ({ label, disabled: label === 'D' })))
+    const options = createOptions({ items })
+    const menu = useEditorMenu(options)
+    const handlers = getSuggestionConfig().render()
+    const command = vi.fn()
+    const key = (key: string) => handlers.onKeyDown({ event: new KeyboardEvent('keydown', { key }) })
+    try {
+      handlers.onStart({ items, command })
+      await nextTick()
+      key('ArrowDown')
+      items[0]!.disabled = true
+      items[3]!.disabled = false
+      await nextTick()
+      const rows = options.editor.view.dom.parentElement!.querySelectorAll('[role="option"]')
+      expect(rows[1]!.getAttribute('aria-selected')).toBe('true')
+      key('Enter')
+      expect(command).toHaveBeenCalledWith(items[1])
+    } finally {
+      menu.destroy()
+    }
+  })
+
+  it('keeps selection across shorter results and resets it on a new session', async () => {
+    const items = ['A', 'B', 'C', 'D', 'E'].map(label => ({ label }))
+    const options = createOptions({ items })
+    const menu = useEditorMenu(options)
+    const handlers = getSuggestionConfig().render()
+    const command = vi.fn()
+    const key = (key: string) => handlers.onKeyDown({ event: new KeyboardEvent('keydown', { key }) })
+    try {
+      handlers.onStart({ items, command })
+      await nextTick()
+      for (let i = 0; i < 3; i++) key('ArrowDown')
+      handlers.onUpdate({ items: [items[0], items[3], items[4]], command })
+      await nextTick()
+      key('Enter')
+      expect(command).toHaveBeenLastCalledWith(items[3])
+      handlers.onExit()
+      handlers.onStart({ items: [items[4], items[0]], command })
+      await nextTick()
+      key('Enter')
+      expect(command).toHaveBeenLastCalledWith(items[4])
+    } finally {
+      menu.destroy()
+    }
   })
 
   it('forwards suggestion matching options', () => {
