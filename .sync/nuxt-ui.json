@@ -5442,20 +5442,20 @@
       "summary": "feat(Carousel)!: build on Reka UI primitives (#7406)"
     },
     "2d78463beaca3e58d8d2c664d23ffa2b0db93a34": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 939,
+      "b24ui_sha": "f2c8953682557e0fc673359a5169fb0440d28d94",
       "decision": "no-op",
       "summary": "fix(theme): lighten the neutral soft hover (#7539)"
     },
     "0538cd9f41bb6b0e5ab79e0d4d95fd8918e2b2d6": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 939,
+      "b24ui_sha": "f2c8953682557e0fc673359a5169fb0440d28d94",
       "decision": "port",
       "summary": "fix(Alert/Tooltip): center icons on the title's first line (#7540)"
     },
     "ec4155ac922d3d79ad79ab78fa55e2f783e3e95e": {
-      "pr": "pending-merge",
-      "b24ui_sha": "pending-merge",
+      "pr": 939,
+      "b24ui_sha": "f2c8953682557e0fc673359a5169fb0440d28d94",
       "decision": "no-op",
       "summary": "fix(components): keep the menu filter on its rest fill while focused (#7541)"
     }
