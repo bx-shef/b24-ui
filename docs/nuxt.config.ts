@@ -355,7 +355,6 @@ export default defineNuxtConfig({
     '@nuxtjs/mcp-toolkit',
     'nuxt-component-meta',
     'nuxt-llms',
-    'motion-v/nuxt',
     'nuxt-schema-org'
   ],
 

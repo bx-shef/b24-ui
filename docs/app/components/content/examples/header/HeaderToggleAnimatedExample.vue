@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import type { VariantType } from 'motion-v'
 import type { NavigationMenuItem } from '@bxshefby/b24ui-nuxt'
-import { motion } from 'motion-v'
 
 const route = useRoute()
 
@@ -28,26 +26,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   }
 ])
 
-const variants: { [k: string]: VariantType | ((custom: unknown) => VariantType) } = {
-  normal: {
-    rotate: 0,
-    y: 0,
-    opacity: 1
-  },
-  close: (custom: unknown) => {
-    const c = custom as number
-    return {
-      rotate: c === 1 ? 45 : c === 3 ? -45 : 0,
-      y: c === 1 ? 6 : c === 3 ? -6 : 0,
-      opacity: c === 2 ? 0 : 1,
-      transition: {
-        type: 'spring',
-        stiffness: 260,
-        damping: 20
-      }
-    }
-  }
-}
+const line = 'origin-center transform-fill transition-[translate,rotate,opacity] duration-300 ease-out motion-reduce:transition-none'
 </script>
 
 <template>
@@ -76,9 +55,12 @@ const variants: { [k: string]: VariantType | ((custom: unknown) => VariantType) 
         size="sm"
         square
         :class="b24ui.toggle({ toggleSide: 'right' })"
+        :aria-expanded="open"
+        :aria-label="open ? 'Закрыть меню' : 'Открыть меню'"
         @click="toggle"
       >
         <svg
+          aria-hidden="true"
           xmlns="http://www.w3.org/2000/svg"
           class="size-5"
           viewBox="0 0 24 24"
@@ -88,36 +70,9 @@ const variants: { [k: string]: VariantType | ((custom: unknown) => VariantType) 
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <motion.line
-            x1="4"
-            y1="6"
-            x2="20"
-            y2="6"
-            :variants="variants"
-            :animate="open ? 'close' : 'normal'"
-            :custom="1"
-            tabindex="-1"
-          />
-          <motion.line
-            x1="4"
-            y1="12"
-            x2="20"
-            y2="12"
-            :variants="variants"
-            :animate="open ? 'close' : 'normal'"
-            :custom="2"
-            tabindex="-1"
-          />
-          <motion.line
-            x1="4"
-            y1="18"
-            x2="20"
-            y2="18"
-            :variants="variants"
-            :animate="open ? 'close' : 'normal'"
-            :custom="3"
-            tabindex="-1"
-          />
+          <line x1="4" y1="6" x2="20" y2="6" :class="[line, open && 'translate-y-[6px] rotate-45']" />
+          <line x1="4" y1="12" x2="20" y2="12" :class="[line, open && 'opacity-0']" />
+          <line x1="4" y1="18" x2="20" y2="18" :class="[line, open && '-translate-y-[6px] -rotate-45']" />
         </svg>
       </B24Button>
     </template>

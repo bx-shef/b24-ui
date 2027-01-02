@@ -1,6 +1,6 @@
 {
   "$note": "Upstream's pinned versions for every dependency both trees declare in the SAME section, snapshotted at `cursor`. The sync ports deltas, which is correct per commit and lets a one-time divergence become permanent: once a version is off upstream's line, every later `chore(deps)` batch skips it, because those ports bump only where this fork already matched upstream's pre-image. `prettier` sat at ^3.8.4 against upstream's ^3.9.6 for that reason, through four ported batches, until this file was written. Section-aware on purpose: 18 packages are declared on both sides but in different sections — the whole `@tiptap/*` family is a peer `^3` upstream and a dependency `^3.29.2` here, and `ai` is a peer there and a devDependency here. Those are structural divergences, not drift, and comparing a peer range against a dependency range says nothing. They are absent from this file by construction rather than by omission. Guarded by `test/utils/dep-parity.spec.ts`. Refresh with `node .sync/dep-parity.mjs <path-to-nuxt-ui-mirror> [cursor]`, which preserves `exceptions`.",
-  "cursor": "9e294060c7015aedc9ca3191df5ea600cc9a4915",
+  "cursor": "e6f27797a60da844305eaa0ae49b173eb4a58a90",
   "manifests": {
     "package.json": {
       "dependencies": {
@@ -101,7 +101,6 @@
         "json5": "^2.2.3",
         "maska": "^3.2.2",
         "minimark": "^0.2.0",
-        "motion-v": "^2.14.1",
         "nuxt": "^4.7.1",
         "nuxt-component-meta": "^0.19.0",
         "nuxt-llms": "^0.3.3",
