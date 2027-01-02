@@ -66,7 +66,7 @@ export default defineTheme({
       system: {
         content: [
           '[--b24ui-default-background:#f7f3fd]',
-          '[--b24ui-default-border-color::#f7f3fd]',
+          '[--b24ui-default-border-color:#f7f3fd]',
           '[--b24ui-default-border-width:0]',
           '[--b24ui-default-color:var(--ui-color-palette-black-base)]',
           'dark:[--b24ui-default-background:var(--ui-color-accent-soft-violet-2)]',
