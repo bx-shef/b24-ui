@@ -22,9 +22,12 @@ export interface ProseH6Slots {
 </script>
 
 <script setup lang="ts">
+import { omitObjectAttrs } from '../../utils'
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = withDefaults(defineProps<ProseH6Props>(), {
   accent: 'default'
@@ -45,6 +48,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.h6
 
 <template>
   <h6
+    v-bind="omitObjectAttrs($attrs)"
     :id="props.id"
     data-slot="base"
     :class="b24ui.base({ class: [props.b24ui?.base, props.class] })"

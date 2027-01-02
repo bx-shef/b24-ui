@@ -19,9 +19,12 @@ export interface ProseTabsItemSlots {
 </script>
 
 <script setup lang="ts">
+import { omitObjectAttrs } from '../../utils'
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseTabsItemProps>()
 
@@ -37,7 +40,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.ta
 </script>
 
 <template>
-  <div :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
+  <div v-bind="omitObjectAttrs($attrs)" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot>
       {{ props.description }}
     </slot>

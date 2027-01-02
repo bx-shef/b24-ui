@@ -42,10 +42,12 @@ export interface ProseCollapsibleSlots {
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { useLocale } from '../../composables/useLocale'
-import { transformUI } from '../../utils'
+import { omitObjectAttrs, transformUI } from '../../utils'
 import { tv } from '../../utils/tv'
 import { useThemeIcons } from '../../composables/useThemeIcons'
 import B24Collapsible from '../Collapsible.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const icons = useThemeIcons()
 
@@ -64,7 +66,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.co
 </script>
 
 <template>
-  <B24Collapsible :unmount-on-hide="false" :class="props.class" :b24ui="transformUI(b24ui, props.b24ui)">
+  <B24Collapsible :unmount-on-hide="false" v-bind="omitObjectAttrs($attrs)" :class="props.class" :b24ui="transformUI(b24ui, props.b24ui)">
     <template #default="{ open }">
       <button data-slot="trigger" :class="b24ui.trigger({ class: props.b24ui?.trigger })">
         <Component

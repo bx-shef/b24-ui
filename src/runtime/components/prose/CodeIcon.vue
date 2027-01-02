@@ -15,7 +15,7 @@ export interface ProseCodeIconProps {
 
 <script setup lang="ts">
 import { useThemeConfig } from '../../composables/useComponentProps'
-import { safeIcon } from '../../utils'
+import { omitObjectAttrs, safeIcon } from '../../utils'
 import { computed } from 'vue'
 import { defu } from 'defu'
 import { fileTypeIcons } from '../../dictionary/file-type-icons'
@@ -24,6 +24,8 @@ import B24Icon from '../Icon.vue'
 // filename-to-name map from `app.config`, and shadowing it here would be a
 // silent swap of two different things.
 import { useThemeIcons } from '../../composables/useThemeIcons'
+
+defineOptions({ inheritAttrs: false })
 
 const dictionary = useThemeIcons()
 
@@ -66,5 +68,5 @@ const iconFromIconName = (iconName: unknown) => {
 </script>
 
 <template>
-  <B24Icon v-if="icon" :name="icon" :mode="icon === props.icon ? undefined : 'svg'" />
+  <B24Icon v-if="icon" v-bind="omitObjectAttrs($attrs)" :name="icon" :mode="icon === props.icon ? undefined : 'svg'" />
 </template>

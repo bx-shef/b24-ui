@@ -18,10 +18,13 @@ export interface ProseKbdSlots {
 </script>
 
 <script setup lang="ts">
+import { omitObjectAttrs } from '../../utils'
 import { computed } from 'vue'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
 import { tv } from '../../utils/tv'
 import B24Kbd from '../Kbd.vue'
+
+defineOptions({ inheritAttrs: false })
 
 const _props = defineProps<ProseKbdProps>()
 defineSlots<ProseKbdSlots>()
@@ -36,7 +39,7 @@ const b24ui = computed(() => tv(componentTheme.value, appConfig.b24ui?.prose?.kb
 </script>
 
 <template>
-  <B24Kbd :value="props.value" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
+  <B24Kbd v-bind="omitObjectAttrs($attrs)" :value="props.value" :class="b24ui().base({ class: [props.b24ui?.base, props.class] })">
     <slot />
   </B24Kbd>
 </template>

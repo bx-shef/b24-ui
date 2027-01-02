@@ -27,7 +27,7 @@ import { useEventListener, createReusableTemplate } from '@vueuse/core'
 import { useRuntimeConfig } from '#imports'
 import ImageComponent, { useImage } from '#build/b24ui-image-component'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
-import { resolveBaseURL } from '../../utils'
+import { omitObjectAttrs, resolveBaseURL } from '../../utils'
 import { tv } from '../../utils/tv'
 
 defineOptions({ inheritAttrs: false })
@@ -135,7 +135,7 @@ if (props.zoom) {
       :alt="props.alt"
       :width="props.width"
       :height="props.height"
-      v-bind="$attrs"
+      v-bind="omitObjectAttrs($attrs)"
       :style="open ? undefined : transitionStyle"
       data-slot="base"
       :class="b24ui.base({ class: [props.b24ui?.base, props.class] })"
@@ -147,7 +147,7 @@ if (props.zoom) {
       :is="ImageComponent"
       :src="refinedSrc"
       :alt="props.alt"
-      v-bind="$attrs"
+      v-bind="omitObjectAttrs($attrs)"
       :style="transitionStyle"
       data-slot="zoomedImage"
       :class="b24ui.zoomedImage({ class: [props.b24ui?.zoomedImage] })"

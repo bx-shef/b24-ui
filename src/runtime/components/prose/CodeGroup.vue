@@ -31,7 +31,7 @@ import { computed, watch, onMounted, ref, onBeforeUpdate } from 'vue'
 import { TabsRoot, TabsList, TabsIndicator, TabsTrigger, TabsContent } from 'reka-ui'
 import { useState } from '#imports'
 import { useComponentProps, useComponentTheme, useThemeConfig } from '../../composables/useComponentProps'
-import { omitUnsafeAttrs } from '../../utils'
+import { omitObjectAttrs, omitUnsafeAttrs } from '../../utils'
 import { tv } from '../../utils/tv'
 import B24CodeIcon from './CodeIcon.vue'
 
@@ -107,7 +107,7 @@ onBeforeUpdate(() => rerenderCount.value++)
     :unmount-on-hide="false"
     data-slot="root"
     :class="b24ui.root({ class: [props.b24ui?.root, props.class] })"
-    v-bind="omitUnsafeAttrs($attrs)"
+    v-bind="omitUnsafeAttrs(omitObjectAttrs($attrs))"
   >
     <TabsList data-slot="list" :class="b24ui.list({ class: props.b24ui?.list })">
       <TabsIndicator data-slot="indicator" :class="b24ui.indicator({ class: props.b24ui?.indicator })" />
