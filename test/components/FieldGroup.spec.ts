@@ -6,9 +6,15 @@ import FieldGroup from '../../src/runtime/components/FieldGroup.vue'
 import buttonTheme from '#build/b24ui/button'
 import { B24Input, B24Button, B24Select, B24SelectMenu } from '#components'
 import { defineComponent, h } from 'vue'
+import { fieldGroupVariant, fieldGroupVariantWithRoot } from '../../src/runtime/theme/field-group'
 import { useFieldGroup } from '../../src/runtime/composables/useFieldGroup'
 
 describe('FieldGroup', () => {
+  it.each(['horizontal', 'vertical'] as const)('keeps %s focus above siblings regardless of the app z-index scale', (orientation) => {
+    expect(fieldGroupVariant.fieldGroup[orientation].base).toContain('focus-visible:z-[1]')
+    expect(fieldGroupVariantWithRoot.fieldGroup[orientation].root).toContain('has-focus-visible:z-[1]')
+  })
+
   it.each(['B24Select', 'B24SelectMenu'])('isolates the %s trigger slot from the outer group', async (control) => {
     const Probe = defineComponent({
       setup() {

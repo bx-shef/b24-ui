@@ -1,7 +1,7 @@
 {
   "upstream": "nuxt/ui",
   "branch": "v5",
-  "cursor": "9117673d821d544239421d3aedb3c6fc9f054bf4",
+  "cursor": "9d22f2aa767da51dcb862bdc5264492d913038de",
   "_cursor_note": "cursor = last upstream commit ported into b24ui. The sync is manual by decision: one commit at a time, oldest-first, each with a `.sync/log/<sha>.md` journal and an entry in `processed`. There is no dispatcher, no porter workflow and no kill-switch — `.sync/PORTING.md` is the whole procedure. `processed` is maintained per port (backfilled #68-#72 on 2026-06-09).",
   "processed": {
     "2799fa6f2b25ce3eb15e050f3ef7c57d0d9a2fdb": {
@@ -5526,10 +5526,16 @@
       "summary": "docs(theme): fix the studio and the AI prompt against the tokens (#7569)"
     },
     "9117673d821d544239421d3aedb3c6fc9f054bf4": {
+      "pr": 949,
+      "b24ui_sha": "3c27b5d675f6603b2f6e8366e071598b961d9480",
+      "decision": "port",
+      "summary": "feat(components)!: align text steps and tokens between siblings (#7566)"
+    },
+    "9d22f2aa767da51dcb862bdc5264492d913038de": {
       "pr": "pending-merge",
       "b24ui_sha": "pending-merge",
       "decision": "port",
-      "summary": "feat(components)!: align text steps and tokens between siblings (#7566)"
+      "summary": "chore(theme): drop dead classes and shorten the CSS comments (#7567)"
     }
   }
 }
